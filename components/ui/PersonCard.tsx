@@ -43,8 +43,8 @@ export function PersonCard({
   return (
     <span
       className={cn(
-        'flex h-full flex-col overflow-hidden rounded-media bg-black text-left text-white',
-        'transition-colors duration-300 ease-brand group-hover:bg-ink',
+        'flex h-full flex-col overflow-hidden rounded-media bg-navy text-left text-white',
+        'transition-colors duration-300 ease-brand group-hover:bg-navy-soft',
         className
       )}
     >
@@ -59,7 +59,7 @@ export function PersonCard({
         {/* Низ кадра растворяется в чёрном — граница фотографии не читается. */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 block h-2/5 bg-linear-to-t from-black to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 block h-2/5 bg-linear-to-t from-navy to-transparent"
         />
       </span>
 
@@ -71,7 +71,7 @@ export function PersonCard({
         </span>
 
         <span className="mt-auto block pt-3 text-[14px] leading-[1.3] font-bold">{name}</span>
-        <span className="mt-1 block bg-linear-to-r from-blue-light via-[#a9c4f5] to-blue-hover bg-clip-text text-[12px] font-bold text-transparent">
+        <span className="mt-1 block text-[12px] font-bold text-blue-light">
           {meta}
         </span>
       </span>

@@ -24,11 +24,11 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: 'bg-blue text-white hover:bg-blue-hover',
-  dark: 'bg-black text-white hover:bg-ink',
-  light: 'bg-white text-black hover:bg-cloud',
-  ghost: 'border-line-strong text-black hover:border-black hover:bg-black hover:text-white',
-  'light-ghost': 'border-white/55 text-white hover:border-white hover:bg-white hover:text-black',
-  'dark-ghost': 'border-white/40 text-white hover:border-white hover:bg-white hover:text-black'
+  dark: 'bg-navy text-white hover:bg-navy-soft',
+  light: 'bg-white text-ink hover:bg-cloud',
+  ghost: 'border-line-strong text-ink hover:border-navy hover:bg-navy hover:text-white',
+  'light-ghost': 'border-white/55 text-white hover:border-white hover:bg-white hover:text-ink',
+  'dark-ghost': 'border-white/40 text-white hover:border-white hover:bg-white hover:text-ink'
 };
 
 const sizes: Record<Size, string> = {

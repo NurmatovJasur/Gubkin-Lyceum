@@ -1,0 +1,192 @@
+/*
+ * Просмотр фото — по виду и таймингам Fancybox 3 из оригинала:
+ * подложка 0.9, счётчик слева сверху, панель кнопок 44px справа,
+ * стрелки по краям, миниатюры колонкой 212px, переходы 366ms.
+ * Затемнение — navy из палитры вместо #1e1e1e.
+ */
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  outline: none;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--color-navy);
+  opacity: 0.9;
+  animation: backdrop-in 366ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  right: var(--thumbs-width, 0px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+  user-select: none;
+  animation: image-in 366ms ease;
+  transition: transform 366ms cubic-bezier(0.5, 0, 0.14, 1);
+}
+
+.image[data-zoomed='true'] {
+  cursor: zoom-out;
+  transform: scale(1.8);
+}
+
+@keyframes image-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.counter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  color: var(--color-tint);
+  font-size: 13px;
+  line-height: 44px;
+  pointer-events: none;
+}
+
+.toolbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--color-navy) 60%, transparent);
+  color: color-mix(in srgb, var(--color-white) 80%, transparent);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.button:hover,
+.button[aria-pressed='true'] {
+  color: var(--color-white);
+}
+
+.button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.arrow {
+  position: absolute;
+  top: calc(50% - 22px);
+}
+
+.prev {
+  left: 6px;
+}
+
+.next {
+  right: calc(var(--thumbs-width, 0px) + 6px);
+}
+
+/* Полоса слайд-шоу сверху. */
+.progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-blue-hover);
+  transform-origin: left;
+  animation: progress 3000ms linear forwards;
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.thumbs {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 4px;
+  width: 212px;
+  padding: 48px 4px 4px;
+  overflow-y: auto;
+  background: var(--color-white);
+}
+
+.thumb {
+  width: 100px;
+  height: 75px;
+  padding: 0;
+  border: 3px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+
+.thumb[aria-current='true'] {
+  border-color: var(--color-blue);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.withThumbs {
+  --thumbs-width: 212px;
+}
+
+@media (max-width: 576px) {
+  .withThumbs {
+    --thumbs-width: 110px;
+  }
+
+  .thumbs {
+    width: 110px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .image {
+    animation: none;
+    transition: none;
+  }
+}

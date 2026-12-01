@@ -41,7 +41,7 @@ export function SlideDots({
               'block rounded-full transition-all duration-300 ease-brand',
               index === active
                 ? variant === 'pill'
-                  ? 'h-[6px] w-[22px] bg-campus-dot'
+                  ? 'h-[6px] w-[22px] bg-navy'
                   : 'size-[7px] bg-blue'
                 : 'size-[6px] bg-line-strong'
             )}

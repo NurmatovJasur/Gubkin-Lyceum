@@ -10,7 +10,7 @@ export function Contacts({ heading = 'Контакты' }: { heading?: string })
   return (
     <Section id="contacts">
       <Container>
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-[clamp(32px,4.5vw,90px)]">
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-[clamp(32px,4.5vw,90px)] xl:gap-8">
           <Reveal>
             <h2 className="mb-6 text-h2">{heading}</h2>
 
@@ -25,14 +25,14 @@ export function Contacts({ heading = 'Контакты' }: { heading?: string })
             </p>
 
             <dl className="mb-8 border-t border-line">
-              <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-4 border-b border-line py-5 lg:grid-cols-[120px_minmax(0,1fr)]">
+              <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-4 border-b border-line py-5 lg:grid-cols-[120px_minmax(0,1fr)] xl:grid-cols-[88px_minmax(0,1fr)] xl:gap-3">
                 <dt className="text-label text-subtle uppercase">Адрес</dt>
                 <dd className="text-[clamp(15px,1.2vw,18px)] leading-normal font-bold tracking-[-0.01em]">
                   <Lines lines={[...site.contacts.addressLines, site.contacts.city]} />
                 </dd>
               </div>
 
-              <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-4 border-b border-line py-5 lg:grid-cols-[120px_minmax(0,1fr)]">
+              <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-4 border-b border-line py-5 lg:grid-cols-[120px_minmax(0,1fr)] xl:grid-cols-[88px_minmax(0,1fr)] xl:gap-3">
                 <dt className="text-label text-subtle uppercase">Телефон</dt>
                 <dd className="text-[clamp(15px,1.2vw,18px)] font-bold tracking-[-0.01em]">
                   <a
@@ -44,7 +44,7 @@ export function Contacts({ heading = 'Контакты' }: { heading?: string })
                 </dd>
               </div>
 
-              <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-4 border-b border-line py-5 lg:grid-cols-[120px_minmax(0,1fr)]">
+              <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-4 border-b border-line py-5 lg:grid-cols-[120px_minmax(0,1fr)] xl:grid-cols-[88px_minmax(0,1fr)] xl:gap-3">
                 <dt className="text-label text-subtle uppercase">Telegram</dt>
                 <dd className="text-[clamp(15px,1.2vw,18px)] font-bold tracking-[-0.01em]">
                   {site.contacts.telegram ? (

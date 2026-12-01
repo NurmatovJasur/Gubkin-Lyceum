@@ -47,7 +47,7 @@ export function ParallaxSection({
       <div
         aria-hidden
         className="absolute inset-0"
-        style={{ background: `linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,${overlay}) 100%)` }}
+        style={{ background: `linear-gradient(to bottom, rgba(10,22,51,0) 0%, rgba(10,22,51,${overlay}) 100%)` }}
       />
 
       {children ? (

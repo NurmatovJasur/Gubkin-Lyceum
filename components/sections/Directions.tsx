@@ -1,35 +1,22 @@
 import { directions } from '@/data/directions';
-import { directionsIntro } from '@/data/content';
-import { resolveImage } from '@/lib/images';
 import { Container, Section } from '@/components/ui/Container';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-import { DirectionCard } from '@/components/ui/DirectionCard';
+import { ProgramCard } from '@/components/ui/ProgramCard';
 import { Reveal } from '@/components/animations/Reveal';
+import styles from './Programs.module.css';
 
-/**
- * Секция «Направления»: 2×2 на desktop, одна колонка на мобильном.
- * `withHeading = false` — на странице /directions заголовок свой.
- */
-export function Directions({ withHeading = true }: { withHeading?: boolean }) {
+/** Крупная сетка направлений на странице «Направления». */
+export function Directions() {
   return (
     <Section id="directions">
       <Container>
-        {withHeading ? (
-          <SectionHeading
-            heading={directionsIntro.heading}
-            text={directionsIntro.text}
-            split
-          />
-        ) : null}
-
         <Reveal
           stagger={0.09}
           childSelector=":scope > div"
-          className="grid gap-3 lg:grid-cols-2 lg:gap-[clamp(12px,1.5vw,26px)]"
+          className={`${styles.large} grid gap-3 lg:grid-cols-2 lg:gap-[clamp(12px,1.5vw,26px)] xl:gap-3.5 xl:[&>div:last-child:nth-child(odd)]:col-span-2 xl:[&>div:last-child:nth-child(odd)]:aspect-[8/3]`}
         >
           {directions.map((direction) => (
-            <div key={direction.id}>
-              <DirectionCard direction={direction} image={resolveImage(direction.image)} />
+            <div key={direction.id} className="aspect-[4/5] sm:aspect-[3/2] lg:aspect-[4/3]">
+              <ProgramCard direction={direction} sizes="(max-width: 900px) 100vw, 50vw" />
             </div>
           ))}
         </Reveal>

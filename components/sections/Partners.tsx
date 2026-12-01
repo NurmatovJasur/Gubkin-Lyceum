@@ -1,4 +1,4 @@
-import { partnerLogos } from '@/data/partners';
+import { partners } from '@/data/partners';
 import { partnersIntro } from '@/data/content';
 import { AosReveal } from '@/components/animations/AosReveal';
 import styles from './Partners.module.css';
@@ -49,19 +49,26 @@ export function Partners() {
         </h2>
 
         <AosReveal className={styles.row}>
-          {partnerLogos.map((src) => (
-            <div key={src} className={styles.col}>
-              {/* В оригинале это `<a href="">` с `alt=""` — логотип
-                  декоративный, ссылка ведёт на текущую страницу.
-                  Здесь ссылка без href: вид тот же, клик ничего не делает. */}
+          {partners.map(({ name, logo, onDark }) => (
+            <div key={name} className={styles.col}>
+              {/* В оригинале это `<a href="">`, ссылка ведёт на текущую
+                  страницу. Здесь ссылка без href: вид тот же, клик ничего
+                  не делает. `alt` — название реального партнёра. */}
               <a
-                className={styles.item}
+                className={onDark ? `${styles.item} ${styles.itemDark}` : styles.item}
+                title={name}
                 data-aos="flip-right"
                 data-aos-duration={REVEAL_DURATION_MS}
                 data-aos-delay-step={REVEAL_STAGGER_MS}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt="" loading="lazy" decoding="async" />
+                {logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={logo} alt={name} loading="lazy" decoding="async" />
+                ) : (
+                  <span className={styles.name}>
+                    <span>{name}</span>
+                  </span>
+                )}
               </a>
             </div>
           ))}

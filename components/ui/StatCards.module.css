@@ -1,0 +1,152 @@
+/* Общий вид плиток; размеры задают .compact и .large ниже. */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: var(--pad);
+  border-radius: 12px;
+  background: linear-gradient(160deg, var(--color-navy-soft) 0%, var(--color-navy) 100%);
+  color: var(--color-white);
+}
+
+.icon {
+  width: var(--icon-size);
+  margin-bottom: auto;
+}
+
+.icon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.icon svg path {
+  fill: var(--color-white);
+}
+
+.count {
+  display: block;
+  font-family: 'MuseoSansCyrl-500', sans-serif;
+  font-size: var(--count-size);
+  line-height: var(--count-line);
+}
+
+/*
+ * «[УТОЧНИТЬ]» вместо счётчика: line-height равен высоте строки с цифрой,
+ * чтобы заглушка не меняла высоту плитки.
+ */
+.count[data-pending='true'] {
+  font-size: var(--pending-size);
+  line-height: var(--count-line);
+  color: color-mix(in srgb, var(--color-white) 55%, transparent);
+}
+
+.label {
+  margin: 0;
+  font-family: 'MuseoSansCyrl-300', sans-serif;
+  font-size: var(--label-size);
+  font-weight: 500;
+  line-height: 140%;
+  opacity: 0.8;
+}
+
+.back {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: -1;
+}
+
+.back svg {
+  display: block;
+  width: var(--back-size);
+}
+
+/* --- Главная: колонка 2 × 2, растянутая по высоте ряда -------------------- */
+
+.compact {
+  --pad: 12px;
+  --icon-size: 28px;
+  --count-size: 26px;
+  --count-line: 39px;
+  --pending-size: 17px;
+  --label-size: 16px;
+  --back-size: 60px;
+
+  height: 100%;
+}
+
+@media only screen and (max-width: 574px) {
+  .compact .back {
+    display: none;
+  }
+}
+
+/* --- Страница «О лицее»: крупный ряд -------------------------------------- */
+
+.large {
+  --pad: clamp(18px, 2vw, 34px);
+  --icon-size: clamp(36px, 3.4vw, 56px);
+  --count-size: clamp(40px, 5vw, 86px);
+  --count-line: 1.15;
+  --pending-size: clamp(18px, 1.7vw, 26px);
+  --label-size: clamp(15px, 1.1vw, 18px);
+  --back-size: clamp(96px, 9vw, 150px);
+}
+
+/* крупный ряд стоит на тёмной полосе — рамка отделяет плитку от фона */
+.large .card {
+  min-height: clamp(200px, 18vw, 300px);
+  border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+}
+
+/* у «[УТОЧНИТЬ]» кегль меньше, поэтому высота строки задана от крупного */
+.large .count[data-pending='true'] {
+  line-height: calc(var(--count-size) * 1.15);
+}
+
+@media only screen and (min-width: 900px) {
+  .large {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Телефон: те же маленькие плитки 2 × 2, что и на главной. */
+@media only screen and (max-width: 574px) {
+  .large {
+    --pad: 12px;
+    --icon-size: 28px;
+    --count-size: 26px;
+    --count-line: 39px;
+    --pending-size: 17px;
+    --label-size: 16px;
+
+    /* боковые поля 12px, как у секции на главной, — тогда и ширина та же */
+    margin-inline: calc(12px - var(--spacing-gutter));
+  }
+
+  .large .card {
+    min-height: 0;
+  }
+
+  .large .count[data-pending='true'] {
+    line-height: var(--count-line);
+  }
+
+  .large .back {
+    display: none;
+  }
+}

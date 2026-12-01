@@ -53,7 +53,7 @@ function ArrowButton({
       type="button"
       aria-label={label}
       className={cn(
-        'group flex size-11 cursor-pointer items-center justify-center rounded-full bg-white text-black shadow-sm transition-[background-color,color,transform,box-shadow] duration-300 ease-brand hover:bg-blue hover:text-white hover:shadow-[0_6px_16px_-4px_rgba(36,87,214,0.6)] active:scale-90',
+        'group flex size-11 cursor-pointer items-center justify-center rounded-full bg-white text-ink shadow-sm transition-[background-color,color,transform,box-shadow] duration-300 ease-brand hover:bg-blue hover:text-white hover:shadow-[0_6px_16px_-4px_rgba(31,82,204,0.6)] active:scale-90',
         className
       )}
     >

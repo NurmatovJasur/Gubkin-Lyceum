@@ -1,0 +1,103 @@
+/*
+ * Раскладка `.page-row` newuu.uz: контент + колонка 283px, светлый фон,
+ * белые блоки с радиусом 12px и зазором 12px.
+ *
+ * Только для компьютеров: с 1180px (там же появляется десктопная шапка).
+ * Уже обёртки «прозрачны» (`display: contents`), а колонка скрыта —
+ * телефоны и планшеты видят страницу как раньше.
+ *
+ * Стили модуля не лежат в @layer, поэтому перекрывают утилиты Tailwind
+ * секций без !important.
+ */
+
+.layout,
+.inner,
+.main {
+  display: contents;
+}
+
+.side {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .layout {
+    /* Переменные колонки — те же, что у страниц раздела «Жизнь в лицее». */
+    --height-header: 77px;
+    --space-16: 16px;
+    --size-text-20: 20px;
+    --size-text-16: 16px;
+
+    display: block;
+    padding: 24px 0 96px;
+    background: var(--color-mist);
+  }
+
+  .underNav {
+    padding-top: calc(var(--height-header) + 24px);
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 283px;
+    column-gap: var(--space-16);
+    max-width: var(--container-site);
+    margin: 0 auto;
+    padding: 0 var(--spacing-gutter);
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .side {
+    display: block;
+    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .side h3 {
+    font-weight: 700;
+  }
+
+  /* Каждая секция страницы — отдельный блок. */
+  .main > section {
+    border-radius: 12px;
+    padding-top: clamp(28px, 2.8vw, 44px);
+    padding-bottom: clamp(28px, 2.8vw, 44px);
+  }
+
+  /* Светлые секции белеют; тёмные и цветные сохраняют свой фон. */
+  .main > section:not([class*='bg-']) {
+    background: var(--color-white);
+    border: 1px solid var(--color-cloud);
+  }
+
+  /* Поля и ширину теперь задаёт блок, а не общий контейнер сайта. */
+  .main > section > :global(.px-gutter) {
+    max-width: none;
+    padding-left: clamp(24px, 2.4vw, 36px);
+    padding-right: clamp(24px, 2.4vw, 36px);
+  }
+}
+
+@media (min-width: 1180px) and (max-width: 1712px) {
+  .layout {
+    --size-text-20: 19px;
+    --size-text-16: 15px;
+  }
+}
+
+@media (min-width: 1180px) and (max-width: 1400px) {
+  .layout {
+    --space-16: 14px;
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+}

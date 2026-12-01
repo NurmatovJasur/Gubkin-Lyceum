@@ -69,17 +69,17 @@ function MediaPlaceholder({ image, className }: { image: ResolvedImage; classNam
       role="img"
       aria-label={image.alt}
       className={cn(
-        'absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#1c1c1c] p-6 text-center',
+        'absolute inset-0 flex flex-col items-center justify-center gap-3 bg-navy-soft p-6 text-center',
         className
       )}
     >
-      <span className="text-[10px] tracking-[0.24em] text-[#5a5a5a] uppercase">
+      <span className="text-[10px] tracking-[0.24em] text-white/40 uppercase">
         Фотография лицея
       </span>
-      <span className="max-w-[34ch] text-[13px] leading-snug text-[#7a7a7a] sm:text-[15px]">
+      <span className="max-w-[34ch] text-[13px] leading-snug text-white/60 sm:text-[15px]">
         {image.note}
       </span>
-      <span className="text-[11px] text-[#4f4f4f]">public/images/{image.file}</span>
+      <span className="text-[11px] text-white/35">public/images/{image.file}</span>
     </div>
   );
 }

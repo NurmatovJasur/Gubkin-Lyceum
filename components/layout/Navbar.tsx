@@ -88,8 +88,8 @@ export function Navbar({ logo }: { logo: string | null }) {
     'size-9 shrink-0 items-center justify-center rounded-full border',
     'transition-[background-color,border-color,color] duration-200 ease-brand',
     solid
-      ? 'border-line text-black/70 hover:border-black hover:bg-black hover:text-white'
-      : 'border-white/30 text-white/85 hover:border-white hover:bg-white hover:text-black'
+      ? 'border-line text-ink/70 hover:border-navy hover:bg-navy hover:text-white'
+      : 'border-white/30 text-white/85 hover:border-white hover:bg-white hover:text-ink'
   );
 
   /** В мобильной панели выпадающий список разворачивается в обычные строки. */
@@ -99,7 +99,7 @@ export function Navbar({ logo }: { logo: string | null }) {
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-100 border-b transition-[background-color,border-color,color] duration-500 ease-brand',
-        solid ? 'border-line bg-white text-black' : 'border-white/15 bg-transparent text-white'
+        solid ? 'border-line bg-white text-ink' : 'border-white/15 bg-transparent text-white'
       )}
     >
       <div
@@ -202,7 +202,7 @@ export function Navbar({ logo }: { logo: string | null }) {
             className={cn(
               'hidden border-b pb-0.5 text-[14px] font-bold tracking-[-0.01em] whitespace-nowrap',
               'transition-colors duration-200 ease-brand 2xl:block',
-              solid ? 'border-line-strong hover:border-black' : 'border-white/35 hover:border-white'
+              solid ? 'border-line-strong hover:border-navy' : 'border-white/35 hover:border-white'
             )}
           >
             {site.contacts.phone}
@@ -233,7 +233,7 @@ export function Navbar({ logo }: { logo: string | null }) {
         ref={panelRef}
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 top-[76px] bottom-0 z-110 flex flex-col justify-between gap-8 overflow-y-auto bg-white px-gutter pt-8 pb-[calc(32px+env(safe-area-inset-bottom,0px))] text-black xl:hidden"
+        className="fixed inset-x-0 top-[76px] bottom-0 z-110 flex flex-col justify-between gap-8 overflow-y-auto bg-white px-gutter pt-8 pb-[calc(32px+env(safe-area-inset-bottom,0px))] text-ink xl:hidden"
       >
         <nav aria-label="Мобильная навигация" className="grid border-t border-line">
           {flatNav.map((item, index) => (

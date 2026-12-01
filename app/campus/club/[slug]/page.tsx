@@ -1,0 +1,48 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { clubs, getClub } from '@/data/campusPages';
+import { lifeMenu } from '@/data/asideMenus';
+import { resolveImage, resolveImages } from '@/lib/images';
+import { CampusShell } from '@/components/campus/CampusShell';
+import { PhotoStory } from '@/components/campus/Gallery';
+import styles from '@/components/campus/campus.module.css';
+
+type PageProps = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return clubs.map((club) => ({ slug: club.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const club = getClub((await params).slug);
+  if (!club) return {};
+
+  return {
+    title: `${club.title} — клуб учеников`,
+    alternates: { canonical: `/campus/club/${club.slug}` }
+  };
+}
+
+export default async function ClubDetailPage({ params }: PageProps) {
+  const club = getClub((await params).slug);
+  if (!club) notFound();
+
+  return (
+    <CampusShell
+      title={club.title}
+      crumbs={[{ label: 'Клуб учеников', href: '/campus/club' }]}
+      menu={lifeMenu}
+      activeHref="/campus/club"
+    >
+      <PhotoStory cover={resolveImage(club.cover)} photos={resolveImages(club.photos)}>
+        <div className={styles.article}>
+          {club.text.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </PhotoStory>
+    </CampusShell>
+  );
+}

@@ -54,7 +54,7 @@ export function SectionHeading({
         className={cn(
           'text-h2',
           level === 1 && 'text-h1',
-          tone === 'light' ? 'text-white' : 'text-black'
+          tone === 'light' ? 'text-white' : 'text-ink'
         )}
       >
         <Lines lines={heading} />

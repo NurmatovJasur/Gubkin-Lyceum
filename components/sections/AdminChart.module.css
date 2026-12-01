@@ -1,0 +1,140 @@
+/*
+ * Бегущий свет по линиям схемы руководства (AdminChart.tsx).
+ *
+ * `.flow` — прозрачное окно поверх линии: оно шире самой линии, чтобы было
+ * видно свечение, и обрезает «искру» по краям отрезка. `::before` — сама
+ * искра длиной в отрезок: пролетает его насквозь и ждёт следующего круга.
+ *
+ * Цикл один на всю схему. Порядок задаёт только `animation-delay`: голова
+ * искры проходит отрезок за 0.4с (STEP в AdminChart.tsx), и ровно тогда
+ * стартует следующий — поэтому свет «перетекает» из линии в линию.
+ * 0.4с / 4.8с = 8.333% цикла; ещё столько же уходит на то, чтобы ушёл хвост.
+ */
+
+.flow {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flow::before {
+  content: '';
+  position: absolute;
+  border-radius: 2px;
+  box-shadow:
+    0 0 6px 1px rgb(47 102 224 / 0.55),
+    0 0 2px 0 rgb(141 173 245 / 0.9);
+  opacity: 0;
+  animation: 4.8s linear var(--delay, 0s) infinite both;
+}
+
+/* --- Вертикальные отрезки: свет идёт сверху вниз ------------------------- */
+
+.down {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 11px;
+  margin-left: -5.5px;
+}
+
+.down::before {
+  top: 0;
+  left: 4.5px;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--color-blue-hover));
+  animation-name: flow-down;
+}
+
+/* --- Перекладина: свет расходится от центра в стороны -------------------- */
+
+.left,
+.right {
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 11px;
+  margin-top: -5.5px;
+}
+
+.left::before,
+.right::before {
+  top: 4.5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+
+.left::before {
+  background: linear-gradient(to left, transparent, var(--color-blue-hover));
+  animation-name: flow-left;
+}
+
+.right::before {
+  background: linear-gradient(to right, transparent, var(--color-blue-hover));
+  animation-name: flow-right;
+}
+
+@keyframes flow-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  0.1% {
+    opacity: 1;
+  }
+  16.666% {
+    opacity: 1;
+    transform: translateY(100%);
+  }
+  16.766%,
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes flow-left {
+  0% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  0.1% {
+    opacity: 1;
+  }
+  16.666% {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+  16.766%,
+  100% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes flow-right {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  0.1% {
+    opacity: 1;
+  }
+  16.666% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+  16.766%,
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow {
+    display: none;
+  }
+}

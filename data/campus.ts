@@ -4,9 +4,8 @@ import type { CampusWindow } from '@/types';
  * Секция «Жизнь в лицее»: силуэт здания и арочные «оконца» с фотографиями.
  *
  * Тексты описывают уже упомянутую в согласованных материалах повседневную
- * жизнь лицея (клубы, спорт, мероприятия, инфраструктура). Ссылки ведут
- * только на существующие страницы: у разделов без своей страницы `href: null`.
- * [ТРЕБУЕТСЯ УТОЧНЕНИЕ] нужны ли отдельные страницы «Клуб учеников» и «Спорт».
+ * жизнь лицея (клубы, спорт, мероприятия, инфраструктура). Каждое «оконце»
+ * ведёт на свою страницу раздела app/campus (данные — data/campusPages.ts).
  */
 
 /**
@@ -24,7 +23,7 @@ export const campusWindows: CampusWindow[] = [
   {
     id: 'club',
     title: 'Клуб учеников',
-    href: null,
+    href: '/campus/club',
     image: {
       file: 'news-01.jpg',
       alt: 'Лицеисты и гости с баннером совместного лагеря в холле лицея',
@@ -35,7 +34,7 @@ export const campusWindows: CampusWindow[] = [
   {
     id: 'sports',
     title: 'Спорт',
-    href: null,
+    href: '/campus/sport',
     image: {
       file: 'campus-sports.jpg',
       alt: 'Ученики лицея на спортивном занятии',
@@ -46,7 +45,7 @@ export const campusWindows: CampusWindow[] = [
   {
     id: 'facilities',
     title: 'Инфраструктура лицея',
-    href: '/about',
+    href: '/campus/facilities',
     image: {
       file: 'life-01.jpg',
       alt: 'Учащиеся академического лицея имени И.М. Губкина на уроке в аудитории',
@@ -57,7 +56,7 @@ export const campusWindows: CampusWindow[] = [
   {
     id: 'events',
     title: 'Мероприятия и активности',
-    href: '/news',
+    href: '/campus/events',
     image: {
       file: 'about-04.jpg',
       alt: 'Учащиеся лицея с гостями в актовом зале',

@@ -15,14 +15,14 @@ type PageHeroProps = {
 /** Компактный hero внутренних страниц: фотография, крошки, заголовок. */
 export function PageHero({ image, title, intro, breadcrumb }: PageHeroProps) {
   return (
-    <section className="relative flex min-h-[clamp(460px,68vh,720px)] items-end overflow-hidden bg-black text-white">
+    <section className="relative flex min-h-[clamp(460px,68vh,720px)] items-end overflow-hidden bg-navy text-white">
       <Parallax strength={0.1} className="absolute inset-0">
         <div data-parallax-target className="absolute inset-0 scale-110">
           <Media image={image} sizes="100vw" priority quality={85} />
         </div>
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-linear-to-b from-black/55 via-black/25 via-40% to-black/80"
+          className="absolute inset-0 bg-linear-to-b from-navy/55 via-navy/25 via-40% to-navy/80"
         />
       </Parallax>
 

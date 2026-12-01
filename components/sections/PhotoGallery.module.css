@@ -1,0 +1,406 @@
+/*
+ * Фотогалерея «Лицей в кадре» — клон секции «Фотогалерея» с
+ * proweb.uz/ru/courses/ai (их CourseGallery.css + StudentWorksSlider).
+ *
+ * Размеры, брейкпоинты (768 / 1921 / 2500 / 2800), тайминги и шрифт взяты из
+ * оригинала без изменений. Тема своя: вместо чёрной — светлая, все цвета —
+ * токены палитры сайта (переменные ниже). Вертикальные отступы тоже свои,
+ * в ритме остальных секций.
+ *
+ * Объявления оригинала с пробелом перед `px` (например `font-size: 40 px`)
+ * браузер отбрасывает — они на вид не влияют и сюда не перенесены.
+ */
+
+.section,
+.slider {
+  --gallery-bg: var(--color-mist);
+  --gallery-title: var(--color-ink);
+  --gallery-button-bg: var(--color-blue);
+  --gallery-button-text: var(--color-white);
+  --gallery-overlay: rgb(255 255 255 / 0.96);
+  --gallery-bar-bg: var(--color-cloud);
+  --gallery-bar-text: var(--color-ink);
+  --gallery-count-bg: var(--color-white);
+  --gallery-count-text: var(--color-ink);
+  --gallery-control-bg: var(--color-blue);
+  --gallery-control-icon: var(--color-white);
+  --gallery-close-bg: var(--color-cloud);
+  --gallery-close-icon: var(--color-ink);
+
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 16px;
+  line-height: normal;
+  letter-spacing: normal;
+  color: var(--gallery-title);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.section {
+  background: var(--gallery-bg);
+  padding: var(--spacing-section) 0;
+}
+
+/*
+ * Шире 1199px телефоны из секции соцсетей (она идёт следом) выезжают вверх
+ * на 60px поверх этой секции — добавляем их к отступу, чтобы до них оставался
+ * обычный воздух. См. `.mockups` в Socials.module.css.
+ */
+@media (min-width: 1200px) {
+  .section {
+    padding-bottom: calc(var(--spacing-section) + 60px);
+  }
+}
+
+.container {
+  margin: 0 auto;
+  max-width: 1375px;
+  padding: 0 calc(60px - 2.34375vw);
+  width: 100%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.title {
+  font-size: calc(17.14286px + 2.23214vw);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: normal;
+}
+
+.box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  min-height: 850px;
+  gap: calc(4.28571px + 1.33929vw);
+}
+
+.item {
+  aspect-ratio: 435 / 410;
+  border-radius: 10px;
+  cursor: pointer;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.item:nth-child(2) {
+  aspect-ratio: 870 / 410;
+  grid-column: span 2;
+}
+
+.itemImg {
+  border-radius: 10px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.button {
+  background: var(--gallery-button-bg);
+  border-radius: 10px;
+  color: var(--gallery-button-text);
+  transition: background-color 0.2s var(--ease-brand);
+  cursor: pointer;
+  user-select: none;
+  font-size: calc(15.71429px + 0.22321vw);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: normal;
+  max-width: fit-content;
+  padding: 15px calc(52.85714px + 0.89286vw);
+  width: 100%;
+}
+
+.button:hover {
+  --gallery-button-bg: var(--color-blue-hover);
+}
+
+/* Смена пятёрки кадров: сначала все гаснут, потом новые проявляются. */
+.enter {
+  animation: itemIn 0.6s ease both;
+}
+
+.leave {
+  animation: itemOut 0.6s ease 0.2s both;
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes itemOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- Просмотрщик */
+
+.slider {
+  position: fixed;
+  inset: 0;
+  /* Выше шапки (100), мобильного меню (110) и кнопки помощи (120). */
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px 10px;
+  background: var(--gallery-overlay);
+  backdrop-filter: blur(1px);
+  user-select: none;
+}
+
+.slider:focus {
+  outline: none;
+}
+
+.sliderContent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  max-height: 80vh;
+  width: 100%;
+}
+
+.list {
+  position: relative;
+  width: 100%;
+  height: 650px;
+  border-radius: 10px;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  border-radius: 10px;
+  transform: translate(-50%);
+  visibility: hidden;
+  z-index: 0;
+}
+
+.slideActive {
+  visibility: visible;
+  z-index: 1;
+}
+
+.slideImg {
+  height: 100%;
+  /* Сброс Tailwind preflight: в оригинале ширина кадра не ограничена. */
+  max-width: none;
+  border-radius: 10px;
+}
+
+.close {
+  position: absolute;
+  top: -40px;
+  right: -30px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.close svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.close circle {
+  fill: var(--gallery-close-bg);
+}
+
+.close path {
+  stroke: var(--gallery-close-icon);
+}
+
+.count {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 2;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: var(--gallery-count-bg);
+  color: var(--gallery-count-text);
+  font-size: calc(13.85714px + 0.11161vw);
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  width: 600px;
+  max-width: 600px;
+  padding: 14px 30px;
+  border-radius: 40px;
+  background: var(--gallery-bar-bg);
+  color: var(--gallery-bar-text);
+}
+
+.barName {
+  padding: 14px 0 15px;
+  font-size: calc(12.85714px + 0.11161vw);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.controls {
+  display: flex;
+  gap: 19px;
+}
+
+.prev,
+.next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  background: var(--gallery-control-bg);
+  cursor: pointer;
+}
+
+.controls path {
+  stroke: var(--gallery-control-icon);
+}
+
+.prev {
+  padding-right: 3px;
+}
+
+.next {
+  padding-left: 3px;
+}
+
+/* ---------------------------------------------------------------- Брейкпоинты */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 calc(9.57143px + 2.00893vw);
+  }
+
+  .title {
+    font-size: calc(10.85714px + 3.79464vw);
+    text-align: center;
+  }
+
+  .box {
+    grid-template-columns: repeat(1, 1fr);
+    max-width: calc(85.71429px + 66.96429vw);
+    min-height: 935px;
+    gap: calc(11.42857px + 1.11607vw);
+  }
+
+  .item,
+  .item:nth-child(2) {
+    aspect-ratio: 270 / 140;
+  }
+
+  .item:nth-child(2) {
+    grid-column: auto;
+  }
+
+  .button {
+    font-size: calc(14.57143px + 0.44643vw);
+    padding: 15px calc(48.28571px + 1.78571vw);
+  }
+
+  .slider {
+    padding: 20px;
+  }
+
+  .list {
+    max-height: 60vh;
+  }
+
+  .slide {
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    max-width: 100%;
+    height: auto;
+    transform: translate(-50%, -50%);
+  }
+
+  .slideImg {
+    max-width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+  }
+
+  .close {
+    top: -40px;
+    right: 0;
+    width: 26px;
+    height: 26px;
+  }
+
+  .bar {
+    width: 100%;
+    padding: 8px 18px;
+  }
+
+  .barName {
+    max-width: 70%;
+  }
+
+  .controls {
+    align-items: center;
+    gap: calc(6.85714px + 0.66964vw);
+  }
+
+  .prev,
+  .next {
+    width: 35px;
+    height: 35px;
+  }
+
+  .controls svg {
+    width: 8px;
+  }
+}
+
+@media (min-width: 1921px) {
+  .container {
+    max-width: 1580px;
+  }
+}
+
+@media (min-width: 2500px) {
+  .container {
+    max-width: 1650px;
+  }
+}
+
+@media (min-width: 2800px) {
+  .container {
+    max-width: 1800px;
+  }
+}

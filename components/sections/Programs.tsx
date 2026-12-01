@@ -1,10 +1,6 @@
-import Link from 'next/link';
-import type { Direction } from '@/types';
 import { directions } from '@/data/directions';
 import { programsIntro } from '@/data/content';
-import { resolveImage } from '@/lib/images';
-import { Media } from '@/components/ui/Media';
-import { ProgramIcon } from '@/components/ui/ProgramIcon';
+import { ProgramCard } from '@/components/ui/ProgramCard';
 import { AosReveal } from '@/components/animations/AosReveal';
 import styles from './Programs.module.css';
 
@@ -24,32 +20,6 @@ import styles from './Programs.module.css';
  * `data-aos-delay` с шагом 100мс, так что вторая строка подхватывает первую.
  * Воспроизведено на GSAP ScrollTrigger — components/animations/AosReveal.tsx.
  */
-function ProgramCard({ direction }: { direction: Direction }) {
-  const image = resolveImage(direction.image);
-
-  return (
-    <Link href={`/directions/${direction.slug}`} className={styles.card}>
-      <div className={styles.cardImage}>
-        <Media image={image} sizes="(max-width: 767px) 100vw, 410px" />
-      </div>
-
-      <div className={styles.cardHeader}>
-        <h3 className={styles.cardTitle}>{direction.title}</h3>
-        <div className={styles.cardIcon}>
-          <ProgramIcon id={direction.id} />
-        </div>
-      </div>
-
-      <div className={styles.cardDivider} />
-
-      <span className={styles.cardLink}>
-        Подробнее
-        <i className={`${styles.icon} ${styles.iconArrowRight}`} aria-hidden="true" />
-      </span>
-    </Link>
-  );
-}
-
 export function Programs() {
   return (
     <section id="directions" className={styles.section}>

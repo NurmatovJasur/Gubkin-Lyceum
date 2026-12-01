@@ -62,10 +62,10 @@ components/
   layout/               Navbar, Footer, FloatingHelp, Brand
   sections/             секции страниц (Hero, About, Directions, News…)
   ui/                   Button, SectionHeading, Media, карточки
-  animations/           Reveal, ImageReveal, Parallax, MagneticButton, CountUp
+  animations/           Reveal, ImageReveal, Parallax, MagneticButton
 data/                   контент: направления, преподаватели, новости, FAQ, статистика
 lib/                    images (разрешение путей к фото), gsap, utils
-types/                  Direction, Teacher, NewsArticle, FAQItem, Contact, Statistic
+types/                  Direction, Teacher, NewsArticle, FAQItem, Contact
 site.config.ts          контакты, SEO, домен, карта
 public/images/          сюда кладутся настоящие фотографии
 ```
@@ -151,8 +151,10 @@ GSAP-компоненты не создают разметку: они обор�
 Все токены — в `app/globals.css` в блоке `@theme`, оттуда они доступны как
 обычные Tailwind-утилиты:
 
-- палитра: `#FFFFFF`, `#0A0A0A`, `#1A1A1A`, `#F5F5F5`, `#E7E7E7`, `#2457D6`
-  (+ служебные оттенки текста и тёмно-синий для CTA);
+- палитра: одна гамма — тёмно-синий `navy` `#0A1633` (тёмные блоки), акцент
+  `blue` `#1F52CC`, текст `ink` `#0C1530`, холодные светлые `mist` / `cloud` /
+  `tint`. Новые цвета в компонентах не заводим, в `*.module.css` — только
+  `var(--color-…)`; чёрного, зелёного и многоцветных градиентов нет;
 - типографика: `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-lead`,
   `text-body`, `text-eyebrow`, `text-label` — все размеры на `clamp()`;
 - сетка: `max-w-site` (1440px), `px-gutter`, `py-section`;

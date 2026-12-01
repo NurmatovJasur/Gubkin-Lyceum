@@ -8,13 +8,13 @@ import { cn } from '@/lib/utils';
 type Tone = 'dark' | 'light';
 
 const trigger: Record<Tone, string> = {
-  dark: 'border-line text-black hover:border-black',
+  dark: 'border-line text-ink hover:border-navy',
   light: 'border-white/30 text-white hover:border-white'
 };
 
 const panel: Record<Tone, string> = {
-  dark: 'border-line bg-white text-black',
-  light: 'border-white/15 bg-black/85 text-white backdrop-blur-md'
+  dark: 'border-line bg-white text-ink',
+  light: 'border-white/15 bg-navy/85 text-white backdrop-blur-md'
 };
 
 /** Ключ выбранного языка в localStorage. */
@@ -150,7 +150,7 @@ export function LangSwitcher({ tone = 'dark', className }: { tone?: Tone; classN
         hidden={!open}
         className={cn(
           'absolute top-[calc(100%+10px)] right-0 z-10 min-w-[168px] overflow-hidden',
-          'rounded-xl border py-1 shadow-[0_20px_44px_rgba(10,10,10,0.18)]',
+          'rounded-xl border py-1 shadow-[0_20px_44px_rgba(10,22,51,0.18)]',
           panel[tone]
         )}
       >

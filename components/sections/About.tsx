@@ -1,11 +1,9 @@
 import Link from 'next/link';
 import { about } from '@/data/content';
-import { aboutCards } from '@/data/statistics';
 import { aboutGallery } from '@/data/gallery';
 import { resolveImages } from '@/lib/images';
 import { AboutPhotoSlider } from '@/components/ui/AboutPhotoSlider';
-import { AboutCardIcon, AboutCardBack } from '@/components/sections/AboutIcons';
-import { AboutCounters } from '@/components/sections/AboutCounters';
+import { StatCards } from '@/components/ui/StatCards';
 import styles from './About.module.css';
 
 /**
@@ -48,37 +46,7 @@ export function About() {
           </div>
         </div>
 
-        <AboutCounters className={styles.colCards}>
-          <div className={styles.cards}>
-            {aboutCards.map((card) => {
-              const gradientId = `about-card-${card.id}`;
-              return (
-                <div key={card.id} className={styles.cardCell}>
-                  <div className={styles.card}>
-                    <div className={styles.cardIcon}>
-                      <AboutCardIcon icon={card.icon} gradientId={gradientId} />
-                    </div>
-                    {/* Пустой при загрузке — заполняет счётчик, как в оригинале.
-                        Неподтверждённая цифра остаётся видимым «[УТОЧНИТЬ]». */}
-                    {card.value ? (
-                      <span className={styles.cardCount} data-count={card.value}>
-                        {card.value}
-                      </span>
-                    ) : (
-                      <span className={styles.cardCount} data-pending="true">
-                        [УТОЧНИТЬ]
-                      </span>
-                    )}
-                    <h3 className={styles.cardTitle}>{card.label}</h3>
-                    <div className={styles.cardBack}>
-                      <AboutCardBack icon={card.icon} gradientId={gradientId} />
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </AboutCounters>
+        <StatCards className={styles.colCards} />
       </div>
     </section>
   );

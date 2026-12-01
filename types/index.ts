@@ -41,6 +41,8 @@ export type SiteImage = {
   /** Что именно нужно снять — печатается на заглушке. */
   note: string;
   ratio: AspectRatio;
+  /** Короткая подпись под кадром в полноэкранном просмотре. */
+  caption?: string;
 };
 
 /** Фотография, готовая к выводу: путь разрешён, известно, заглушка это или нет. */
@@ -148,13 +150,6 @@ export type Contact = {
   mapQuery: string;
 };
 
-export type Statistic = {
-  id: string;
-  /** null → цифра не подтверждена администрацией, выводится «[УТОЧНИТЬ]». */
-  value: string | null;
-  label: string;
-};
-
 export type Advantage = {
   number: string;
   title: string;
@@ -184,5 +179,62 @@ export type CampusWindow = {
   id: string;
   title: string;
   href: string | null;
+  image: SiteImage;
+};
+
+/* --- Страницы раздела «Жизнь в лицее» (app/campus) ------------------------ */
+
+/** Пункт бокового меню: ссылка или раскрывающийся список. */
+export type CampusMenuLink =
+  | { label: string; href: string; children?: never }
+  | { label: string; href?: never; children: { label: string; href: string }[] };
+
+export type CampusMenu = { title: string; links: CampusMenuLink[] };
+
+export type CampusClub = {
+  slug: string;
+  title: string;
+  cover: SiteImage;
+  text: string[];
+  /** Кадры карусели под текстом; пустой список — карусели нет. */
+  photos: SiteImage[];
+};
+
+export type CampusIcon =
+  | 'classroom'
+  | 'computer'
+  | 'lab'
+  | 'hall'
+  | 'library'
+  | 'canteen'
+  | 'gym'
+  | 'medical'
+  | 'office';
+
+export type CampusFacility = {
+  slug: string;
+  title: string;
+  icon: CampusIcon;
+  photos: SiteImage[];
+};
+
+export type CampusFacilityGroup = {
+  id: string;
+  title: string;
+  tone: 'primary' | 'secondary';
+  /** Крупные цветные плитки с цифрой; `null` — цифра не подтверждена. */
+  stats: (CampusFacility & { count: string | null })[];
+  /** Белые плитки без цифр. */
+  items: CampusFacility[];
+};
+
+export type CampusEvent = {
+  slug: string;
+  title: string;
+  place: string | null;
+  /** ISO-дата или null. */
+  date: string | null;
+  time: string | null;
+  text: string[];
   image: SiteImage;
 };

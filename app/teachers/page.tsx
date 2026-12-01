@@ -6,7 +6,8 @@ import { teachers, teacherRanks } from '@/data/teachers';
 import { resolveImage } from '@/lib/images';
 import { Container, Section } from '@/components/ui/Container';
 import { TeachersByRank } from '@/components/sections/TeachersByRank';
-import { AdmissionCTA } from '@/components/sections/AdmissionCTA';
+import { PageWithAside } from '@/components/layout/PageWithAside';
+import { lyceumMenu } from '@/data/asideMenus';
 
 export const metadata: Metadata = {
   title: 'Преподаватели',
@@ -37,12 +38,13 @@ export default function TeachersPage() {
         title={teachersIntro.heading}
         text={teachersIntro.text}
       />
-      <Section id="teachers">
-        <Container>
-          <TeachersByRank groups={groups} />
-        </Container>
-      </Section>
-      <AdmissionCTA />
+      <PageWithAside menu={lyceumMenu} activeHref="/teachers">
+        <Section id="teachers">
+          <Container>
+            <TeachersByRank groups={groups} />
+          </Container>
+        </Section>
+      </PageWithAside>
     </>
   );
 }

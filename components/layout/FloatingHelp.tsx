@@ -44,7 +44,7 @@ export function FloatingHelp() {
       <div
         id="help-menu"
         hidden={!open}
-        className="w-[min(280px,calc(100vw-32px))] border border-line bg-white shadow-[0_18px_50px_rgba(10,10,10,0.14)]"
+        className="w-[min(280px,calc(100vw-32px))] border border-line bg-white shadow-[0_18px_50px_rgba(10,22,51,0.14)]"
       >
         <a
           href={site.contacts.phoneHref}
@@ -91,8 +91,8 @@ export function FloatingHelp() {
         aria-label={open ? 'Закрыть меню помощи' : 'Помощь и контакты'}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          'flex size-[50px] items-center justify-center rounded-edge text-white shadow-[0_10px_30px_rgba(10,10,10,0.18)] transition-colors duration-200 ease-brand sm:size-14',
-          open ? 'bg-blue' : 'bg-black hover:bg-blue'
+          'flex size-[50px] items-center justify-center rounded-edge text-white shadow-[0_10px_30px_rgba(10,22,51,0.18)] transition-colors duration-200 ease-brand sm:size-14',
+          open ? 'bg-blue' : 'bg-navy hover:bg-blue'
         )}
       >
         {open ? (

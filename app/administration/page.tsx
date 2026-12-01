@@ -8,8 +8,9 @@ import {
 import { resolveImage } from '@/lib/images';
 import { InnerHero } from '@/components/sections/PageHero';
 import { AdminChart, type ChartLevel } from '@/components/sections/AdminChart';
-import { AdmissionCTA } from '@/components/sections/AdmissionCTA';
 import { Container, Section } from '@/components/ui/Container';
+import { PageWithAside } from '@/components/layout/PageWithAside';
+import { lyceumMenu } from '@/data/asideMenus';
 
 export const metadata: Metadata = {
   title: 'Администрация',
@@ -57,26 +58,27 @@ export default function AdministrationPage() {
         text={administrationIntro.text}
       />
 
-      <Section className="relative overflow-hidden bg-mist">
-        {/* Фон схемы: сетка точек, растворяющаяся к краям. */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 text-line-strong"
-          style={{
-            backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-            opacity: 0.45,
-            maskImage: 'radial-gradient(68% 52% at 50% 38%, #000, transparent)',
-            WebkitMaskImage: 'radial-gradient(68% 52% at 50% 38%, #000, transparent)'
-          }}
-        />
+      <PageWithAside menu={lyceumMenu} activeHref="/administration">
+        <Section className="relative overflow-hidden bg-mist">
+          {/* Фон схемы: сетка точек, растворяющаяся к краям. */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 text-line-strong"
+            style={{
+              backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)',
+              backgroundSize: '28px 28px',
+              opacity: 0.45,
+              maskImage: 'radial-gradient(68% 52% at 50% 38%, #000, transparent)',
+              WebkitMaskImage: 'radial-gradient(68% 52% at 50% 38%, #000, transparent)'
+            }}
+          />
 
-        <Container className="relative">
-          <AdminChart levels={levels} />
-        </Container>
-      </Section>
+          <Container className="relative">
+            <AdminChart levels={levels} />
+          </Container>
+        </Section>
+      </PageWithAside>
 
-      <AdmissionCTA />
     </>
   );
 }

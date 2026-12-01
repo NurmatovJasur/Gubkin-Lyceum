@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { site } from '@/site.config';
 import { InnerHero } from '@/components/sections/PageHero';
 import { Contacts } from '@/components/sections/Contacts';
-import { AdmissionCTA } from '@/components/sections/AdmissionCTA';
+import { PageWithAside } from '@/components/layout/PageWithAside';
+import { lyceumMenu } from '@/data/asideMenus';
 
 export const metadata: Metadata = {
   title: 'Контакты',
@@ -22,8 +23,9 @@ export default function ContactsPage() {
         title={['Как нас найти', 'и связаться.']}
         text="Приёмная комиссия отвечает на вопросы о направлениях, поступлении и учебном процессе."
       />
-      <Contacts heading="Контакты лицея" />
-      <AdmissionCTA />
+      <PageWithAside menu={lyceumMenu} activeHref="/contacts">
+        <Contacts heading="Контакты лицея" />
+      </PageWithAside>
     </>
   );
 }

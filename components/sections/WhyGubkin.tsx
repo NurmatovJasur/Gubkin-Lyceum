@@ -19,7 +19,7 @@ export function WhyGubkin() {
                 <p
                   className={
                     index === 0
-                      ? 'text-[clamp(19px,1.85vw,28px)] leading-[1.4] tracking-[-0.015em] text-black'
+                      ? 'text-[clamp(19px,1.85vw,28px)] leading-[1.4] tracking-[-0.015em] text-ink'
                       : 'text-[clamp(16px,1.25vw,20px)] leading-relaxed text-ink'
                   }
                 >

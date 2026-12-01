@@ -139,7 +139,7 @@ export function ParallaxComponent({ images, className }: ParallaxComponentProps)
             key={image.file}
             data-layer
             className={cn(
-              'w-full overflow-hidden bg-black',
+              'w-full overflow-hidden bg-navy',
               stacked ? 'absolute inset-0 will-change-transform' : 'relative h-(--frame)'
             )}
             // Никаких стартовых transform в разметке: GSAP принял бы их за

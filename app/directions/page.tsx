@@ -3,7 +3,8 @@ import { site } from '@/site.config';
 import { directionsIntro } from '@/data/content';
 import { Directions } from '@/components/sections/Directions';
 import { InnerHero } from '@/components/sections/PageHero';
-import { AdmissionCTA } from '@/components/sections/AdmissionCTA';
+import { PageWithAside } from '@/components/layout/PageWithAside';
+import { admissionMenu } from '@/data/asideMenus';
 
 export const metadata: Metadata = {
   title: 'Направления обучения',
@@ -25,8 +26,9 @@ export default function DirectionsPage() {
         title={directionsIntro.heading}
         text={directionsIntro.text}
       />
-      <Directions withHeading={false} />
-      <AdmissionCTA />
+      <PageWithAside menu={admissionMenu} activeHref="/directions">
+        <Directions />
+      </PageWithAside>
     </>
   );
 }

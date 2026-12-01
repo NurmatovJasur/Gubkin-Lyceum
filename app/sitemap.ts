@@ -15,6 +15,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/admission', priority: 0.9 },
     { path: '/teachers', priority: 0.7 },
     { path: '/news', priority: 0.7 },
+    { path: '/campus/club', priority: 0.5 },
+    { path: '/campus/sport', priority: 0.5 },
+    { path: '/campus/facilities', priority: 0.5 },
+    { path: '/campus/events', priority: 0.5 },
     { path: '/contacts', priority: 0.7 },
     { path: '/privacy', priority: 0.2 }
   ];

@@ -45,7 +45,7 @@
   z-index: 1;
 }
 
-/* Силуэт здания: оригинальный `images/frame.png`. */
+/* Силуэт здания: оригинальный `images/frame.png` в тонах палитры. */
 .section::before {
   content: '';
   position: absolute;
@@ -53,7 +53,7 @@
   top: 0;
   width: 100%;
   height: 100%;
-  background-image: url('/images/campus-frame.png');
+  background-image: url('/images/campus-skyline.png');
   background-repeat: no-repeat;
   background-position: center 0;
   background-size: 100% auto;
@@ -68,7 +68,7 @@
   bottom: 0;
   right: 0;
   height: 50%;
-  background-color: rgb(217, 234, 253);
+  background-color: var(--color-tint);
   z-index: -2;
 }
 
@@ -163,7 +163,7 @@
 }
 
 .title {
-  color: #070c1c;
+  color: var(--color-ink);
   font-size: var(--size-text-48);
   font-weight: var(--weight-700);
   line-height: 120%;
@@ -172,24 +172,20 @@
   text-align: center;
 }
 
-/* Последние слова заголовка — градиентной заливкой, как в оригинале. */
+/* Последние слова заголовка — акцентным цветом. */
 .title span {
-  background: linear-gradient(90deg, #145795 0%, #118c6c 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-blue);
 }
 
 .text {
   max-width: 560px;
-  color: #070c1c;
+  color: var(--color-muted);
   text-align: center;
   font-size: var(--size-text-18);
   font-style: normal;
   font-weight: var(--weight-500);
   line-height: 140%;
   letter-spacing: -0.36px;
-  opacity: 0.6;
   margin-bottom: 80px;
 }
 
@@ -355,13 +351,13 @@
 
 .itemImage {
   position: relative;
-  border: 8px solid #a1c2e7;
+  border: 8px solid var(--color-tint-strong);
   border-radius: 120px 120px 24px 24px;
   overflow: hidden;
   aspect-ratio: 0.7982;
   margin-bottom: 12px;
-  /* Арка приподнята над «землёй» секции — тень того же синего, что и рамка. */
-  box-shadow: 0 18px 38px -22px rgba(20, 87, 149, 0.45);
+  /* Арка приподнята над «землёй» секции — тень тёмно-синяя. */
+  box-shadow: 0 18px 38px -22px color-mix(in srgb, var(--color-navy) 38%, transparent);
   transition:
     transform 0.5s var(--ease-out-brand),
     border-color 0.4s ease,
@@ -383,8 +379,8 @@
 a.item:hover .itemImage,
 a.item:focus-visible .itemImage {
   transform: translateY(-6px);
-  border-color: #7ba7db;
-  box-shadow: 0 28px 52px -20px rgba(20, 87, 149, 0.55);
+  border-color: var(--color-blue-light);
+  box-shadow: 0 28px 52px -20px color-mix(in srgb, var(--color-navy) 46%, transparent);
 }
 
 a.item:hover .itemImage img,
@@ -398,11 +394,11 @@ a.item:focus-visible {
 
 a.item:hover .itemTitle,
 a.item:focus-visible .itemTitle {
-  color: #145795;
+  color: var(--color-blue);
 }
 
 .itemTitle {
-  color: #070c1c;
+  color: var(--color-ink);
   text-align: center;
   font-size: var(--size-text-20);
   font-weight: var(--weight-500);
@@ -454,14 +450,14 @@ a.item:focus-visible .itemTitle {
 
 .navButton {
   border-radius: 12px;
-  border: 1px solid #a1c2e7;
-  background: #d9eafd;
+  border: 1px solid var(--color-tint-strong);
+  background: var(--color-tint);
   font-size: calc(var(--size-btn-48) / 2 - 2px);
   width: var(--size-btn-48);
   aspect-ratio: 1/1;
   padding: 0;
   cursor: pointer;
-  color: #000;
+  color: var(--color-ink);
   line-height: 1;
   text-align: center;
   pointer-events: auto;
@@ -496,7 +492,7 @@ a.item:focus-visible .itemTitle {
 .dot {
   width: 14px;
   height: 8px;
-  background-color: rgba(42, 64, 122, 1);
+  background-color: var(--color-navy);
   border: 0;
   padding: 0;
   border-radius: 8px;

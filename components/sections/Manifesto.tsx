@@ -42,7 +42,7 @@ export function Manifesto() {
     <section ref={root} aria-label="Манифест лицея">
       <Container>
         <figure>
-          <div data-manifesto-rule aria-hidden="true" className="h-px origin-left bg-black" />
+          <div data-manifesto-rule aria-hidden="true" className="h-px origin-left bg-navy" />
 
           <div className="grid gap-y-6 py-[clamp(40px,5vw,80px)] lg:grid-cols-12 lg:gap-x-8">
             <p
@@ -54,7 +54,7 @@ export function Manifesto() {
             </p>
 
             <div className="lg:col-span-9">
-              <blockquote className="max-w-[1080px] text-[clamp(28px,3.7vw,56px)] leading-[1.16] font-bold tracking-[-0.032em] text-black">
+              <blockquote className="max-w-[1080px] text-[clamp(28px,3.7vw,56px)] leading-[1.16] font-bold tracking-[-0.032em] text-ink">
                 {manifesto.lines.map((line) => (
                   <span key={line.text} className="block">
                     <Words text={line.text} />
@@ -71,7 +71,7 @@ export function Manifesto() {
                 data-manifesto-caption
                 className="mt-[clamp(24px,3vw,40px)] flex items-center gap-4 text-body text-muted"
               >
-                <span aria-hidden="true" className="h-px w-10 bg-black" />
+                <span aria-hidden="true" className="h-px w-10 bg-navy" />
                 {caption.source}
               </figcaption>
             </div>

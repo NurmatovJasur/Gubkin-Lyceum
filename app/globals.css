@@ -6,38 +6,43 @@
    Все значения доступны как Tailwind-утилиты: bg-blue, text-h2, py-section…
    ========================================================================== */
 
-@theme {
-  /* --- Палитра ---------------------------------------------------------- */
-  --color-white: #ffffff;
-  --color-black: #0a0a0a;
-  --color-ink: #1a1a1a;
-  --color-mist: #fafafa;
-  --color-cloud: #f5f5f5;
-  --color-line: #e7e7e7;
-  --color-line-strong: #d6d6d6;
-  --color-blue: #2457d6;
-  --color-blue-hover: #3a6be8;
-  --color-blue-deep: #1b43ab;
-  --color-blue-light: #7092e4;
-  --color-navy: #0a1a3c;
+/* `static` — переменные попадают в CSS всегда: на них ссылаются *.module.css. */
+@theme static {
+  /* --- Палитра ----------------------------------------------------------
+     Одна гамма: тёмно-синий + один синий акцент + холодные нейтральные.
+     Новые цвета в компонентах не заводим — берём токен отсюда.
+     «Чёрного» на сайте нет: тёмный фон — navy, тёмный текст — ink.
+     Цветными остаются только фотографии и логотип лицея.
+     ---------------------------------------------------------------------- */
 
-  /*
-   * Секция «Жизнь в лицее»: небо, силуэт здания и рамки арок.
-   *
-   * По макету вся секция залита одним тоном: корпус здания и фон под арками
-   * совпадают (`campus` = `campus-wall`), а здание читается только кромкой
-   * крыши. Второй тон (`edge` = `arch`) — эта кромка и рамка «оконца».
-   */
-  --color-campus: #d9eafd;
-  --color-campus-wall: #d9eafd;
-  --color-campus-edge: #a1c2e7;
-  --color-campus-deep: #a1c2e7;
-  --color-campus-arch: #a1c2e7;
-  --color-campus-dot: #2a407a;
+  /* Исключение: только для затемнения поверх фото на первом экране (Hero). */
+  --color-black: #0a0a0a;
+
+  /* Тёмные поверхности */
+  --color-navy: #0a1633; /* подвал, первый экран, тёмные карточки */
+  --color-navy-soft: #13244d; /* приподнятые тёмные блоки и hover */
+
+  /* Акцент */
+  --color-blue: #1f52cc; /* кнопки, ссылки, выделение в заголовках */
+  --color-blue-hover: #2f66e0;
+  --color-blue-deep: #173f9f;
+  --color-blue-light: #8dadf5; /* акцент на тёмном фоне */
+
+  /* Светлые поверхности */
+  --color-white: #ffffff;
+  --color-mist: #f7f9fc;
+  --color-cloud: #eef2f9;
+  --color-tint: #e8effb; /* голубая заливка секции «Жизнь в лицее» */
+  --color-tint-strong: #b9cbec; /* её кромки и рамки */
+
+  /* Линии */
+  --color-line: #e2e7f1;
+  --color-line-strong: #cbd3e4;
 
   /* Текст */
-  --color-muted: #565656;
-  --color-subtle: #8a8a8a;
+  --color-ink: #0c1530;
+  --color-muted: #4a546d;
+  --color-subtle: #69728a;
 
   /* --- Типографика ------------------------------------------------------ */
   --font-sans: Arial, 'Helvetica Neue', Helvetica, sans-serif;
@@ -90,7 +95,7 @@
   --ease-brand: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-out-brand: cubic-bezier(0.16, 1, 0.3, 1);
   /* Скругления: кнопки и мелкие плашки / фотографии. */
-  --radius-edge: 2px;
+  --radius-edge: 12px;
   --radius-media: clamp(14px, 1.4vw, 22px);
 }
 
@@ -107,7 +112,7 @@
 
   body {
     background: var(--color-white);
-    color: var(--color-black);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: 1.65;
@@ -126,6 +131,22 @@
   h3,
   h4 {
     font-weight: 700;
+  }
+
+  /*
+   * Текст не меняет размеры вёрстки: слово, которое не помещается целиком,
+   * переносится. Обычные строки это правило не затрагивает.
+   */
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  li,
+  dt,
+  dd,
+  a {
+    overflow-wrap: break-word;
   }
 
   ::selection {
@@ -266,19 +287,40 @@
   font-display: block;
 }
 
-/* ==========================================================================
-   ПОДВАЛ ПОД СЕКЦИЕЙ СОЦСЕТЕЙ
-   --------------------------------------------------------------------------
-   В оригинале (newuu.uz) полоса `.footer-top` и подвал `.footer-bottom` —
-   соседние блоки без зазора: телефоны вылезают из полосы на 60px вниз и
-   уходят под подвал, у которого `position: relative; z-index: 2`.
+/* Inter — гарнитура фотогалереи, склонированной с proweb.uz
+   (PhotoGallery.module.css). Подмножества и unicode-range — как у Google Fonts. */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-cyrillic-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
 
-   Здесь полоса — секция `#socials` в конце страницы, а подвал общий для
-   всех страниц и отбит от контента `margin-top`. На страницах с секцией
-   соцсетей этот отступ нужно убрать, иначе телефоны повиснут в воздухе.
-   Само перекрытие даёт `relative z-[2]` на `<footer>`.
-   ========================================================================== */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-cyrillic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
 
-body:has(#socials) > footer {
-  margin-top: 0;
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-latin-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }

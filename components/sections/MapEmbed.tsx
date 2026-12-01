@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { MapPin } from 'lucide-react';
 import { site, mapEmbed } from '@/site.config';
+import { ExpandMap } from '@/components/ui/expand-map';
+import { MapPreview } from '@/components/ui/map-preview';
 
 /**
  * Карта подгружается только по клику пользователя.
@@ -16,29 +18,29 @@ export function MapEmbed() {
   return (
     <div className="relative aspect-3/2 overflow-hidden border border-line bg-cloud lg:aspect-4/3">
       {loaded ? (
-        <iframe
+        <ExpandMap
           src={mapEmbed()}
           title="Карта: расположение академического лицея имени И.М. Губкина"
-          loading="lazy"
-          allowFullScreen
-          referrerPolicy="no-referrer-when-downgrade"
-          className="size-full border-0"
         />
       ) : (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-[18px] bg-[linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] bg-size-[56px_56px] bg-center p-6 text-center">
-          {/* [ТРЕБУЕТСЯ УТОЧНЕНИЕ] точных координат для более точной метки */}
-          <p className="max-w-[24ch] bg-white px-4 py-2.5 text-[clamp(15px,1.2vw,18px)] font-bold tracking-[-0.01em]">
-            {site.contacts.addressFull}
-          </p>
-          <button
-            type="button"
-            onClick={() => setLoaded(true)}
-            className="inline-flex h-[52px] items-center gap-[10px] rounded-edge bg-black px-6 text-[15px] font-bold text-white transition-colors duration-200 ease-brand hover:bg-blue"
-          >
-            <MapPin aria-hidden="true" strokeWidth={1.5} className="size-[18px]" />
-            <span>Показать карту</span>
-          </button>
-        </div>
+        <>
+          <MapPreview className="absolute inset-0 size-full" />
+
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-[18px] p-6 text-center">
+            {/* [ТРЕБУЕТСЯ УТОЧНЕНИЕ] точных координат для более точной метки */}
+            <p className="max-w-[24ch] bg-white px-4 py-2.5 text-[clamp(15px,1.2vw,18px)] font-bold tracking-[-0.01em] shadow-[0_12px_32px_-12px_rgba(10,22,51,0.35)]">
+              {site.contacts.addressFull}
+            </p>
+            <button
+              type="button"
+              onClick={() => setLoaded(true)}
+              className="inline-flex h-[52px] cursor-pointer items-center gap-[10px] rounded-edge bg-navy px-6 text-[15px] font-bold text-white shadow-[0_12px_32px_-12px_rgba(10,22,51,0.55)] transition-colors duration-200 ease-brand hover:bg-blue"
+            >
+              <MapPin aria-hidden="true" strokeWidth={1.5} className="size-[18px]" />
+              <span>Показать карту</span>
+            </button>
+          </div>
+        </>
       )}
     </div>
   );

@@ -199,15 +199,30 @@ export function CampusWindows({ items }: { items: Item[] }) {
       pitch
     };
     movedRef.current = false;
-    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const state = dragRef.current;
     if (!state || state.id !== event.pointerId) return;
 
+    /* Кнопку отпустили за пределами ленты ещё до начала протяжки. */
+    if (event.pointerType === 'mouse' && event.buttons === 0) {
+      dragRef.current = null;
+      setDrag(0);
+      return;
+    }
+
     const dx = event.clientX - state.x;
-    if (Math.abs(dx) > 3) movedRef.current = true;
+    if (!movedRef.current) {
+      if (Math.abs(dx) <= 3) return;
+      movedRef.current = true;
+      /*
+       * Указатель захватываем только когда началась протяжка. Захват прямо
+       * на нажатии переносил бы `click` на ленту, и ссылка в «оконце»
+       * не открывалась бы.
+       */
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
     setInstant(true);
     setDrag(dx);
   };
@@ -269,6 +284,8 @@ export function CampusWindows({ items }: { items: Item[] }) {
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        /* Нативное перетаскивание картинки оборвало бы протяжку ленты. */
+        onDragStart={(event) => event.preventDefault()}
       >
         <div
           className={styles.track}

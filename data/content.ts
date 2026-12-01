@@ -78,11 +78,6 @@ export const lifeFrames = [
   }
 ] as const;
 
-export const admission = {
-  heading: 'Готовы начать свой путь?',
-  text: 'Расскажем о направлениях, порядке поступления и ответим на вопросы родителей и будущих учеников.'
-} as const;
-
 /** Четыре преимущества — editorial-блоки. Тексты предоставлены лицеем. */
 export const advantages: Advantage[] = [
   {

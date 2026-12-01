@@ -9,8 +9,8 @@ import { cn } from '@/lib/utils';
 type Tone = 'dark' | 'light';
 
 const panel: Record<Tone, string> = {
-  dark: 'border-line bg-white text-black',
-  light: 'border-white/15 bg-black/85 text-white backdrop-blur-md'
+  dark: 'border-line bg-white text-ink',
+  light: 'border-white/15 bg-navy/85 text-white backdrop-blur-md'
 };
 
 const option: Record<Tone, string> = {
@@ -137,7 +137,7 @@ export function NavDropdown({
         <ul
           className={cn(
             'min-w-[214px] overflow-hidden rounded-xl border py-1.5',
-            'shadow-[0_22px_48px_rgba(10,10,10,0.2)]',
+            'shadow-[0_22px_48px_rgba(10,22,51,0.2)]',
             panel[tone]
           )}
         >

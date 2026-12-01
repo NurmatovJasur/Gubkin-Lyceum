@@ -3,6 +3,7 @@ import { site } from '@/site.config';
 import { getLogo } from '@/lib/images';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { Socials } from '@/components/sections/Socials';
 import { FloatingHelp } from '@/components/layout/FloatingHelp';
 import './globals.css';
 
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0A0A0A',
+  themeColor: '#0A1633',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover'
@@ -55,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const logo = getLogo();
 
   return (
-    <html lang="ru">
+    <html lang="ru" data-scroll-behavior="smooth">
       <head>
         {/* Без JavaScript блоки с reveal-анимацией должны остаться видимыми. */}
         <noscript>
@@ -69,13 +70,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#main"
-          className="absolute top-0 left-1/2 z-200 -translate-x-1/2 -translate-y-full bg-black px-6 py-3.5 text-[13px] tracking-[0.04em] text-white focus:translate-y-3"
+          className="absolute top-0 left-1/2 z-200 -translate-x-1/2 -translate-y-full bg-navy px-6 py-3.5 text-[13px] tracking-[0.04em] text-white focus:translate-y-3"
         >
           Перейти к содержанию
         </a>
 
         <Navbar logo={logo} />
         <main id="main">{children}</main>
+        <Socials />
         <Footer logo={logo} />
         <FloatingHelp />
       </body>

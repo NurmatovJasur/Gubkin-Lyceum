@@ -6,9 +6,9 @@ type Tone = 'dark' | 'light';
 
 const tones: Record<Tone, string> = {
   /** Светлая шапка: тёмная иконка, при наведении круг заливается чёрным. */
-  dark: 'border-line text-black/70 hover:border-black hover:bg-black hover:text-white',
+  dark: 'border-line text-ink/70 hover:border-navy hover:bg-navy hover:text-white',
   /** Прозрачная шапка поверх фотографии: белая иконка. */
-  light: 'border-white/30 text-white/85 hover:border-white hover:bg-white hover:text-black'
+  light: 'border-white/30 text-white/85 hover:border-white hover:bg-white hover:text-ink'
 };
 
 /**

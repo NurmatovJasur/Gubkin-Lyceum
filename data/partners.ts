@@ -1,23 +1,62 @@
 /**
- * Партнёры лицея — данные секции, склонированной с newuu.uz
- * (`section.partners-section` на главной).
+ * Партнёры лицея — секция `Partners` на главной.
  *
- * Оригинал раскладывает логотипы по четырём вкладкам; здесь вкладки не нужны —
- * один общий список. Плитка, сетка и цепочка появления остались как в
- * оригинале, так что добавить логотип — это одна строка в массиве.
+ * Состав и порядок — из реестра договоров лицея: в нём 21 строка, из них три
+ * повторные (№ 10, 15 и 18), поэтому организаций 18. Логотипы взяты с сайтов
+ * самих организаций; эмблемы ИРНИТУ и Пироговского университета — из
+ * Wikimedia Commons, спортшкол — с их страниц в Facebook и Instagram,
+ * ZAR DONISH — с macmillan.uz.
  *
- * Файлы лежат в /public/images/partners. Пока это логотипы с оригинала,
- * то есть плейсхолдеры под реальных партнёров лицея.
+ * У спортшколы № 1 Бектемирского района эмблема не найдена — вместо неё
+ * плитка с названием. Когда файл появится, достаточно добавить `logo`.
  *
- * В оригинале каждый логотип обёрнут в `<a href="">` — ссылка ведёт на
- * текущую страницу и клик её перезагружает. Здесь ссылки без `href`:
- * вид и курсор те же, но клик ничего не делает.
+ * Файлы лежат в /public/images/partners.
  */
-export const partnerLogos: string[] = [
-  '/images/partners/303674b3e9d0cee0d3817d6ef242a392.png',
-  '/images/partners/1683fad146e4fec1adaab8a9bef029c7.png',
-  '/images/partners/359189d0acc4e1ba6c06c2f75be394c9.png',
-  '/images/partners/9d36b05454c6cbf063d6595b2070b48f.svg',
-  '/images/partners/578fb456977545a06df4a83b8111029f.png',
-  '/images/partners/a8302cbaed8ac07c24dbc1c6651b2975.png'
+export type Partner = {
+  /** Название организации — идёт в `alt` и всплывающую подсказку. */
+  name: string;
+  /** Без логотипа на плитке выводится само название. */
+  logo?: string;
+  /** Логотип нарисован белым и виден только на тёмной плитке. */
+  onDark?: boolean;
+};
+
+export const partners: Partner[] = [
+  { name: 'Московский физико-технический институт', logo: '/images/partners/mipt.svg' },
+  {
+    name: 'Иркутский национальный исследовательский технический университет',
+    logo: '/images/partners/istu.png'
+  },
+  { name: 'РНИМУ имени Н. И. Пирогова', logo: '/images/partners/rsmu.png' },
+  { name: 'Университет Нархоз', logo: '/images/partners/narxoz.png' },
+  { name: 'ЧП «ZAR DONISH»', logo: '/images/partners/zar-donish.svg', onDark: true },
+  { name: 'Ташкентский химико-технологический институт', logo: '/images/partners/tkti.png' },
+  {
+    name: 'Спортивная школа № 2 Бектемирского района',
+    logo: '/images/partners/bektemir-sport-2.png'
+  },
+  //   — неразрывный пробел, чтобы «№» не отрывался от цифры
+  { name: 'Спортивная школа № 1 Бектемирского района' },
+  {
+    name: 'Центр образования Республики Корея в Ташкенте',
+    logo: '/images/partners/korea-education-center.png'
+  },
+  {
+    name: 'Финансовый университет при Правительстве Российской Федерации',
+    logo: '/images/partners/fin-university.svg'
+  },
+  {
+    name: 'Университет мировых цивилизаций имени В. В. Жириновского',
+    logo: '/images/partners/uwc.png'
+  },
+  { name: 'РТУ МИРЭА', logo: '/images/partners/mirea.svg' },
+  { name: 'САФУ имени М. В. Ломоносова', logo: '/images/partners/narfu.svg' },
+  { name: 'Hancom Academy', logo: '/images/partners/hancom-academy.png' },
+  { name: 'Edu-Action Exams Centre', logo: '/images/partners/edu-action.png' },
+  {
+    name: 'Спортивная школа № 1 Яшнабадского района',
+    logo: '/images/partners/yashnabad-sport-1.png'
+  },
+  { name: 'РХТУ имени Д. И. Менделеева', logo: '/images/partners/muctr.png' },
+  { name: 'Университет Аджу в Ташкенте', logo: '/images/partners/ajou-tashkent.png' }
 ];

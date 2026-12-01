@@ -1,0 +1,56 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import type { CampusMenu } from '@/types';
+import { site } from '@/site.config';
+import { heroImage } from '@/data/gallery';
+import { resolveImage } from '@/lib/images';
+import { CampusSidebar } from '@/components/campus/CampusSidebar';
+import styles from '@/components/campus/campus.module.css';
+
+/**
+ * Правая колонка внутренних страниц (`.aside` newuu.uz): меню раздела и
+ * плашка обращения под ним. Колонка липкая.
+ */
+export function SideAside({ menu, activeHref }: { menu: CampusMenu; activeHref?: string }) {
+  const photo = resolveImage(heroImage);
+  /* На самой странице контактов плашка ведёт не на себя, а сразу на звонок. */
+  const onContacts = activeHref === '/contacts';
+
+  const banner = (
+    <>
+      <span className={styles.asideBannerTitle}>
+        Остались
+        <br />
+        вопросы?
+      </span>
+      <span className={styles.asideBannerButton}>{onContacts ? 'Позвонить' : 'Написать нам'}</span>
+      {photo.isPlaceholder ? null : (
+        <Image
+          src={photo.src}
+          alt=""
+          width={320}
+          height={240}
+          sizes="180px"
+          className={styles.asideBannerImage}
+        />
+      )}
+    </>
+  );
+
+  return (
+    <div className={styles.aside}>
+      {/* key: при переходе между страницами открытая группа пересчитывается. */}
+      <CampusSidebar key={activeHref ?? menu.title} menu={menu} activeHref={activeHref} />
+
+      {onContacts ? (
+        <a href={site.contacts.phoneHref} className={styles.asideBanner}>
+          {banner}
+        </a>
+      ) : (
+        <Link href="/contacts" className={styles.asideBanner}>
+          {banner}
+        </Link>
+      )}
+    </div>
+  );
+}

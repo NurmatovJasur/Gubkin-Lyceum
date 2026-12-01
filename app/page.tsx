@@ -9,8 +9,6 @@ import { CampusLife } from '@/components/sections/CampusLife';
 import { NewsFeed } from '@/components/sections/NewsFeed';
 import { Teachers } from '@/components/sections/Teachers';
 import { Partners } from '@/components/sections/Partners';
-import { FAQ } from '@/components/sections/FAQ';
-import { Socials } from '@/components/sections/Socials';
 
 export default function HomePage() {
   return (
@@ -24,8 +22,6 @@ export default function HomePage() {
       <ParallaxGallery />
       <Teachers />
       <Partners />
-      <FAQ />
-      <Socials />
     </>
   );
 }

@@ -27,7 +27,6 @@
   --font-300: 'MuseoSansCyrl-300', sans-serif;
   --font-700: 'MuseoSansCyrl-700', sans-serif;
 
-  --black-1: rgba(1, 11, 27, 1);
 
   --space-16: 16px;
   --space-100: 100px;
@@ -139,7 +138,7 @@
 }
 
 .sectionTitle {
-  color: #070c1c;
+  color: var(--color-ink);
   font-family: var(--font-700);
   font-size: var(--size-text-48);
   line-height: 120%;
@@ -156,14 +155,11 @@
 }
 
 .sectionTitle span {
-  background: linear-gradient(90deg, rgb(20, 87, 149) 0%, rgb(17, 140, 108) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-blue);
 }
 
 .sectionLink {
-  color: rgb(17, 140, 108);
+  color: var(--color-blue);
   font-family: var(--font-300);
   font-size: var(--size-text-18);
   line-height: 150%;
@@ -176,10 +172,7 @@
 
 .sectionLink i {
   font-size: 20px;
-  background: linear-gradient(90deg, rgb(20, 87, 149) 0%, rgb(17, 140, 108) 100%) center center;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-blue);
   transform: translateY(-2px);
 }
 
@@ -405,7 +398,7 @@
 
 .card3 {
   --local-ratio: 1.51;
-  --local-nav-color: #656975;
+  --local-nav-color: var(--color-subtle);
   display: flex;
 }
 
@@ -484,7 +477,7 @@
 }
 
 .card1 .cardTitle {
-  color: rgb(29, 37, 60);
+  color: var(--color-ink);
   font-family: var(--font-700);
   font-size: var(--size-text-28);
   line-height: 140%;
@@ -492,7 +485,7 @@
 }
 
 .card2 .cardTitle {
-  color: var(--black-1);
+  color: var(--color-ink);
   font-family: var(--font-700);
   font-size: var(--size-text-20);
   line-height: 140%;
@@ -500,7 +493,7 @@
 }
 
 .card3 .cardTitle {
-  color: var(--black-1);
+  color: var(--color-ink);
   font-family: var(--font-700);
   font-size: var(--size-text-20);
   line-height: 140%;
@@ -547,7 +540,7 @@
 .card2 .cardNavItem {
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgb(20, 87, 149);
+  background: var(--color-navy);
   height: var(--local-nav-height);
   padding: 0 8px;
 }
@@ -558,7 +551,29 @@
 }
 
 .card3 .cardNavItem i {
-  color: rgb(17, 140, 108);
+  color: var(--color-blue);
+}
+
+/* ==========================================================================
+   Плитка в сетке (components/ui/NewsCard.tsx): вид тот же, размеры свои.
+   Переменные повторяют те, что на главной задаёт `.section`.
+   ========================================================================== */
+
+.tile {
+  --font-300: 'MuseoSansCyrl-300', sans-serif;
+  --font-700: 'MuseoSansCyrl-700', sans-serif;
+}
+
+.tileImage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--color-cloud);
+}
+
+.tile .cardTitle {
+  font-size: clamp(18px, 1.5vw, 23px);
 }
 
 /* ==========================================================================

@@ -31,8 +31,6 @@
 
   --white-1: rgba(255, 255, 255, 1);
 
-  --linear-2: linear-gradient(90deg, #145795 0%, #118c6c 100%);
-
   --space-16: 16px;
   --space-120: 120px;
 
@@ -181,7 +179,7 @@
 /* `.section-title` + `.about-info__title` */
 .title {
   margin: 0 0 16px;
-  color: #070c1c;
+  color: var(--color-ink);
   font-family: var(--font-700);
   font-weight: 500;
   font-size: var(--size-text-48);
@@ -196,16 +194,13 @@
 }
 
 .title span {
-  background: var(--linear-2);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-blue);
 }
 
 .text {
   margin: 0 0 16px;
   overflow: hidden;
-  color: #1d253c;
+  color: var(--color-muted);
   font-family: var(--font-300);
   font-size: var(--size-text-18);
   font-style: normal;
@@ -231,11 +226,9 @@
   border: none;
   outline: none;
   border-radius: 12px;
-  background: linear-gradient(90deg, #3e7cb5 0%, #39a589 100%);
-  box-shadow:
-    0 2px 0 0 #29676a,
-    0 8px 16px 0 rgba(255, 255, 255, 0.1) inset,
-    0 2px 0 0 rgba(255, 255, 255, 0.1) inset;
+  background: var(--color-blue);
+  box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--color-blue) 80%, transparent);
+  transition: background-color 0.2s ease;
   color: var(--white-1);
   font-family: var(--font-500);
   font-size: var(--size-text-18);
@@ -246,6 +239,7 @@
 }
 
 .btn:hover {
+  background: var(--color-blue-hover);
   color: var(--white-1);
 }
 
@@ -289,117 +283,8 @@
   aspect-ratio: 1.7 / 1;
   overflow: hidden;
   border-radius: 16px;
-  background: #eaeef5;
+  background: var(--color-cloud);
   /* Стрелки и точки карусели позиционируются от рамки. */
   isolation: isolate;
 }
 
-/* ==========================================================================
-   Правая колонка: плитка счётчиков
-   ========================================================================== */
-
-/* `.row.about-card__wrapper` */
-.cards {
-  --local-space: 12px;
-
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: calc(0px - var(--local-space) / 2);
-  margin-left: calc(0px - var(--local-space) / 2);
-  margin-right: calc(0px - var(--local-space) / 2);
-  row-gap: 0;
-  height: calc(100% + var(--local-space));
-  background: var(--linear-2);
-}
-
-/* `.about-card__wrapper > div` (.col-6) */
-.cardCell {
-  position: relative;
-  flex: 0 0 auto;
-  width: 50%;
-  max-width: 100%;
-  padding: 0;
-  border: calc(var(--local-space) / 2) solid #fff;
-  border-radius: 16px;
-}
-
-.cardCell::after {
-  content: '';
-  position: absolute;
-  left: calc(0px - var(--local-space) / 2);
-  right: calc(0px - var(--local-space) / 2);
-  top: calc(0px - var(--local-space) / 2);
-  bottom: calc(0px - var(--local-space) / 2);
-  border: calc(var(--local-space) / 2) solid #fff;
-}
-
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 12px;
-}
-
-.cardIcon {
-  width: 28px;
-  margin-bottom: auto;
-}
-
-.cardIcon svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.cardIcon svg path {
-  fill: #fff;
-}
-
-.cardCount {
-  display: block;
-  color: #fff;
-  font-family: var(--font-500);
-  font-size: 26px;
-  font-style: normal;
-  line-height: 150%;
-}
-
-/*
- * Неподтверждённая цифра: «[УТОЧНИТЬ]» вместо счётчика (data/statistics.ts).
- * line-height зафиксирован в 39px — ровно строка счётчика (26px × 150%),
- * чтобы плашка-заглушка не меняла высоту плитки.
- */
-.cardCount[data-pending='true'] {
-  font-size: 17px;
-  line-height: 39px;
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.cardTitle {
-  margin: 0;
-  color: #fff;
-  font-family: var(--font-300);
-  font-weight: 500;
-  font-size: 16px;
-  font-style: normal;
-  line-height: 140%;
-  opacity: 0.8;
-}
-
-.cardBack {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-}
-
-.cardBack svg {
-  display: block;
-  width: 60px;
-}
-
-@media only screen and (max-width: 574px) {
-  .cardBack {
-    display: none;
-  }
-}

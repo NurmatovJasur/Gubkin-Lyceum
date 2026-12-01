@@ -1,10 +1,20 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import type { AdminMember, ResolvedImage } from '@/types';
 import { gsap, useIsomorphicLayoutEffect, prefersReducedMotion } from '@/lib/gsap';
 import { PersonCard } from '@/components/ui/PersonCard';
 import { cn } from '@/lib/utils';
+import styles from './AdminChart.module.css';
+
+/** За столько секунд свет проходит один отрезок (см. AdminChart.module.css). */
+const STEP = 0.4;
+/** Сдвиг волны между уровнями: четыре отрезка — от ствола до карточек. */
+const LEVEL_STEPS = 4;
+
+/** Момент, когда свет входит в отрезок: `level` — номер связи (с 1). */
+const flowDelay = (level: number, step: number): number =>
+  ((level - 1) * LEVEL_STEPS + step) * STEP;
 
 /** Сотрудник с уже разрешённым путём к фотографии (resolveImage — серверный). */
 export type ChartMember = AdminMember & { image: ResolvedImage };
@@ -32,6 +42,12 @@ export type ChartLevel = {
  *
  * Все движения живут в одном `gsap.context` и снимаются в cleanup, чтобы
  * ScrollTrigger не «залипал» при навигации App Router.
+ *
+ * По прочерченным линиям непрерывно бежит свет: от директора вниз, расходясь
+ * по ветвям к карточкам (`Flow`, стили — AdminChart.module.css). Чтобы линии
+ * доходили до карточек и не обрывались между уровнями, за заголовком уровня
+ * идут отводы (`Tails`), а между двумя карточками — центральный ствол. Они
+ * лежат поверх раскладки (`absolute`) и карточки не сдвигают.
  *
  * Движение:
  *   1. номер уровня (фоновая цифра)  — медленный parallax;
@@ -93,6 +109,8 @@ export function AdminChart({ levels }: { levels: ChartLevel[] }) {
         const dot = node.querySelector('[data-node]');
         const bars = node.querySelectorAll('[data-line="bar"]');
         const drops = node.querySelectorAll('[data-line="drop"]');
+        // Отводы к карточкам и ствол лежат уже в блоке уровня, рядом со связью.
+        const tails = node.parentElement?.querySelectorAll('[data-line="tail"]') ?? [];
 
         const timeline = gsap.timeline({
           scrollTrigger: {
@@ -107,7 +125,8 @@ export function AdminChart({ levels }: { levels: ChartLevel[] }) {
           .fromTo(stem, { scaleY: 0 }, { scaleY: 1, ease: 'none', duration: 1 })
           .fromTo(dot, { scale: 0 }, { scale: 1, ease: 'back.out(2.4)', duration: 0.35 })
           .fromTo(bars, { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: 0.5 }, '<')
-          .fromTo(drops, { scaleY: 0 }, { scaleY: 1, ease: 'none', duration: 0.9 }, '>-0.1');
+          .fromTo(drops, { scaleY: 0 }, { scaleY: 1, ease: 'none', duration: 0.9 }, '>-0.1')
+          .fromTo(tails, { scaleY: 0 }, { scaleY: 1, ease: 'none', duration: 0.9 });
       });
 
       /* --- 4. Карточки ------------------------------------------------- */
@@ -140,27 +159,48 @@ export function AdminChart({ levels }: { levels: ChartLevel[] }) {
   return (
     <div ref={root} className="relative [--admin-card:317px] [--admin-gap:14px]">
       <ol className="grid justify-items-center">
-        {levels.map((level, index) => (
-          <li key={level.id} className="grid w-full justify-items-center">
-            {index > 0 ? <Connector columns={level.members.length} /> : null}
+        {levels.map((level, index) => {
+          const columns = level.members.length;
+          // Между двумя карточками есть зазор по центру — там ствол идёт дальше вниз.
+          const trunk = index > 0 && columns === 2 && index < levels.length - 1;
 
-            <LevelHead level={level} />
+          return (
+            <li key={level.id} className="grid w-full justify-items-center">
+              {index > 0 ? <Connector columns={columns} level={index} trunk={trunk} /> : null}
 
-            <ul
-              data-cards
-              className={cn(
-                'grid w-full justify-center gap-[var(--admin-gap)]',
-                gridFor(level.members.length)
-              )}
-            >
-              {level.members.map((member) => (
-                <li key={member.id} className="min-w-0">
-                  <AdminCard member={member} lead={index === 0} />
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
+              <div className="relative grid w-full justify-items-center">
+                {trunk ? (
+                  <span
+                    data-line="tail"
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-1/2 -ml-[0.5px] block w-px origin-top bg-line-strong"
+                  >
+                    <Flow direction="down" delay={flowDelay(index, 3)} />
+                  </span>
+                ) : null}
+
+                <div className="relative grid w-full">
+                  {index > 0 ? <Tails columns={columns} level={index} /> : null}
+                  <LevelHead level={level} />
+                </div>
+
+                <ul
+                  data-cards
+                  className={cn(
+                    'relative grid w-full justify-center gap-[var(--admin-gap)]',
+                    gridFor(columns)
+                  )}
+                >
+                  {level.members.map((member) => (
+                    <li key={member.id} className="min-w-0">
+                      <AdminCard member={member} lead={index === 0} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </div>
   );
@@ -204,17 +244,17 @@ function LevelHead({ level }: { level: ChartLevel }) {
       <span
         data-ghost
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-[clamp(14px,2.6vw,38px)] block text-center text-[clamp(76px,11vw,168px)] leading-none font-bold tracking-[-0.05em] text-black/[0.045] select-none"
+        className="pointer-events-none absolute inset-x-0 -top-[clamp(14px,2.6vw,38px)] z-[1] block text-center text-[clamp(76px,11vw,168px)] leading-none font-bold tracking-[-0.05em] text-ink/[0.045] select-none"
       >
         {level.number}
       </span>
 
-      <h2 data-reveal className="relative text-eyebrow text-muted uppercase">
+      <h2 data-reveal className="relative bg-mist px-3 text-center text-eyebrow text-muted uppercase">
         {level.title}
       </h2>
 
       {level.caption ? (
-        <p data-reveal className="relative mt-2.5 text-center text-[13px] text-subtle">
+        <p data-reveal className="relative mt-2.5 bg-mist px-3 text-center text-[13px] text-subtle">
           {level.caption}
         </p>
       ) : null}
@@ -239,7 +279,15 @@ function LevelHead({ level }: { level: ChartLevel }) {
  * целиком и класс вроде `-translate-x-1/2` был бы потерян. Центрирование
  * сделано отрицательными отступами и `mx-auto`.
  */
-function Connector({ columns }: { columns: number }) {
+function Connector({
+  columns,
+  level,
+  trunk
+}: {
+  columns: number;
+  level: number;
+  trunk: boolean;
+}) {
   const branch = 'h-[clamp(32px,3.6vw,58px)]';
   const wraps = columns > 2;
 
@@ -250,7 +298,9 @@ function Connector({ columns }: { columns: number }) {
         <span
           data-line="stem"
           className="absolute inset-x-0 top-0 block h-full origin-top bg-line-strong"
-        />
+        >
+          <Flow direction="down" delay={flowDelay(level, 0)} />
+        </span>
       </div>
 
       {/* Узел ветвления — на стыке ствола и перекладины. */}
@@ -265,34 +315,68 @@ function Connector({ columns }: { columns: number }) {
         <>
           <div
             className={cn(
-              'w-full justify-center gap-[var(--admin-gap)]',
+              'relative w-full justify-center gap-[var(--admin-gap)]',
               wraps ? 'hidden sm:grid' : 'grid',
               branch,
               gridFor(columns)
             )}
           >
-            {Array.from({ length: columns }, (_, column) => (
-              <span key={column} className="relative block min-w-0">
-                {column > 0 ? (
-                  <span
-                    data-line="bar"
-                    className="absolute top-0 right-1/2 block h-px w-[calc(50%+var(--admin-gap)/2)] origin-right bg-line-strong"
-                  />
-                ) : null}
+            {Array.from({ length: columns }, (_, column) => {
+              // Положение колонки относительно центра: минус — левее, плюс — правее.
+              const side = column - (columns - 1) / 2;
+              // Сколько отрезков перекладины свет проходит до этой колонки.
+              const reach = Math.ceil(Math.abs(side));
 
-                {column < columns - 1 ? (
-                  <span
-                    data-line="bar"
-                    className="absolute top-0 left-1/2 block h-px w-[calc(50%+var(--admin-gap)/2)] origin-left bg-line-strong"
-                  />
-                ) : null}
+              return (
+                <span key={column} className="relative block min-w-0">
+                  {column > 0 ? (
+                    <span
+                      data-line="bar"
+                      className="absolute top-0 right-1/2 block h-px w-[calc(50%+var(--admin-gap)/2)] origin-right bg-line-strong"
+                    >
+                      {/* Левая половина колонки светится, если свет здесь идёт от центра. */}
+                      {side >= 0 ? (
+                        <Flow
+                          direction={side === 0 ? 'left' : 'right'}
+                          delay={flowDelay(level, side === 0 ? 1 : reach)}
+                        />
+                      ) : null}
+                    </span>
+                  ) : null}
 
-                <span
-                  data-line="drop"
-                  className="absolute top-0 left-1/2 -ml-[0.5px] block h-full w-px origin-top bg-line-strong"
-                />
+                  {column < columns - 1 ? (
+                    <span
+                      data-line="bar"
+                      className="absolute top-0 left-1/2 block h-px w-[calc(50%+var(--admin-gap)/2)] origin-left bg-line-strong"
+                    >
+                      {side <= 0 ? (
+                        <Flow
+                          direction={side === 0 ? 'right' : 'left'}
+                          delay={flowDelay(level, side === 0 ? 1 : reach)}
+                        />
+                      ) : null}
+                    </span>
+                  ) : null}
+
+                  <span
+                    data-line="drop"
+                    className="absolute top-0 left-1/2 -ml-[0.5px] block h-full w-px origin-top bg-line-strong"
+                  >
+                    <Flow direction="down" delay={flowDelay(level, reach + 1)} />
+                  </span>
+                </span>
+              );
+            })}
+
+            {/* Начало центрального ствола: от узла прямо вниз, мимо двух карточек. */}
+            {trunk ? (
+              <span
+                data-line="drop"
+                className="absolute top-0 left-1/2 -ml-[0.5px] block h-full w-px origin-top bg-line-strong"
+              >
+                <Flow direction="down" delay={flowDelay(level, 2)} />
               </span>
-            ))}
+            ) : null}
           </div>
 
           {/* Мобильные: три карточки переносятся в две колонки — ветвиться некуда. */}
@@ -301,7 +385,9 @@ function Connector({ columns }: { columns: number }) {
               <span
                 data-line="drop"
                 className="absolute inset-x-0 top-0 block h-full origin-top bg-line-strong"
-              />
+              >
+                <Flow direction="down" delay={flowDelay(level, 1)} />
+              </span>
             </div>
           ) : null}
         </>
@@ -310,10 +396,74 @@ function Connector({ columns }: { columns: number }) {
           <span
             data-line="drop"
             className="absolute inset-x-0 top-0 block h-full origin-top bg-line-strong"
-          />
+          >
+            <Flow direction="down" delay={flowDelay(level, 1)} />
+          </span>
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * Отводы от ветвления до карточек — за заголовком уровня.
+ *
+ * Лежат абсолютным слоем на всю высоту заголовка вместе с его нижним отступом
+ * (контейнер обнимает `LevelHead`, а `mb` у того не схлопывается внутри grid),
+ * поэтому высоту блока не меняют. Сетка та же, что у карточек, — отвод
+ * попадает ровно в центр карточки.
+ */
+function Tails({ columns, level }: { columns: number; level: number }) {
+  const wraps = columns > 2;
+  const line = 'block w-px origin-top bg-line-strong';
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div
+        className={cn(
+          'h-full w-full justify-center gap-[var(--admin-gap)]',
+          wraps ? 'hidden sm:grid' : 'grid',
+          gridFor(columns)
+        )}
+      >
+        {Array.from({ length: columns }, (_, column) => {
+          const reach = Math.ceil(Math.abs(column - (columns - 1) / 2));
+
+          return (
+            <span key={column} className="relative block min-w-0">
+              <span data-line="tail" className={cn(line, 'absolute inset-y-0 left-1/2 -ml-[0.5px]')}>
+                <Flow direction="down" delay={flowDelay(level, reach + 2)} />
+              </span>
+            </span>
+          );
+        })}
+      </div>
+
+      {wraps ? (
+        <span
+          data-line="tail"
+          className={cn(line, 'absolute inset-y-0 left-1/2 -ml-[0.5px] sm:hidden')}
+        >
+          <Flow direction="down" delay={flowDelay(level, 2)} />
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+/** Искра, бегущая по отрезку схемы. Кладётся внутрь самой линии. */
+function Flow({
+  direction,
+  delay
+}: {
+  direction: 'down' | 'left' | 'right';
+  delay: number;
+}) {
+  return (
+    <span
+      className={cn(styles.flow, styles[direction])}
+      style={{ '--delay': `${delay.toFixed(1)}s` } as CSSProperties}
+    />
   );
 }
 
