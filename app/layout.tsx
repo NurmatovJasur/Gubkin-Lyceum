@@ -60,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Без JavaScript блоки с reveal-анимацией должны остаться видимыми. */}
         <noscript>
-          <style>{`[data-reveal]{opacity:1 !important}`}</style>
+          <style>{`[data-reveal]{opacity:1 !important}[data-aos]{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
         <script
           type="application/ld+json"

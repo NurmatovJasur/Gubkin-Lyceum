@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { site } from '@/site.config';
-import { InnerHero } from '@/components/sections/PageHero';
+import { PageBanner } from '@/components/layout/PageBanner';
 import { Container, Section } from '@/components/ui/Container';
 import { PageWithAside } from '@/components/layout/PageWithAside';
 import { lyceumMenu } from '@/data/asideMenus';
@@ -20,7 +20,10 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <InnerHero title={['Политика', 'конфиденциальности']} />
+      <PageBanner
+        title="Политика конфиденциальности"
+        crumbs={[{ label: 'О лицее', href: '/about' }, { label: 'Конфиденциальность' }]}
+      />
 
       <PageWithAside menu={lyceumMenu}>
         <Section>

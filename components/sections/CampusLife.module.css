@@ -322,13 +322,21 @@
   transition-delay: var(--aos-delay, 0s);
 }
 
-/* `AOS.init({ disable: innerWidth < 767 })` — на телефонах анимации нет. */
+/* Телефоны: сдвиг короче, а задержка только у соседа по экрану — на ленте
+   видно две карточки, остальные открываются свайпом уже готовыми. */
 @media only screen and (max-width: 766px) {
-  .item,
+  .item {
+    transform: translate3d(0, -40px, 0);
+    transition-duration: 0.6s;
+  }
+
   .item[data-shown='true'] {
-    opacity: 1;
-    transform: none;
-    transition: none;
+    transform: translateZ(0);
+    transition-delay: 0s;
+  }
+
+  .slide:nth-child(even) .item[data-shown='true'] {
+    transition-delay: 0.12s;
   }
 }
 

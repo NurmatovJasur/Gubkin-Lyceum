@@ -2,7 +2,13 @@
 
 import { useRef, type ElementType, type ReactNode } from 'react';
 import type { PolymorphicTag } from '@/types';
-import { gsap, useIsomorphicLayoutEffect } from '@/lib/gsap';
+import {
+  gsap,
+  useIsomorphicLayoutEffect,
+  isMobile,
+  revealInBatches,
+  watchLayout
+} from '@/lib/gsap';
 
 type RevealProps = {
   children: ReactNode;
@@ -43,6 +49,10 @@ export function Reveal({
     const element = root.current;
     if (!element) return;
 
+    const mobile = isMobile();
+    /* На телефоне сдвиг крупнее: 18px на маленьком экране почти не видны. */
+    const shift = mobile ? Math.max(y, 32) : y;
+
     const context = gsap.context(() => {
       const targets = stagger
         ? gsap.utils.toArray<HTMLElement>(childSelector ?? ':scope > *', element)
@@ -56,9 +66,19 @@ export function Reveal({
       // При stagger анимируются дети — саму обёртку показываем сразу.
       if (stagger) gsap.set(element, { opacity: 1 });
 
+      if (mobile && stagger) {
+        revealInBatches(
+          targets,
+          { opacity: 0, y: shift },
+          { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' },
+          delay / 1000
+        );
+        return;
+      }
+
       gsap.fromTo(
         targets,
-        { opacity: 0, y },
+        { opacity: 0, y: shift },
         {
           opacity: 1,
           y: 0,
@@ -68,14 +88,19 @@ export function Reveal({
           ease: 'power3.out',
           scrollTrigger: {
             trigger: element,
-            start: 'top 88%',
+            start: mobile ? 'top 90%' : 'top 88%',
             once: true
           }
         }
       );
     }, root);
 
-    return () => context.revert();
+    const unwatch = mobile ? watchLayout() : undefined;
+
+    return () => {
+      unwatch?.();
+      context.revert();
+    };
   }, [delay, stagger, childSelector, y]);
 
   return (

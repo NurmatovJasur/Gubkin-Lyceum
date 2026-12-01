@@ -579,17 +579,15 @@
 /* ==========================================================================
    Стартовые состояния aos.css
    Заданы в CSS, чтобы контент не вспыхивал до инициализации GSAP.
-   Медиазапрос повторяет `disable: window.innerWidth < 767` из AOS.init.
+   Действуют на всех ширинах: на телефоне анимация тоже включена.
    ========================================================================== */
 
-@media (min-width: 767px) {
-  .row [data-aos='zoom-in'] {
-    opacity: 0;
-    transform: scale(0.6);
-  }
+.row [data-aos='zoom-in'] {
+  opacity: 0;
+  transform: scale(0.6);
+}
 
-  .row [data-aos='fade-up'] {
-    opacity: 0;
-    transform: translate3d(0, 100px, 0);
-  }
+.row [data-aos='fade-up'] {
+  opacity: 0;
+  transform: translate3d(0, 100px, 0);
 }

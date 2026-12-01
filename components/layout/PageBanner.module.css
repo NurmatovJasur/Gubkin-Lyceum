@@ -1,0 +1,138 @@
+/*
+ * Баннер внутренних страниц — копия newuu.uz. Цвета — токены палитры сайта.
+ * Высота считается от кегля: крошки + две строки названия, поэтому она
+ * одинакова на всех страницах при любой длине текста.
+ */
+
+.banner {
+  --size-title: 32px;
+  --size-crumb: 16px;
+  --pad: 16px;
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Отступ под фиксированную шапку (76px + линия). */
+  margin-top: 77px;
+  height: calc(104px + 2.8 * var(--size-title));
+  padding: 0 var(--pad);
+  overflow: hidden;
+  background-color: var(--color-navy);
+  background-image: var(--banner-image);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--color-navy) 20%, transparent) 0%,
+    var(--color-navy) 100%
+  );
+  z-index: -1;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1140px;
+  min-width: 0;
+  text-align: center;
+}
+
+.crumbs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+  white-space: nowrap;
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Значок «домой» не сжимается, длинные подписи обрезаются многоточием. */
+.crumb:first-child {
+  flex-shrink: 0;
+}
+
+.crumb:not(:last-child)::after {
+  content: '';
+  display: inline-block;
+  flex-shrink: 0;
+  width: 18px;
+  aspect-ratio: 1 / 1;
+  margin: 0 2px;
+  background-color: var(--color-tint-strong);
+  mask: url("data:image/svg+xml,<svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M8.2 18.7a1 1 0 0 1 0-1.4l4.6-4.6a1 1 0 0 0 0-1.4L8.2 6.7a1 1 0 0 1 1.4-1.4l4.6 4.6a3 3 0 0 1 0 4.2l-4.6 4.6a1 1 0 0 1-1.4 0Z'/></svg>")
+    center / contain no-repeat;
+}
+
+.crumbLink {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: color-mix(in srgb, var(--color-white) 80%, transparent);
+  font-size: var(--size-crumb);
+  font-weight: 400;
+  line-height: 138%;
+  letter-spacing: -0.16px;
+}
+
+a.crumbLink:hover {
+  color: var(--color-white);
+}
+
+.crumbHome {
+  display: flex;
+}
+
+.crumbHome svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--color-white);
+  font-size: var(--size-title);
+  font-weight: 700;
+  line-height: 140%;
+  letter-spacing: -0.32px;
+}
+
+@media only screen and (max-width: 1712px) {
+  .banner {
+    --size-title: 26px;
+    --size-crumb: 15px;
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  .banner {
+    --size-crumb: 14px;
+    --pad: 12px;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .banner {
+    --size-title: 24px;
+  }
+}
+
+@media only screen and (max-width: 574px) {
+  .banner {
+    --size-title: 20px;
+  }
+}

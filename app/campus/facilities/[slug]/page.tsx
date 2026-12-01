@@ -34,7 +34,7 @@ export default async function FacilityPage({ params }: PageProps) {
   return (
     <CampusShell
       title={facility.title}
-      crumbs={[{ label: 'Инфраструктура лицея', href: '/campus/facilities' }]}
+      crumbs={[{ label: 'Жизнь в лицее' }, { label: 'Инфраструктура', href: '/campus/facilities' }]}
       menu={lifeMenu}
       activeHref="/campus/facilities"
     >

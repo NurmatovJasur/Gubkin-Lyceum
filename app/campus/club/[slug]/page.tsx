@@ -32,7 +32,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
   return (
     <CampusShell
       title={club.title}
-      crumbs={[{ label: 'Клуб учеников', href: '/campus/club' }]}
+      crumbs={[{ label: 'Жизнь в лицее' }, { label: 'Клуб учеников', href: '/campus/club' }]}
       menu={lifeMenu}
       activeHref="/campus/club"
     >

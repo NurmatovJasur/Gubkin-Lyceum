@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import { site } from '@/site.config';
 import { news } from '@/data/news';
-import { newsIntro } from '@/data/content';
 import { resolveImage } from '@/lib/images';
-import { InnerHero } from '@/components/sections/PageHero';
+import { PageBanner } from '@/components/layout/PageBanner';
 import { Container, Section } from '@/components/ui/Container';
 import { NewsCard } from '@/components/ui/NewsCard';
 import { Reveal } from '@/components/animations/Reveal';
@@ -25,9 +24,9 @@ export const metadata: Metadata = {
 export default function NewsPage() {
   return (
     <>
-      <InnerHero
-        title={['Новости', 'и события.']}
-        text={newsIntro.text}
+      <PageBanner
+        title="Новости и достижения лицея"
+        crumbs={[{ label: 'Новости и события' }, { label: 'Новости' }]}
       />
 
       <PageWithAside menu={newsMenu} activeHref="/news">

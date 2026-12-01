@@ -40,12 +40,6 @@ const member = (
   };
 };
 
-export const administrationIntro = {
-  eyebrow: 'Администрация',
-  heading: ['Руководство', 'лицея.'],
-  text: 'Кто отвечает за учебный процесс, работу с молодёжью и административные вопросы лицея.'
-} as const;
-
 export const director = member(1, {
   surname: 'Рузикулов',
   givenNames: 'Номоз Арзикулович',

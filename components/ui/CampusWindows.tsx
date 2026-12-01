@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import type { CampusWindow, ResolvedImage } from '@/types';
 import { Media } from '@/components/ui/Media';
+import { isMobile } from '@/lib/gsap';
 import styles from '@/components/sections/CampusLife.module.css';
 
 type Item = CampusWindow & { photo: ResolvedImage };
@@ -73,6 +74,8 @@ const AOS_STAGGER = 200;
 
 /** Порог срабатывания появления, px (`offset` по умолчанию у AOS). */
 const AOS_OFFSET = 120;
+/** На телефоне порог ниже, а появление играет один раз. */
+const MOBILE_OFFSET = 60;
 
 export function CampusWindows({ items }: { items: Item[] }) {
   const [index, setIndex] = useState(0);
@@ -165,8 +168,11 @@ export function CampusWindows({ items }: { items: Item[] }) {
     if (!node) return;
 
     const check = () => {
+      const mobile = isMobile();
       const top = node.getBoundingClientRect().top + window.scrollY;
-      setShown(window.scrollY >= top - window.innerHeight + AOS_OFFSET);
+      const offset = mobile ? MOBILE_OFFSET : AOS_OFFSET;
+      const reached = window.scrollY >= top - window.innerHeight + offset;
+      setShown((before) => (mobile && before) || reached);
     };
 
     check();

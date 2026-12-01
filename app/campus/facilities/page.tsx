@@ -36,6 +36,7 @@ export default function FacilitiesPage() {
   return (
     <CampusShell
       title="Инфраструктура лицея"
+      crumbs={[{ label: 'Жизнь в лицее' }, { label: 'Инфраструктура' }]}
       menu={lifeMenu}
       activeHref="/campus/facilities"
     >

@@ -2,7 +2,14 @@
 
 import { useRef, type CSSProperties } from 'react';
 import type { AdminMember, ResolvedImage } from '@/types';
-import { gsap, useIsomorphicLayoutEffect, prefersReducedMotion } from '@/lib/gsap';
+import {
+  gsap,
+  useIsomorphicLayoutEffect,
+  prefersReducedMotion,
+  isMobile,
+  revealInBatches,
+  watchLayout
+} from '@/lib/gsap';
 import { PersonCard } from '@/components/ui/PersonCard';
 import { cn } from '@/lib/utils';
 import styles from './AdminChart.module.css';
@@ -131,8 +138,19 @@ export function AdminChart({ levels }: { levels: ChartLevel[] }) {
 
       /* --- 4. Карточки ------------------------------------------------- */
       gsap.utils.toArray<HTMLElement>('[data-cards]').forEach((group) => {
+        const cards = gsap.utils.toArray<HTMLElement>('[data-card]', group);
+
+        if (isMobile()) {
+          revealInBatches(
+            cards,
+            { opacity: 0, y: 40 },
+            { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
+          );
+          return;
+        }
+
         gsap.fromTo(
-          group.querySelectorAll('[data-card]'),
+          cards,
           {
             opacity: 0,
             y: 46,
@@ -153,7 +171,12 @@ export function AdminChart({ levels }: { levels: ChartLevel[] }) {
       });
     }, root);
 
-    return () => context.revert();
+    const unwatch = isMobile() ? watchLayout() : undefined;
+
+    return () => {
+      unwatch?.();
+      context.revert();
+    };
   }, []);
 
   return (

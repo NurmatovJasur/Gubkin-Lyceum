@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { site } from '@/site.config';
-import { teachersIntro } from '@/data/content';
-import { InnerHero } from '@/components/sections/PageHero';
+import { PageBanner } from '@/components/layout/PageBanner';
 import { teachers, teacherRanks } from '@/data/teachers';
 import { resolveImage } from '@/lib/images';
 import { Container, Section } from '@/components/ui/Container';
@@ -34,9 +33,9 @@ export default function TeachersPage() {
 
   return (
     <>
-      <InnerHero
-        title={teachersIntro.heading}
-        text={teachersIntro.text}
+      <PageBanner
+        title="Преподаватели и наставники"
+        crumbs={[{ label: 'О лицее', href: '/about' }, { label: 'Преподаватели' }]}
       />
       <PageWithAside menu={lyceumMenu} activeHref="/teachers">
         <Section id="teachers">

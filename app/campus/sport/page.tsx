@@ -16,7 +16,7 @@ export default function SportPage() {
   return (
     <CampusShell
       title={sportPage.title}
-      crumbs={[{ label: sportPage.title }]}
+      crumbs={[{ label: 'Жизнь в лицее' }, { label: sportPage.title }]}
       menu={lifeMenu}
       activeHref="/campus/sport"
     >

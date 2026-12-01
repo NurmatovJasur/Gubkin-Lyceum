@@ -4,10 +4,9 @@ import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { directions, getDirection } from '@/data/directions';
 import { site } from '@/site.config';
-import { resolveImage } from '@/lib/images';
 import { Container, Section } from '@/components/ui/Container';
 import { Button, TextLink } from '@/components/ui/Button';
-import { PageHero } from '@/components/sections/PageHero';
+import { PageBanner } from '@/components/layout/PageBanner';
 import { Reveal } from '@/components/animations/Reveal';
 import { MagneticButton } from '@/components/animations/MagneticButton';
 import { cn } from '@/lib/utils';
@@ -94,11 +93,9 @@ export default async function DirectionPage({ params }: PageProps) {
 
   return (
     <>
-      <PageHero
-        image={resolveImage(direction.hero)}
-        title={direction.title}
-        intro={direction.description}
-        breadcrumb={{ label: 'Направления', href: '/directions' }}
+      <PageBanner
+        title={`Направление «${direction.title}»`}
+        crumbs={[{ label: 'Поступление', href: '/admission' }, { label: 'Направления', href: '/directions' }]}
       />
 
       <PageWithAside menu={admissionMenu} activeHref={`/directions/${direction.slug}`}>

@@ -1,12 +1,8 @@
 import type { Metadata } from 'next';
 import { site } from '@/site.config';
-import {
-  administrationIntro,
-  administrationLevels,
-  director
-} from '@/data/administration';
+import { administrationLevels, director } from '@/data/administration';
 import { resolveImage } from '@/lib/images';
-import { InnerHero } from '@/components/sections/PageHero';
+import { PageBanner } from '@/components/layout/PageBanner';
 import { AdminChart, type ChartLevel } from '@/components/sections/AdminChart';
 import { Container, Section } from '@/components/ui/Container';
 import { PageWithAside } from '@/components/layout/PageWithAside';
@@ -52,10 +48,9 @@ export default function AdministrationPage() {
 
   return (
     <>
-      <InnerHero
-        eyebrow={administrationIntro.eyebrow}
-        title={administrationIntro.heading}
-        text={administrationIntro.text}
+      <PageBanner
+        title="Руководство лицея"
+        crumbs={[{ label: 'О лицее', href: '/about' }, { label: 'Администрация' }]}
       />
 
       <PageWithAside menu={lyceumMenu} activeHref="/administration">

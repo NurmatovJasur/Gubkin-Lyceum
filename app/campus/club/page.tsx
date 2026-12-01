@@ -17,7 +17,7 @@ export default function ClubPage() {
   return (
     <CampusShell
       title="Клуб учеников"
-      crumbs={[{ label: 'Клуб учеников' }]}
+      crumbs={[{ label: 'Жизнь в лицее' }, { label: 'Клуб учеников' }]}
       menu={lifeMenu}
       activeHref="/campus/club"
     >

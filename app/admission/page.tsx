@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { site } from '@/site.config';
 import { directions } from '@/data/directions';
-import { InnerHero } from '@/components/sections/PageHero';
+import { PageBanner } from '@/components/layout/PageBanner';
 import { Container, Section } from '@/components/ui/Container';
 import { TextLink } from '@/components/ui/Button';
 import { Reveal } from '@/components/animations/Reveal';
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
 export default function AdmissionPage() {
   return (
     <>
-      <InnerHero
-        title={['Как поступить', 'в лицей.']}
-        text="Расскажем о направлениях, порядке поступления и ответим на вопросы родителей и будущих учеников."
+      <PageBanner
+        title="Поступление в лицей"
+        crumbs={[{ label: 'Поступление' }, { label: 'Как поступить' }]}
       />
 
       <PageWithAside menu={admissionMenu} activeHref="/admission">

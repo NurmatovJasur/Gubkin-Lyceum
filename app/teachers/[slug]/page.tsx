@@ -9,6 +9,7 @@ import { TextLink } from '@/components/ui/Button';
 import { TeacherCard } from '@/components/ui/TeacherCard';
 import { TeacherPortrait } from '@/components/ui/TeacherPortrait';
 import { Reveal } from '@/components/animations/Reveal';
+import { PageBanner } from '@/components/layout/PageBanner';
 import { PageWithAside } from '@/components/layout/PageWithAside';
 import { lyceumMenu } from '@/data/asideMenus';
 
@@ -63,22 +64,14 @@ export default async function TeacherPage({ params }: PageProps) {
 
   return (
     <>
-      <PageWithAside menu={lyceumMenu} activeHref="/teachers" underNav>
-        <Section className="pt-[calc(92px+clamp(32px,4vw,64px))] pb-0">
-          <Container>
-            <nav
-              aria-label="Хлебные крошки"
-              className="mb-8 flex items-center gap-2.5 text-[12.5px] text-subtle"
-            >
-              <Link href="/" className="hover:text-blue">
-                Главная
-              </Link>
-              <span aria-hidden="true">/</span>
-              <Link href="/teachers" className="hover:text-blue">
-                Преподаватели
-              </Link>
-            </nav>
+      <PageBanner
+        title={teacher.name}
+        crumbs={[{ label: 'О лицее', href: '/about' }, { label: 'Преподаватели', href: '/teachers' }]}
+      />
 
+      <PageWithAside menu={lyceumMenu} activeHref="/teachers">
+        <Section className="pb-0">
+          <Container>
             <div className="grid gap-[clamp(28px,4vw,64px)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
               <Reveal>
                 <TeacherPortrait
@@ -92,9 +85,7 @@ export default async function TeacherPage({ params }: PageProps) {
 
               <Reveal className="min-w-0 lg:pt-4">
                 <p className="mb-4 text-label text-blue uppercase">{rankLabel(teacher.rank)}</p>
-                <h1 className="text-h1 wrap-anywhere xl:text-[clamp(30px,2.8vw,44px)]">{teacher.name}</h1>
-
-                <dl className="mt-8 grid gap-px border-t border-line bg-line sm:grid-cols-2">
+                <dl className="grid gap-px border-t border-line bg-line sm:grid-cols-2">
                   <div className="bg-white py-5 pr-5">
                     <dt className="mb-1.5 text-[12.5px] text-subtle">Предмет</dt>
                     <dd className="text-[17px] font-bold">{teacher.subject}</dd>

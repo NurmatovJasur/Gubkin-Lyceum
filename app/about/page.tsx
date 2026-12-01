@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { site } from '@/site.config';
-import { about, why } from '@/data/content';
+import { about } from '@/data/content';
 import { aboutImage, aboutGallery, lifeGallery } from '@/data/gallery';
 import { resolveImage, resolveImages } from '@/lib/images';
-import { InnerHero } from '@/components/sections/PageHero';
+import { PageBanner } from '@/components/layout/PageBanner';
 import { Container, Section } from '@/components/ui/Container';
 import { Media } from '@/components/ui/Media';
 import { Reveal } from '@/components/animations/Reveal';
@@ -36,9 +36,9 @@ export default function AboutPage() {
 
   return (
     <>
-      <InnerHero
-        title={about.heading}
-        text={why.paragraphs[0]}
+      <PageBanner
+        title="О нашем лицее"
+        crumbs={[{ label: 'О лицее' }, { label: 'О нас' }]}
       />
 
       <PageWithAside menu={lyceumMenu} activeHref="/about">

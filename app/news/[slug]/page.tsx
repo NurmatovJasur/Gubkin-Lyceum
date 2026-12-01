@@ -9,7 +9,7 @@ import { NewsCard } from '@/components/ui/NewsCard';
 import { Media } from '@/components/ui/Media';
 import { Reveal } from '@/components/animations/Reveal';
 import { ImageReveal } from '@/components/animations/ImageReveal';
-import Link from 'next/link';
+import { PageBanner } from '@/components/layout/PageBanner';
 import { PageWithAside } from '@/components/layout/PageWithAside';
 import { newsMenu } from '@/data/asideMenus';
 
@@ -56,29 +56,20 @@ export default async function NewsArticlePage({ params }: PageProps) {
 
   return (
     <>
-      <PageWithAside menu={newsMenu} activeHref="/news" underNav>
-        <Section className="pt-[calc(92px+clamp(32px,4vw,64px))] pb-0">
-          <Container>
-            <nav
-              aria-label="Хлебные крошки"
-              className="mb-8 flex items-center gap-2.5 text-[12.5px] text-subtle"
-            >
-              <Link href="/" className="hover:text-blue">
-                Главная
-              </Link>
-              <span aria-hidden="true">/</span>
-              <Link href="/news" className="hover:text-blue">
-                Новости
-              </Link>
-            </nav>
+      <PageBanner
+        title={article.title}
+        crumbs={[{ label: 'Новости и события', href: '/news' }, { label: 'Новости', href: '/news' }]}
+      />
 
+      <PageWithAside menu={newsMenu} activeHref="/news">
+        <Section className="pb-0">
+          <Container>
             <Reveal>
               <p className="mb-4 text-label text-blue uppercase">{article.category}</p>
-              {/* Ширина в `ch` задаётся самому заголовку: на обёртке она считалась от
-                мелкого шрифта, и заголовок ломался по слову в строку. */}
-            <h1 className={`max-w-[22ch] text-h1 wrap-anywhere hyphens-auto xl:text-h2 ${pending ? 'text-subtle' : ''}`}>
-              {article.title}
-            </h1>
+              {/* h1 стоит в баннере и обрезан двумя строками — здесь название целиком. */}
+              <h2 className={`text-h3 wrap-anywhere hyphens-auto ${pending ? 'text-subtle' : ''}`}>
+                {article.title}
+              </h2>
             </Reveal>
 
             <ImageReveal className="mt-10 aspect-16/9">

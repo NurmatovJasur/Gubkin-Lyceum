@@ -1,7 +1,14 @@
 'use client';
 
 import { useRef, type ReactNode } from 'react';
-import { gsap, ScrollTrigger, useIsomorphicLayoutEffect, prefersReducedMotion } from '@/lib/gsap';
+import {
+  gsap,
+  ScrollTrigger,
+  useIsomorphicLayoutEffect,
+  prefersReducedMotion,
+  isMobile,
+  watchLayout
+} from '@/lib/gsap';
 import { CustomEase } from 'gsap/CustomEase';
 
 if (typeof window !== 'undefined') {
@@ -58,10 +65,19 @@ type AosName = keyof typeof STATES;
 const AOS_MAX_DELAY = 3000;
 
 /**
- * Ниже этой ширины окна AOS на newuu.uz отключён целиком:
- * `AOS.init({ disable: () => window.innerWidth < 767 })`.
+ * На телефонах оригинал AOS отключает, здесь анимация работает, но со своими
+ * параметрами: короткий сдвиг, чтобы карточка не улетала с узкого экрана.
+ * `flip-right` остаётся как на компьютере.
  */
-const AOS_DISABLE_BELOW = 767;
+const MOBILE_FROM: Partial<Record<AosName, gsap.TweenVars>> = {
+  'zoom-in': { opacity: 0, scale: 0.86, x: 0, y: 32 },
+  'fade-up': { opacity: 0, scale: 1, x: 0, y: 48 },
+  'fade-right': { opacity: 0, scale: 1, x: -48, y: 0 }
+};
+const MOBILE_OFFSET = 60;
+const MOBILE_DURATION = 0.6;
+/** Шаг между соседями по строке, мс. */
+const MOBILE_STEP = 100;
 
 /** AOS 2: offset по умолчанию — 120px, anchorPlacement `top-bottom`. */
 const AOS_OFFSET = 120;
@@ -88,7 +104,8 @@ const docTop = (el: HTMLElement) => {
   return top;
 };
 
-const aosTriggerPoint = (el: HTMLElement) => docTop(el) + AOS_OFFSET - window.innerHeight;
+const aosTriggerPoint = (el: HTMLElement, offset: number) =>
+  docTop(el) + offset - window.innerHeight;
 
 /**
  * Номер элемента в своей визуальной строке — для цепочки, которая начинается
@@ -114,47 +131,6 @@ const rowIndex = (el: HTMLElement, group: HTMLElement[]) => {
   return index;
 };
 
-/**
- * Пересчёт порогов, когда высота документа доезжает до финальной.
- *
- * ScrollTrigger считает `start` только на refresh, а refresh по умолчанию
- * случается на `load` и `resize`. Картинки на главной грузятся лениво и уже
- * после `load`, поэтому высота блоков выше секции меняется позже — и
- * посчитанный порог устаревает. На «Партнёрах» он уезжал почти на 2500px,
- * так что прокрутка до секции порога уже не переходила и цепочка не
- * стартовала вообще.
- *
- * Наблюдатель один на все экземпляры: `ScrollTrigger.refresh()` глобальный.
- */
-let layoutWatchers = 0;
-let layoutObserver: ResizeObserver | null = null;
-let layoutTimer: ReturnType<typeof setTimeout> | undefined;
-let lastDocHeight = 0;
-
-const watchLayout = () => {
-  layoutWatchers += 1;
-  if (layoutObserver) return;
-
-  lastDocHeight = document.documentElement.scrollHeight;
-  layoutObserver = new ResizeObserver(() => {
-    const height = document.documentElement.scrollHeight;
-    if (height === lastDocHeight) return;
-    lastDocHeight = height;
-    clearTimeout(layoutTimer);
-    layoutTimer = setTimeout(() => ScrollTrigger.refresh(), 120);
-  });
-  layoutObserver.observe(document.documentElement);
-};
-
-const unwatchLayout = () => {
-  layoutWatchers = Math.max(0, layoutWatchers - 1);
-  if (layoutWatchers > 0 || !layoutObserver) return;
-
-  clearTimeout(layoutTimer);
-  layoutObserver.disconnect();
-  layoutObserver = null;
-};
-
 /** AOS 2: once по умолчанию false, mirror false — значит обратный проигрыш. */
 type AosRevealProps = {
   children: ReactNode;
@@ -176,7 +152,10 @@ type AosRevealProps = {
  *   • `once: false`, `mirror: false` — при прокрутке назад выше точки старта
  *     элемент скрывается обратно, причём без задержки: transition-delay в AOS
  *     висит только на классе `.aos-animate`;
- *   • при ширине окна < 767px анимация выключена, элементы сразу видны.
+ *
+ * На телефонах (`MOBILE_QUERY`) отличия от оригинала намеренные: анимация
+ * включена, играет один раз, задержка считается только внутри строки —
+ * в одну колонку блок отзывается сразу, как доехал до порога.
  *
  * Стартовое `opacity: 0` задано в CSS (см. NewsFeed.module.css), поэтому
  * вспышки контента до инициализации GSAP не происходит — как и в оригинале.
@@ -191,10 +170,7 @@ export function AosReveal({ children, className }: AosRevealProps) {
     const targets = gsap.utils.toArray<HTMLElement>('[data-aos]', element);
     if (!targets.length) return;
 
-    /* AOS вычисляет `disable` один раз при инициализации — повторяем. */
-    const disabled = window.innerWidth < AOS_DISABLE_BELOW || prefersReducedMotion();
-
-    if (disabled) {
+    if (prefersReducedMotion()) {
       targets.forEach((target) => {
         const state = STATES[target.dataset.aos as AosName];
         if (state) gsap.set(target, { ...state.to, clearProps: 'willChange' });
@@ -202,14 +178,21 @@ export function AosReveal({ children, className }: AosRevealProps) {
       return;
     }
 
+    /* Режим выбирается один раз при инициализации — как `disable` у AOS. */
+    const mobile = isMobile();
+    const offset = mobile ? MOBILE_OFFSET : AOS_OFFSET;
+
     const context = gsap.context(() => {
       targets.forEach((target) => {
         const name = target.dataset.aos as AosName;
         const state = STATES[name];
         if (!state) return;
-        const { from, to } = state;
+        const { to } = state;
+        const from: gsap.TweenVars = (mobile && MOBILE_FROM[name]) || state.from;
 
-        const duration = Number(target.dataset.aosDuration ?? 400) / 1000;
+        const duration = mobile
+          ? MOBILE_DURATION
+          : Number(target.dataset.aosDuration ?? 400) / 1000;
 
         /*
          * Задержка: либо фиксированная из `data-aos-delay`, как в оригинале,
@@ -219,7 +202,9 @@ export function AosReveal({ children, className }: AosRevealProps) {
         const step = Number(target.dataset.aosDelayStep ?? 0);
         const fixed = Number(target.dataset.aosDelay ?? 0);
         const delayMs = () =>
-          step > 0 ? step * rowIndex(target, targets) : fixed > AOS_MAX_DELAY ? 0 : fixed;
+          mobile
+            ? Math.min(rowIndex(target, targets), 3) * MOBILE_STEP
+            : step > 0 ? step * rowIndex(target, targets) : fixed > AOS_MAX_DELAY ? 0 : fixed;
 
         gsap.set(target, from);
 
@@ -233,6 +218,8 @@ export function AosReveal({ children, className }: AosRevealProps) {
         let revealed: boolean | null = null;
         const sync = (shouldReveal: boolean, animate: boolean) => {
           if (revealed === shouldReveal) return;
+          /* На телефоне показанное не прячется обратно. */
+          if (mobile && revealed) return;
           revealed = shouldReveal;
           const vars = shouldReveal ? to : from;
           if (animate) {
@@ -252,7 +239,7 @@ export function AosReveal({ children, className }: AosRevealProps) {
 
         ScrollTrigger.create({
           trigger: target,
-          start: () => aosTriggerPoint(target),
+          start: () => aosTriggerPoint(target, offset),
           onEnter: () => sync(true, true),
           onLeaveBack: () => sync(false, true),
           /*
@@ -268,10 +255,10 @@ export function AosReveal({ children, className }: AosRevealProps) {
       });
     }, root);
 
-    watchLayout();
+    const unwatch = watchLayout();
 
     return () => {
-      unwatchLayout();
+      unwatch();
       context.revert();
     };
   }, []);

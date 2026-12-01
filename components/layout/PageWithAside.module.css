@@ -33,10 +33,6 @@
     background: var(--color-mist);
   }
 
-  .underNav {
-    padding-top: calc(var(--height-header) + 24px);
-  }
-
   .inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 283px;

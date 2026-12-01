@@ -31,8 +31,8 @@ export function Navbar({ logo }: { logo: string | null }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  /** Страницы с тёмным полноэкранным hero — шапка над ними прозрачная. */
-  const overlay = pathname === '/' || /^\/directions\/[^/]+$/.test(pathname);
+  /** Тёмный полноэкранный hero есть только на главной — шапка над ним прозрачная. */
+  const overlay = pathname === '/';
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 

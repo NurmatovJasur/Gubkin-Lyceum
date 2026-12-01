@@ -25,10 +25,9 @@
   --size-text-16: 16px;
   --size-text-80: 80px;
   --width-container: 1680px;
-  /* Высота нашей шапки в «плотном» состоянии (76px + линия). */
+  /* Высота нашей шапки в «плотном» состоянии (76px + линия) — для липкой колонки. */
   --height-header: 77px;
 
-  padding-top: var(--height-header);
   background: var(--color-mist);
   color: var(--color-ink);
   font-size: 16px;
@@ -122,6 +121,7 @@
 
 .body {
   position: relative;
+  padding-top: var(--space-32);
   padding-bottom: calc(60px + var(--space-120));
 }
 
@@ -234,88 +234,6 @@
     display: block;
     width: var(--aside-width);
   }
-}
-
-/* --- Баннер с крошками ---------------------------------------------------- */
-
-.banner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  padding: 40px 0;
-  margin-bottom: var(--space-32);
-  background-color: var(--color-navy);
-  background-image: var(--banner-image);
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-}
-
-.banner::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    color-mix(in srgb, var(--color-navy) 20%, transparent) 0%,
-    var(--color-navy) 100%
-  );
-  z-index: -1;
-}
-
-.bannerInner {
-  text-align: center;
-}
-
-.crumbs {
-  display: inline-block;
-  margin: 0 auto 12px;
-}
-
-.crumb {
-  display: inline;
-}
-
-.crumb:not(:last-child)::after {
-  content: '';
-  display: inline-block;
-  width: 18px;
-  aspect-ratio: 1 / 1;
-  margin: 0 2px;
-  vertical-align: middle;
-  background-color: var(--color-tint-strong);
-  mask: url("data:image/svg+xml,<svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M8.2 18.7a1 1 0 0 1 0-1.4l4.6-4.6a1 1 0 0 0 0-1.4L8.2 6.7a1 1 0 0 1 1.4-1.4l4.6 4.6a3 3 0 0 1 0 4.2l-4.6 4.6a1 1 0 0 1-1.4 0Z'/></svg>")
-    center / contain no-repeat;
-}
-
-.crumbLink {
-  color: color-mix(in srgb, var(--color-white) 80%, transparent);
-  font-size: var(--size-text-16);
-  font-weight: 400;
-  line-height: 138%;
-  letter-spacing: -0.16px;
-}
-
-a.crumbLink:hover {
-  color: var(--color-white);
-}
-
-.crumbHome {
-  display: inline-block;
-  transform: translateY(2px);
-}
-
-.crumbHome svg {
-  display: inline-block;
-  width: 1.15em;
-  height: 1.15em;
-}
-
-.bannerTitle {
-  color: var(--color-white);
-  font-size: var(--size-text-32);
-  line-height: 140%;
-  letter-spacing: -0.32px;
 }
 
 /* --- Боковая колонка ------------------------------------------------------ */
