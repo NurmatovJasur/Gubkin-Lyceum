@@ -45,7 +45,7 @@ export function SectionHeading({
     <Reveal
       as="header"
       className={cn(
-        'mb-[clamp(40px,5vw,72px)]',
+        'mb-[var(--spacing-heading)]',
         split && 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-end lg:gap-20',
         className
       )}
@@ -63,7 +63,7 @@ export function SectionHeading({
       {text ? (
         <p
           className={cn(
-            'mt-5 max-w-[46ch] text-body',
+            'mt-4 max-w-[46ch] text-body',
             tone === 'light' ? 'text-white/70' : 'text-muted',
             split && 'lg:mt-0 lg:pb-2'
           )}

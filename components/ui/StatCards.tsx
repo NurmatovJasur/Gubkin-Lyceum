@@ -32,8 +32,9 @@ export function StatCards({
                 <AboutCardIcon icon={card.icon} gradientId={gradientId} />
               </div>
               {card.value ? (
-                <span className={styles.count} data-count={card.value}>
-                  {card.value}
+                <span className={styles.count}>
+                  {card.approx ? <span className={styles.approx}>~</span> : null}
+                  <span data-count={card.value}>{card.value}</span>
                 </span>
               ) : (
                 <span className={styles.count} data-pending="true">

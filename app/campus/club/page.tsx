@@ -6,12 +6,14 @@ import { resolveImage } from '@/lib/images';
 import { Media } from '@/components/ui/Media';
 import { CampusShell } from '@/components/campus/CampusShell';
 import styles from '@/components/campus/campus.module.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Клуб учеников',
-  description: 'Клубы и внеурочная жизнь академического лицея имени И.М. Губкина в Ташкенте.',
-  alternates: { canonical: '/campus/club' }
-};
+  description:
+    'Клубы и внеурочная жизнь лицея Губкина в Ташкенте: олимпиады, научные проекты, творческие конкурсы, международные проекты, экскурсии и встречи с гостями.',
+  path: '/campus/club'
+});
 
 export default function ClubPage() {
   return (

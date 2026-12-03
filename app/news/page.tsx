@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { site } from '@/site.config';
 import { news } from '@/data/news';
 import { resolveImage } from '@/lib/images';
 import { PageBanner } from '@/components/layout/PageBanner';
@@ -8,18 +7,15 @@ import { NewsCard } from '@/components/ui/NewsCard';
 import { Reveal } from '@/components/animations/Reveal';
 import { PageWithAside } from '@/components/layout/PageWithAside';
 import { newsMenu } from '@/data/asideMenus';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Новости и события',
+export const metadata: Metadata = pageMetadata({
+  title: 'Новости лицея',
   description:
-    'Новости, олимпиады, конкурсы, проекты и мероприятия академического лицея имени И.М. Губкина в Ташкенте.',
-  alternates: { canonical: '/news' },
-  openGraph: {
-    title: `Новости и события | ${site.name}`,
-    description: 'Олимпиады, конкурсы, проекты и мероприятия академического лицея имени И.М. Губкина.',
-    url: '/news'
-  }
-};
+    'Новости академического лицея Губкина в Ташкенте: международные проекты, экскурсии на предприятия, встречи с учёными, олимпиады и мероприятия.',
+  path: '/news',
+  keywords: ['новости лицея Губкина', 'события лицея Ташкент']
+});
 
 export default function NewsPage() {
   return (
@@ -32,7 +28,6 @@ export default function NewsPage() {
       <PageWithAside menu={newsMenu} activeHref="/news">
         <Section>
           <Container>
-            {/* [ЗАМЕНИТЬ НА ФАКТИЧЕСКИЕ ДАННЫЕ] — записи новостей в data/news.ts */}
             <Reveal
               stagger={0.09}
               childSelector=":scope > div"

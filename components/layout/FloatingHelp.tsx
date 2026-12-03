@@ -66,13 +66,7 @@ export function FloatingHelp() {
               {site.contacts.telegram.label}
             </span>
           </a>
-        ) : (
-          /* [ТРЕБУЕТСЯ УТОЧНЕНИЕ] — официальный Telegram лицея */
-          <span className="grid gap-[3px] border-b border-line p-4">
-            <span className="text-label text-subtle uppercase">Telegram</span>
-            <span className="text-[15px] text-subtle">[ТРЕБУЕТСЯ УТОЧНЕНИЕ]</span>
-          </span>
-        )}
+        ) : null}
 
         <Link
           href="/contacts"

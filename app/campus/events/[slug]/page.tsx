@@ -9,6 +9,7 @@ import { resolveImage } from '@/lib/images';
 import { Media } from '@/components/ui/Media';
 import { CampusShell } from '@/components/campus/CampusShell';
 import styles from '@/components/campus/campus.module.css';
+import { pageMetadata, snippet } from '@/lib/seo';
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -22,11 +23,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const event = getEvent((await params).slug);
   if (!event) return {};
 
-  return {
+  return pageMetadata({
     title: event.title,
+    description: snippet(event.text.join(' ')),
+    path: `/campus/events/${event.slug}`,
     /* Тот же материал есть в новостях — он и остаётся основным адресом. */
-    alternates: { canonical: `/news/${event.slug}` }
-  };
+    canonical: `/news/${event.slug}`
+  });
 }
 
 export default async function EventPage({ params }: PageProps) {

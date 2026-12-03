@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { site } from '@/site.config';
 import { PageBanner } from '@/components/layout/PageBanner';
 import { teachers, teacherRanks } from '@/data/teachers';
 import { resolveImage } from '@/lib/images';
@@ -7,19 +6,15 @@ import { Container, Section } from '@/components/ui/Container';
 import { TeachersByRank } from '@/components/sections/TeachersByRank';
 import { PageWithAside } from '@/components/layout/PageWithAside';
 import { lyceumMenu } from '@/data/asideMenus';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Преподаватели',
+export const metadata: Metadata = pageMetadata({
+  title: 'Преподаватели лицея',
   description:
-    'Педагоги академического лицея имени И.М. Губкина в Ташкенте: преподаватели направлений, подготовка к олимпиадам и поступлению.',
-  alternates: { canonical: '/teachers' },
-  openGraph: {
-    title: `Преподаватели | ${site.name}`,
-    description:
-      'Педагоги академического лицея имени И.М. Губкина в Ташкенте.',
-    url: '/teachers'
-  }
-};
+    'Педагоги академического лицея Губкина в Ташкенте: профессора, кандидаты наук, авторы научных статей и учебных программ. Предметы, должности и достижения.',
+  path: '/teachers',
+  keywords: ['преподаватели лицея Губкина', 'учителя академического лицея Ташкент']
+});
 
 export default function TeachersPage() {
   const groups = teacherRanks

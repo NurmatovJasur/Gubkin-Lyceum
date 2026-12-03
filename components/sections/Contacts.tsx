@@ -12,7 +12,7 @@ export function Contacts({ heading = 'Контакты' }: { heading?: string })
       <Container>
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-[clamp(32px,4.5vw,90px)] xl:gap-8">
           <Reveal>
-            <h2 className="mb-6 text-h2">{heading}</h2>
+            <h2 className="mb-4 text-h2">{heading}</h2>
 
             <p className="mb-8 max-w-[34ch] text-[clamp(16px,1.25vw,19px)] leading-normal text-ink">
               <Lines
@@ -22,6 +22,12 @@ export function Contacts({ heading = 'Контакты' }: { heading?: string })
                   'в Ташкенте'
                 ]}
               />
+            </p>
+
+            <p className="mb-8 max-w-[48ch] text-[15px] leading-[1.7] text-muted">
+              Лицей находится в Бектемирском районе Ташкента, в массиве Водник. По вопросам
+              поступления звоните в приёмную комиссию, пишите в Telegram или приезжайте лично —
+              мы всегда рады познакомиться.
             </p>
 
             <dl className="mb-8 border-t border-line">
@@ -56,10 +62,7 @@ export function Contacts({ heading = 'Контакты' }: { heading?: string })
                     >
                       {site.contacts.telegram.label}
                     </a>
-                  ) : (
-                    /* [ТРЕБУЕТСЯ УТОЧНЕНИЕ] — официальный Telegram лицея */
-                    <span className="font-normal text-subtle">[ТРЕБУЕТСЯ УТОЧНЕНИЕ]</span>
-                  )}
+                  ) : null}
                 </dd>
               </div>
             </dl>

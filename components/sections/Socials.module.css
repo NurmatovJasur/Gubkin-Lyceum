@@ -146,7 +146,7 @@
 
 @media only screen and (max-width: 768px) {
   .section {
-    padding: var(--space-60) 0;
+    padding: var(--spacing-section) 0;
   }
 }
 
@@ -254,6 +254,9 @@
 @media only screen and (max-width: 768px) {
   .title {
     text-align: center;
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
   }
 }
 

@@ -1,4 +1,5 @@
 import { directions } from '@/data/directions';
+import { directionsPageIntro } from '@/data/content';
 import { Container, Section } from '@/components/ui/Container';
 import { ProgramCard } from '@/components/ui/ProgramCard';
 import { Reveal } from '@/components/animations/Reveal';
@@ -9,6 +10,15 @@ export function Directions() {
   return (
     <Section id="directions">
       <Container>
+        <Reveal className="mb-[var(--spacing-heading)] grid max-w-[64ch] gap-3">
+          <p className="text-[clamp(19px,1.85vw,28px)] leading-[1.4] tracking-[-0.015em]">
+            {directionsPageIntro.lead}
+          </p>
+          <p className="text-[clamp(15px,1.1vw,17.5px)] leading-[1.7] text-muted">
+            {directionsPageIntro.text}
+          </p>
+        </Reveal>
+
         <Reveal
           stagger={0.09}
           childSelector=":scope > div"

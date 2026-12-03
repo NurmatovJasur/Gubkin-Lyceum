@@ -91,6 +91,7 @@ export function Hero({ image, logo }: { image: ResolvedImage; logo: string | nul
           <span className="block overflow-hidden pb-[0.06em]">
             <span data-hero-line className="block">
               имени И.М.&nbsp;<em className="not-italic text-blue-light">Губкина</em>
+              <span className="sr-only"> в Ташкенте</span>
             </span>
           </span>
         </h1>

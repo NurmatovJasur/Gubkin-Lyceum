@@ -1,28 +1,23 @@
 import type { Metadata } from 'next';
-import { site } from '@/site.config';
 import { Directions } from '@/components/sections/Directions';
 import { PageBanner } from '@/components/layout/PageBanner';
 import { PageWithAside } from '@/components/layout/PageWithAside';
 import { admissionMenu } from '@/data/asideMenus';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Направления обучения',
+export const metadata: Metadata = pageMetadata({
+  title: 'Направления обучения лицея',
   description:
-    'Четыре направления обучения академического лицея имени И.М. Губкина в Ташкенте: экономика, техника, финансы и IT.',
-  alternates: { canonical: '/directions' },
-  openGraph: {
-    title: `Направления обучения | ${site.name}`,
-    description:
-      'Экономика, техника, финансы и IT — направления подготовки академического лицея имени И.М. Губкина.',
-    url: '/directions'
-  }
-};
+    'Пять направлений лицея Губкина в Ташкенте: экономика, техника, финансы, IT и биоинженерия. Предметы, навыки, проекты и вузы для продолжения обучения.',
+  path: '/directions',
+  keywords: ['направления лицея', 'профили обучения лицей Ташкент']
+});
 
 export default function DirectionsPage() {
   return (
     <>
       <PageBanner
-        title="Направления и программы"
+        title="Направления обучения в лицее Губкина"
         crumbs={[{ label: 'Поступление', href: '/admission' }, { label: 'Направления' }]}
       />
       <PageWithAside menu={admissionMenu} activeHref="/directions">

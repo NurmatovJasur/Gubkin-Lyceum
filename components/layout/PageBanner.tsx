@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
+import { site } from '@/site.config';
 import { heroImage } from '@/data/gallery';
 import { resolveImage } from '@/lib/images';
+import { JsonLd } from '@/components/seo/JsonLd';
 import styles from './PageBanner.module.css';
 
 export type Crumb = {
@@ -32,8 +34,25 @@ export function PageBanner({ title, crumbs = [] }: PageBannerProps) {
       : { '--banner-image': `url('/_next/image?url=${encodeURIComponent(photo.src)}&w=1920&q=82')` }
   ) as CSSProperties | undefined;
 
+  /* Микроразметка хлебных крошек: только звенья со ссылкой — Google требует адрес у каждого. */
+  const linked = crumbs.filter((crumb) => crumb.href);
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: site.origin },
+      ...linked.map((crumb, index) => ({
+        '@type': 'ListItem',
+        position: index + 2,
+        name: crumb.label,
+        item: `${site.origin}${crumb.href}`
+      }))
+    ]
+  };
+
   return (
     <div className={styles.banner} style={bannerStyle}>
+      <JsonLd data={breadcrumbs} />
       <div className={styles.inner}>
         <nav aria-label="Хлебные крошки">
           <ul className={styles.crumbs}>

@@ -7,7 +7,7 @@ import { StatCards } from '@/components/ui/StatCards';
  */
 export function Statistics() {
   return (
-    <section aria-label="Лицей в цифрах" className="bg-navy py-[clamp(52px,5.6vw,88px)]">
+    <section aria-label="Лицей в цифрах" className="bg-navy py-section">
       <Container>
         <StatCards size="large" />
       </Container>

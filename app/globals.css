@@ -51,15 +51,16 @@
   --text-display--line-height: 0.98;
   --text-display--letter-spacing: -0.038em;
 
-  --text-h1: clamp(34px, 5.4vw, 78px);
+  --text-h1: clamp(36px, 5.4vw, 78px);
   --text-h1--line-height: 1.02;
   --text-h1--letter-spacing: -0.035em;
 
-  --text-h2: clamp(29px, 4.1vw, 58px);
+  /* Заголовок секции. На телефоне не меньше 32px — меньше глаз «теряется». */
+  --text-h2: clamp(32px, 3.8vw, 52px);
   --text-h2--line-height: 1.04;
   --text-h2--letter-spacing: -0.032em;
 
-  --text-h3: clamp(21px, 2.1vw, 31px);
+  --text-h3: clamp(22px, 2.1vw, 30px);
   --text-h3--line-height: 1.12;
   --text-h3--letter-spacing: -0.025em;
 
@@ -79,9 +80,18 @@
   /* --- Сетка и ритм ----------------------------------------------------- */
   --container-site: 1440px;
   --spacing-gutter: clamp(20px, 4.5vw, 64px);
-  /* Ритм секций: mobile 72 → tablet ~110 → desktop 150 */
-  --spacing-section: clamp(56px, 6.2vw, 104px);
-  --spacing-section-sm: clamp(44px, 4.6vw, 72px);
+  /*
+   * ЕДИНЫЙ РИТМ. Каждая секция сверху и снизу отступает на --spacing-section,
+   * поэтому расстояние между соседними секциями одинаково на всём сайте:
+   * телефон ~80px → компьютер ~160px. Секции-клоны (*.module.css) берут
+   * этот же токен, своих отступов у них нет.
+   * --spacing-heading — от заголовка секции до её содержимого,
+   * --spacing-title-text — от заголовка до подзаголовка.
+   */
+  --spacing-section: clamp(40px, 5vw, 80px);
+  --spacing-section-sm: clamp(32px, 3.6vw, 56px);
+  --spacing-heading: clamp(28px, 3.4vw, 48px);
+  --spacing-title-text: 16px;
   --spacing-nav: 92px;
 
   /* --- Точки перелома (по реальной сетке макета) ------------------------- */

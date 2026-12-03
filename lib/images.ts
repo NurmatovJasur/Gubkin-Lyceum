@@ -29,6 +29,17 @@ const fileExists = (file: string): boolean => {
 
 export const resolveImage = (image: SiteImage): ResolvedImage => {
   const real = fileExists(image.file);
+
+  if (!real && image.fallback && fileExists(image.fallback.file)) {
+    return {
+      ...image,
+      file: image.fallback.file,
+      alt: image.fallback.alt,
+      src: `/images/${image.fallback.file}`,
+      isPlaceholder: false
+    };
+  }
+
   return {
     ...image,
     src: `/images/${image.file}`,

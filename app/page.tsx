@@ -1,3 +1,6 @@
+import type { Metadata } from 'next';
+import { site } from '@/site.config';
+import { pageMetadata } from '@/lib/seo';
 import { heroImage } from '@/data/gallery';
 import { resolveImage, getLogo } from '@/lib/images';
 import { Hero } from '@/components/sections/Hero';
@@ -9,6 +12,13 @@ import { CampusLife } from '@/components/sections/CampusLife';
 import { NewsFeed } from '@/components/sections/NewsFeed';
 import { Teachers } from '@/components/sections/Teachers';
 import { Partners } from '@/components/sections/Partners';
+
+export const metadata: Metadata = pageMetadata({
+  title: site.seo.title,
+  description: site.seo.description,
+  path: '/',
+  absoluteTitle: true
+});
 
 export default function HomePage() {
   return (

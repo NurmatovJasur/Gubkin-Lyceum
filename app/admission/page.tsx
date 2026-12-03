@@ -1,86 +1,50 @@
 import type { Metadata } from 'next';
-import { site } from '@/site.config';
-import { directions } from '@/data/directions';
 import { PageBanner } from '@/components/layout/PageBanner';
-import { Container, Section } from '@/components/ui/Container';
-import { TextLink } from '@/components/ui/Button';
-import { Reveal } from '@/components/animations/Reveal';
 import { FAQ } from '@/components/sections/FAQ';
+import { AdmissionSteps } from '@/components/sections/AdmissionSteps';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { faq } from '@/data/faq';
 import { PageWithAside } from '@/components/layout/PageWithAside';
 import { admissionMenu } from '@/data/asideMenus';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Поступление',
+export const metadata: Metadata = pageMetadata({
+  title: 'Поступление в лицей',
   description:
-    'Поступление в академический лицей имени И.М. Губкина в Ташкенте: направления обучения, порядок приёма и контакты приёмной комиссии.',
-  alternates: { canonical: '/admission' },
-  openGraph: {
-    title: `Поступление | ${site.name}`,
-    description:
-      'Направления обучения, порядок приёма и контакты приёмной комиссии академического лицея имени И.М. Губкина.',
-    url: '/admission'
-  }
-};
+    'Как поступить в академический лицей Губкина в Ташкенте: выбор направления, документы, вступительные испытания, ответы на частые вопросы и контакты приёмной комиссии.',
+  path: '/admission',
+  keywords: ['как поступить в лицей', 'документы для поступления в лицей', 'приёмная комиссия лицея Ташкент']
+});
 
 /**
- * Страница «Поступление».
+ * Страница «Поступление»: пять шагов (в первом — карточки направлений) и частые вопросы.
  *
- * Порядок подачи документов, сроки и требования — [ОТВЕТ АДМИНИСТРАЦИИ]:
- * до подтверждения они не публикуются. Страница даёт то, что подтверждено:
- * список направлений, ответы на частые вопросы и контакты.
+ * Сроки и перечень документов на конкретный год здесь не фиксируются
+ * (см. data/admission.ts) — страница ведёт к приёмной комиссии. Ответы на
+ * частые вопросы дублируются в микроразметке FAQPage.
  */
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer }
+  }))
+};
+
 export default function AdmissionPage() {
   return (
     <>
       <PageBanner
-        title="Поступление в лицей"
+        title="Поступление в академический лицей"
         crumbs={[{ label: 'Поступление' }, { label: 'Как поступить' }]}
       />
 
+      <JsonLd data={faqJsonLd} />
+
       <PageWithAside menu={admissionMenu} activeHref="/admission">
-        <Section>
-          <Container>
-            <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-[clamp(28px,5vw,100px)] xl:grid-cols-1 xl:gap-8">
-              <Reveal>
-                <h2 className="text-h2">
-                  <span className="block">Шаг первый —{' '}</span>
-                  <span className="block">выбрать направление.</span>
-                </h2>
-              </Reveal>
-
-              <Reveal delay={120}>
-                <ul className="border-t border-line">
-                  {directions.map((direction) => (
-                    <li key={direction.id} className="border-b border-line">
-                      <div className="grid gap-1 py-5 sm:grid-cols-[56px_minmax(0,1fr)] sm:items-baseline sm:gap-4">
-                        <span aria-hidden="true" className="text-label text-subtle">
-                          {direction.number}
-                        </span>
-                        <div>
-                          <h3 className="mb-1 text-[clamp(18px,1.5vw,23px)] font-bold tracking-[-0.02em]">
-                            {direction.title}
-                          </h3>
-                          <p className="mb-2.5 text-[15px] text-muted">{direction.description}</p>
-                          <TextLink href={`/directions/${direction.slug}`}>
-                            О направлении
-                          </TextLink>
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* [ОТВЕТ АДМИНИСТРАЦИИ] — сроки приёма, документы, вступительные испытания */}
-                <p className="mt-8 max-w-[52ch] text-[15px] text-subtle">
-                  Порядок подачи документов, сроки приёма и формат вступительных испытаний
-                  публикуются после подтверждения администрацией лицея. Актуальную информацию
-                  можно получить в приёмной комиссии по телефону {site.contacts.phone}.
-                </p>
-              </Reveal>
-            </div>
-          </Container>
-        </Section>
-
+        <AdmissionSteps />
         <FAQ />
       </PageWithAside>
     </>

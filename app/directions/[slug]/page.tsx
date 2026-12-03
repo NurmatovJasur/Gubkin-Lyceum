@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { directions, getDirection } from '@/data/directions';
 import { site } from '@/site.config';
+import { pageMetadata, snippet } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { Container, Section } from '@/components/ui/Container';
 import { Button, TextLink } from '@/components/ui/Button';
 import { PageBanner } from '@/components/layout/PageBanner';
@@ -17,9 +19,9 @@ type PageProps = { params: Promise<{ slug: string }> };
 
 /**
  * Страницы направлений строятся из данных (data/directions.ts) —
- * один шаблон вместо четырёх почти одинаковых файлов. Все четыре URL
- * (/directions/economics, /technology, /finance, /it) генерируются
- * статически на этапе сборки.
+ * один шаблон вместо пяти почти одинаковых файлов. Все URL
+ * (/directions/economics, /technology, /finance, /it, /bioengineering)
+ * генерируются статически на этапе сборки.
  */
 export function generateStaticParams() {
   return directions.map((direction) => ({ slug: direction.slug }));
@@ -31,19 +33,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!direction) return {};
 
-  const title = `${direction.title} — направление обучения`;
-  const description = `Направление «${direction.title}» в академическом лицее имени И.М. Губкина в Ташкенте: что изучают, какие навыки получают учащиеся и как поступить.`;
-
-  return {
-    title,
-    description,
-    alternates: { canonical: `/directions/${direction.slug}` },
-    openGraph: {
-      title: `${title} | ${site.name}`,
-      description,
-      url: `/directions/${direction.slug}`
-    }
-  };
+  return pageMetadata({
+    title: `Направление «${direction.title}»`,
+    description: snippet(
+      `Направление «${direction.title}» в лицее Губкина (Ташкент): ${direction.description} Предметы: ${direction.subjects.join(', ').toLowerCase()}. Небольшие группы, подготовка к вузу.`
+    ),
+    path: `/directions/${direction.slug}`,
+    keywords: [
+      `${direction.title} лицей Ташкент`,
+      `направление ${direction.title} академический лицей`
+    ]
+  });
 }
 
 /** Блок «характеристики направления»: подпись слева, список справа. */
@@ -94,8 +94,24 @@ export default async function DirectionPage({ params }: PageProps) {
   return (
     <>
       <PageBanner
-        title={`Направление «${direction.title}»`}
+        title={`Направление «${direction.title}» в лицее Губкина`}
         crumbs={[{ label: 'Поступление', href: '/admission' }, { label: 'Направления', href: '/directions' }]}
+      />
+
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Course',
+          name: `Направление «${direction.title}»`,
+          description: direction.intro,
+          url: `${site.origin}/directions/${direction.slug}`,
+          inLanguage: 'ru',
+          provider: {
+            '@type': 'EducationalOrganization',
+            name: site.fullName,
+            url: site.origin
+          }
+        }}
       />
 
       <PageWithAside menu={admissionMenu} activeHref={`/directions/${direction.slug}`}>
@@ -110,8 +126,9 @@ export default async function DirectionPage({ params }: PageProps) {
 
               <Reveal delay={120} className="grid gap-4.5 lg:pt-2">
                 <p className="max-w-[38ch] text-[15px] text-muted">
-                  Программа направления формируется лицеем. Точный перечень предметов уточняйте
-                  у приёмной комиссии.
+                  Занятия ведут опытные преподаватели лицея, а подготовка к поступлению в вуз
+                  начинается с первых уроков. Подробности учебного плана расскажут в приёмной
+                  комиссии.
                 </p>
                 <p>
                   <TextLink href="/admission">Узнать о поступлении</TextLink>
@@ -125,24 +142,21 @@ export default async function DirectionPage({ params }: PageProps) {
           <Container>
             <div className="border-b border-line">
               <Spec label="Что изучают" items={direction.study} />
-              {/* [ПРЕДМЕТЫ НАПРАВЛЕНИЯ] — заполняется администрацией в data/directions.ts */}
               <Spec
                 label="Основные предметы"
                 items={direction.subjects}
-                note="Перечень предметов предоставляется администрацией лицея."
+                note="Профильные дисциплины направления. Полный учебный план — в приёмной комиссии лицея."
               />
               <Spec label="Какие навыки получают учащиеся" items={direction.skills} />
-              {/* [ТРЕБУЕТСЯ УТОЧНЕНИЕ] — проекты, олимпиады и мероприятия направления */}
               <Spec
                 label="Проекты, олимпиады, мероприятия"
                 items={direction.activities}
-                note="Список мероприятий уточняется у администрации лицея."
+                note="Состав мероприятий обновляется каждый учебный год — свежие новости смотрите в разделе «Новости»."
               />
-              {/* [ТРЕБУЕТСЯ УТОЧНЕНИЕ] — вузы и специальности для продолжения обучения */}
               <Spec
                 label="Куда можно поступать дальше"
                 items={direction.next}
-                note="Направления дальнейшего обучения уточняются у администрации лицея."
+                note="Вузы-партнёры лицея и филиал РГУ нефти и газа имени И.М. Губкина. Выбор специальности остаётся за выпускником."
               />
             </div>
           </Container>
@@ -150,7 +164,7 @@ export default async function DirectionPage({ params }: PageProps) {
 
         <Section className="pt-0">
           <Container>
-            <Reveal className="flex flex-wrap items-end justify-between gap-6 border-b border-line py-[clamp(36px,4.5vw,72px)]">
+            <Reveal className="flex flex-wrap items-end justify-between gap-6 border-b border-line py-[var(--spacing-section)]">
               <h2 className="max-w-[18ch] text-[clamp(25px,3.2vw,46px)] leading-[1.04] font-bold tracking-[-0.032em]">
                 <span className="block">Хотите учиться{' '}</span>
                 <span className="block">на направлении «{direction.title}»?</span>

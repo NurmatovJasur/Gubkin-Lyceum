@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { site } from '@/site.config';
 import { about } from '@/data/content';
 import { aboutImage, aboutGallery, lifeGallery } from '@/data/gallery';
 import { resolveImage, resolveImages } from '@/lib/images';
@@ -15,19 +14,14 @@ import { PhotoGallery } from '@/components/sections/PhotoGallery';
 import { WhyGubkin } from '@/components/sections/WhyGubkin';
 import { PageWithAside } from '@/components/layout/PageWithAside';
 import { lyceumMenu } from '@/data/asideMenus';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'О лицее',
+export const metadata: Metadata = pageMetadata({
+  title: 'О лицее в Ташкенте',
   description:
-    'Академический лицей при филиале РГУ нефти и газа имени И.М. Губкина в Ташкенте: академическая среда, небольшие группы, четыре направления обучения и подготовка к поступлению.',
-  alternates: { canonical: '/about' },
-  openGraph: {
-    title: `О лицее | ${site.name}`,
-    description:
-      'Академическая среда, небольшие группы и четыре направления обучения — о лицее имени И.М. Губкина в Ташкенте.',
-    url: '/about'
-  }
-};
+    'Академический лицей при филиале РГУ нефти и газа имени И.М. Губкина в Ташкенте: пять направлений, опытные педагоги, международные проекты и вузы-партнёры.',
+  path: '/about'
+});
 
 export default function AboutPage() {
   const portrait = resolveImage(aboutImage);
@@ -37,7 +31,7 @@ export default function AboutPage() {
   return (
     <>
       <PageBanner
-        title="О нашем лицее"
+        title="Академический лицей Губкина в Ташкенте"
         crumbs={[{ label: 'О лицее' }, { label: 'О нас' }]}
       />
 
@@ -65,7 +59,7 @@ export default function AboutPage() {
               </ImageReveal>
             </div>
 
-            <Reveal className="mt-[clamp(48px,7vw,110px)]">
+            <Reveal className="mt-[var(--spacing-section)]">
               <Gallery images={gallery} label="Фотографии лицея" sizes="(max-width: 900px) 100vw, 90vw" />
             </Reveal>
           </Container>

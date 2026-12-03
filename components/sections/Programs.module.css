@@ -42,7 +42,7 @@
   --white-1: rgba(255, 255, 255, 1);
   --c-white-1: 255, 255, 255;
 
-  --space-120: 120px;
+  --space-120: var(--spacing-section);
   --space-20: 20px;
   --space-16: 16px;
 
@@ -63,7 +63,6 @@
 
 @media only screen and (max-width: 1400px) {
   .section {
-    --space-120: 100px;
     --space-20: 18px;
     --space-16: 14px;
 
@@ -73,7 +72,6 @@
 
 @media only screen and (max-width: 1199px) {
   .section {
-    --space-120: 80px;
     --space-20: 16px;
     --space-16: 12px;
 
@@ -86,7 +84,6 @@
 
 @media only screen and (max-width: 991px) {
   .section {
-    --space-120: 60px;
 
     --size-text-48: 35px;
     --size-text-28: 22px;
@@ -95,7 +92,6 @@
 
 @media only screen and (max-width: 768px) {
   .section {
-    --space-120: 48px;
 
     --size-text-48: 33px;
     --size-text-28: 24px;
@@ -104,7 +100,6 @@
 
 @media only screen and (max-width: 574px) {
   .section {
-    --space-120: 40px;
 
     --size-text-48: 32px;
     --size-text-28: 20px;
@@ -148,32 +143,14 @@
 .sectionTitle {
   color: var(--color-ink);
   font-family: var(--font-700);
-  font-size: var(--size-text-48);
-  line-height: 120%;
-  letter-spacing: -0.48px;
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
   /* reboot: h2 { margin-top: 0 } + `--space-32`: 32 / ≤1400 24 / ≤1199 20 */
-  margin: 0 0 32px;
+  margin: 0 0 var(--spacing-heading);
   /* reboot: h2 { font-weight: 500 } */
   font-weight: 500;
   text-align: center;
-}
-
-@media only screen and (max-width: 1400px) {
-  .sectionTitle {
-    margin-bottom: 24px;
-  }
-}
-
-@media only screen and (max-width: 1199px) {
-  .sectionTitle {
-    margin-bottom: 20px;
-  }
-}
-
-@media only screen and (max-width: 574px) {
-  .sectionTitle {
-    font-size: 24px;
-  }
 }
 
 .sectionTitle span {

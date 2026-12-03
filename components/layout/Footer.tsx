@@ -7,12 +7,15 @@ import { Container } from '@/components/ui/Container';
 /** Большой подвал сайта. */
 export function Footer({ logo }: { logo: string | null }) {
   return (
-    <footer className="relative z-[2] bg-navy pt-[clamp(56px,7vw,100px)] pb-[clamp(28px,3vw,40px)] text-white">
+    <footer className="relative z-[2] bg-navy pt-section pb-[clamp(28px,3vw,40px)] text-white">
       <Container>
         <div className="grid gap-9 border-b border-white/15 pb-[clamp(40px,5vw,76px)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,2fr)] lg:gap-[clamp(36px,5vw,90px)]">
           <div>
             <Brand logo={logo} />
-            <p className="mt-5 text-sm text-white/70">{site.contacts.city}</p>
+            <p className="mt-5 max-w-[34ch] text-sm leading-relaxed text-white/70">
+              Академический лицей при филиале РГУ нефти и газа имени И.М. Губкина.{' '}
+              {site.contacts.city}.
+            </p>
           </div>
 
           <nav
@@ -68,10 +71,7 @@ export function Footer({ logo }: { logo: string | null }) {
                     >
                       Telegram
                     </a>
-                  ) : (
-                    /* [ТРЕБУЕТСЯ УТОЧНЕНИЕ] — официальный Telegram лицея */
-                    <span className="text-sm text-white/45">Telegram — [ТРЕБУЕТСЯ УТОЧНЕНИЕ]</span>
-                  )}
+                  ) : null}
                 </li>
               </ul>
             </div>

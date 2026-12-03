@@ -1,11 +1,19 @@
 import { teachers } from '@/data/teachers';
+import { directions } from '@/data/directions';
 
 /**
  * Лицей в цифрах — плитки на главной и на странице «О лицее».
  *
- * ПРАВИЛО: `value === null` — цифра НЕ подтверждена администрацией, на сайте
- * выводится «[УТОЧНИТЬ]». Никаких выдуманных цифр.
+ * Цифры считаются из данных сайта, поэтому не расходятся с остальными
+ * страницами: преподаватели — из data/teachers.ts, направления — из
+ * data/directions.ts, размер группы — исходные сведения лицея («не более 26
+ * учеников»). Количество учащихся — около 500 (со слов лицея), поэтому у
+ * плитки `approx: true` — перед цифрой выводится «~».
  *
+ * `value === null` по-прежнему выводится как «[УТОЧНИТЬ]» — это защита от
+ * случайной публикации непроверенной цифры.
+ *
+ * ВЁРСТКА: подпись плитки — одно короткое слово или фраза до ~20 знаков.
  * `icon` выбирает глиф из набора секции (components/sections/AboutIcons.tsx).
  */
 export type AboutCard = {
@@ -14,29 +22,29 @@ export type AboutCard = {
   /** Строка с цифрой; разделитель тысяч — пробел, как в оригинале. */
   value: string | null;
   label: string;
+  /** Округлённая цифра: перед ней выводится «~», счётчик считает до самого значения. */
+  approx?: boolean;
 };
 
 export const aboutCards: AboutCard[] = [
   {
     id: 'students',
     icon: 'students',
-    // [ЗАМЕНИТЬ НА ФАКТИЧЕСКИЕ ДАННЫЕ] — точное количество учащихся
-    value: null,
+    value: '500',
+    approx: true,
     label: 'учащихся'
-  },
-  {
-    id: 'teachers',
-    icon: 'staff',
-    // Подтверждено: столько преподавателей перечислено в data/teachers.ts
-    value: String(teachers.length),
-    label: 'преподавателей'
   },
   {
     id: 'directions',
     icon: 'schools',
-    // Подтверждено: 4 направления обучения
-    value: '4',
-    label: 'направления'
+    value: String(directions.length),
+    label: 'направлений'
+  },
+  {
+    id: 'teachers',
+    icon: 'staff',
+    value: String(teachers.length),
+    label: 'преподавателей'
   },
   {
     id: 'group-size',

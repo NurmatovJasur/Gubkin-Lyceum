@@ -39,9 +39,19 @@
 
 .count {
   display: block;
+  /* Цифра не переносится на вторую строку, какой бы ширины ни была плитка. */
+  white-space: nowrap;
   font-family: 'MuseoSansCyrl-500', sans-serif;
   font-size: var(--count-size);
   line-height: var(--count-line);
+}
+
+/* «~» перед округлённой цифрой — мелкий знак, чтобы «~500» помещалось в плитку. */
+.approx {
+  margin-right: 0.06em;
+  font-size: 0.5em;
+  vertical-align: 0.55em;
+  opacity: 0.75;
 }
 
 /*

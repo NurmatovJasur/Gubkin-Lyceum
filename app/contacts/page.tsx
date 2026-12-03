@@ -4,17 +4,14 @@ import { PageBanner } from '@/components/layout/PageBanner';
 import { Contacts } from '@/components/sections/Contacts';
 import { PageWithAside } from '@/components/layout/PageWithAside';
 import { lyceumMenu } from '@/data/asideMenus';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Контакты',
-  description: `Контакты академического лицея имени И.М. Губкина в Ташкенте: ${site.contacts.addressFull}, телефон ${site.contacts.phone}.`,
-  alternates: { canonical: '/contacts' },
-  openGraph: {
-    title: `Контакты | ${site.name}`,
-    description: `${site.contacts.addressFull}. Телефон: ${site.contacts.phone}.`,
-    url: '/contacts'
-  }
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Контакты и адрес лицея',
+  description: `Академический лицей Губкина в Ташкенте: ${site.contacts.addressFull}. Телефон приёмной комиссии ${site.contacts.phone}, Telegram и карта проезда.`,
+  path: '/contacts',
+  keywords: ['адрес лицея Губкина', 'телефон приёмной комиссии лицея', 'лицей Бектемирский район']
+});
 
 export default function ContactsPage() {
   return (

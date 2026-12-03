@@ -39,7 +39,8 @@ export const campusWindows: CampusWindow[] = [
       file: 'campus-sports.jpg',
       alt: 'Ученики лицея на спортивном занятии',
       note: 'ЖИЗНЬ В ЛИЦЕЕ: спортзал или площадка — тренировка, игра. Вертикальный кадр',
-      ratio: '4/5'
+      ratio: '4/5',
+      fallback: { file: 'about-02.jpg', alt: 'Делегация лицея на экскурсии' }
     }
   },
   {

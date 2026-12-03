@@ -13,7 +13,7 @@ export function ParallaxGallery() {
   const images = resolveImages(parallaxGallery);
 
   return (
-    <div aria-label="Жизнь лицея в фотографиях" role="region" className="mt-[clamp(40px,4.4vw,72px)]">
+    <div aria-label="Жизнь лицея в фотографиях" role="region" className="mt-[var(--spacing-section)]">
       {images.map((image, index) => (
         <ParallaxSection
           key={image.file}

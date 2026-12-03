@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { news, getArticle } from '@/data/news';
 import { site } from '@/site.config';
+import { pageMetadata, snippet } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { resolveImage } from '@/lib/images';
 import { Container, Section } from '@/components/ui/Container';
 import { TextLink } from '@/components/ui/Button';
@@ -25,23 +27,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!article) return {};
 
-  // Заголовки новостей — placeholder'ы до заполнения данных администрацией.
-  const title = article.title.startsWith('[')
-    ? `Новость лицея — ${article.category}`
-    : article.title;
-
-  return {
-    title,
-    description: article.excerpt.startsWith('[')
-      ? `Материал рубрики «${article.category}» академического лицея имени И.М. Губкина в Ташкенте.`
-      : article.excerpt,
-    alternates: { canonical: `/news/${article.slug}` },
-    openGraph: {
-      type: 'article',
-      title: `${title} | ${site.name}`,
-      url: `/news/${article.slug}`
-    }
-  };
+  return pageMetadata({
+    title: article.title,
+    description: snippet(`${article.excerpt} ${article.body[0] ?? ''}`),
+    path: `/news/${article.slug}`,
+    type: 'article',
+    publishedTime: article.date ?? undefined
+  });
 }
 
 export default async function NewsArticlePage({ params }: PageProps) {
@@ -59,6 +51,22 @@ export default async function NewsArticlePage({ params }: PageProps) {
       <PageBanner
         title={article.title}
         crumbs={[{ label: 'Новости и события', href: '/news' }, { label: 'Новости', href: '/news' }]}
+      />
+
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'NewsArticle',
+          headline: article.title,
+          description: article.excerpt,
+          articleSection: article.category,
+          inLanguage: 'ru',
+          ...(article.date ? { datePublished: article.date, dateModified: article.date } : {}),
+          image: `${site.origin}${image.src}`,
+          mainEntityOfPage: `${site.origin}/news/${article.slug}`,
+          author: { '@type': 'Organization', name: site.name, url: site.origin },
+          publisher: { '@type': 'Organization', name: site.fullName, url: site.origin }
+        }}
       />
 
       <PageWithAside menu={newsMenu} activeHref="/news">
@@ -84,7 +92,6 @@ export default async function NewsArticlePage({ params }: PageProps) {
               <p className="text-[clamp(19px,1.6vw,24px)] leading-[1.5] text-ink">
                 {article.excerpt}
               </p>
-              {/* [ЗАМЕНИТЬ НА ФАКТИЧЕСКИЕ ДАННЫЕ] — текст новости в data/news.ts */}
               {article.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

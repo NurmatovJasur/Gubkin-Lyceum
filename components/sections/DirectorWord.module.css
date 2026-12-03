@@ -37,13 +37,13 @@
 
   /* --- Ритм и сетка: `.container` + `.pt-120` оригинала ------------------ */
   --space-16: 16px;
-  --space-120: 120px;
+  --space-120: var(--spacing-section);
   --width-container: 1680px;
 
   max-width: calc(var(--width-container) + var(--space-16) * 2);
   width: 100%;
   margin: 0 auto;
-  padding: var(--space-120) var(--space-16) 0;
+  padding: var(--space-120) var(--space-16);
   position: relative;
   z-index: 1;
 }
@@ -60,7 +60,6 @@
 
 @media only screen and (max-width: 1400px) {
   .section {
-    --space-120: 100px;
     --space-16: 14px;
     --width-container: 1140px;
   }
@@ -70,7 +69,6 @@
   .section {
     --size-text-24: 21px;
     --size-text-20: 18px;
-    --space-120: 80px;
     --space-16: 12px;
     --width-container: 100%;
   }
@@ -79,21 +77,18 @@
 @media only screen and (max-width: 991px) {
   .section {
     --size-text-24: 20px;
-    --space-120: 60px;
   }
 }
 
 @media only screen and (max-width: 768px) {
   .section {
     --size-text-32: 24px;
-    --space-120: 48px;
   }
 }
 
 @media only screen and (max-width: 574px) {
   .section {
-    --size-text-32: 20px;
-    --space-120: 40px;
+    --size-text-32: 22px;
   }
 }
 

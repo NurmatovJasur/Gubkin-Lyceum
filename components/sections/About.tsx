@@ -32,7 +32,7 @@ export function About() {
             <h2 className={styles.title}>
               О лицее <span>имени И.М. Губкина</span>
             </h2>
-            <p className={styles.text}>{about.paragraphs[0]}</p>
+            <p className={styles.text}>{about.short}</p>
             <Link href="/about" className={styles.btn}>
               Подробнее о лицее
               <i className={styles.btnIcon} aria-hidden="true" />

@@ -127,12 +127,12 @@ a.crumbLink:hover {
 
 @media only screen and (max-width: 768px) {
   .banner {
-    --size-title: 24px;
+    --size-title: 28px;
   }
 }
 
 @media only screen and (max-width: 574px) {
   .banner {
-    --size-title: 20px;
+    --size-title: 25px;
   }
 }

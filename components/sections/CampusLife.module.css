@@ -40,7 +40,7 @@
   --items: 6;
   --margin: 40px;
 
-  padding: 60px 140px 72px;
+  padding: var(--spacing-section) 140px;
   position: relative;
   z-index: 1;
 }
@@ -74,7 +74,6 @@
 
 @media only screen and (min-width: 1921px) {
   .section {
-    padding-bottom: 90px;
   }
 }
 
@@ -85,8 +84,6 @@
     --size-text-18: 16px;
     --size-btn-48: 44px;
 
-    padding-top: 32px;
-    padding-bottom: 56px;
   }
 }
 
@@ -104,7 +101,6 @@
 
     padding-left: 80px;
     padding-right: 80px;
-    padding-bottom: 48px;
   }
 }
 
@@ -112,7 +108,6 @@
   .section {
     --size-text-48: 35px;
 
-    padding-bottom: 40px;
   }
 }
 
@@ -120,7 +115,6 @@
   .section {
     --size-text-48: 33px;
 
-    padding-bottom: 32px;
   }
 
   .section::before {
@@ -134,7 +128,6 @@
 
     padding-left: 56px;
     padding-right: 56px;
-    padding-bottom: 24px;
   }
 
   .section::after {
@@ -164,11 +157,11 @@
 
 .title {
   color: var(--color-ink);
-  font-size: var(--size-text-48);
+  font-size: var(--text-h2);
   font-weight: var(--weight-700);
-  line-height: 120%;
-  letter-spacing: -0.48px;
-  margin-bottom: 12px;
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+  margin-bottom: var(--spacing-title-text);
   text-align: center;
 }
 
@@ -186,12 +179,12 @@
   font-weight: var(--weight-500);
   line-height: 140%;
   letter-spacing: -0.36px;
-  margin-bottom: 80px;
+  margin-bottom: var(--spacing-heading);
 }
 
 @media only screen and (max-width: 1199px) {
   .text {
-    margin-bottom: 40px;
+    margin-bottom: var(--spacing-heading);
   }
 }
 
@@ -419,11 +412,6 @@ a.item:focus-visible .itemTitle {
 @media only screen and (max-width: 574px) {
   .itemTitle {
     font-size: 15px;
-  }
-
-  /* Отдельное правило оригинала: на телефонах заголовок секции — 24px. */
-  .title {
-    font-size: 24px;
   }
 }
 

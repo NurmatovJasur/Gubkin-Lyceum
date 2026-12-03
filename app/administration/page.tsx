@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { site } from '@/site.config';
 import { administrationLevels, director } from '@/data/administration';
 import { resolveImage } from '@/lib/images';
 import { PageBanner } from '@/components/layout/PageBanner';
@@ -7,18 +6,15 @@ import { AdminChart, type ChartLevel } from '@/components/sections/AdminChart';
 import { Container, Section } from '@/components/ui/Container';
 import { PageWithAside } from '@/components/layout/PageWithAside';
 import { lyceumMenu } from '@/data/asideMenus';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Администрация',
+export const metadata: Metadata = pageMetadata({
+  title: 'Администрация лицея',
   description:
-    'Администрация академического лицея имени И.М. Губкина в Ташкенте: директор, заместители директора, бухгалтерия, отдел кадров и специалисты лицея.',
-  alternates: { canonical: '/administration' },
-  openGraph: {
-    title: `Администрация | ${site.name}`,
-    description: 'Руководство академического лицея имени И.М. Губкина в Ташкенте.',
-    url: '/administration'
-  }
-};
+    'Руководство академического лицея Губкина в Ташкенте: директор, заместители, бухгалтерия, отдел кадров, психолог и специалисты. Кабинеты и вопросы.',
+  path: '/administration',
+  keywords: ['директор лицея Губкина', 'администрация лицея Ташкент']
+});
 
 /**
  * Страница «Администрация».

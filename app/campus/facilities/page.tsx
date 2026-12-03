@@ -6,12 +6,14 @@ import { lifeMenu } from '@/data/asideMenus';
 import { CampusShell } from '@/components/campus/CampusShell';
 import { facilityIcons, groundIcons } from '@/components/campus/icons';
 import styles from '@/components/campus/campus.module.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Инфраструктура лицея',
-  description: 'Помещения и территория академического лицея имени И.М. Губкина в Ташкенте.',
-  alternates: { canonical: '/campus/facilities' }
-};
+  description:
+    'Помещения и территория лицея Губкина в Ташкенте: аудитории, компьютерные классы, лаборатории, актовый зал, библиотека, столовая и спортивный зал.',
+  path: '/campus/facilities'
+});
 
 /** Прочерк вместо неподтверждённой цифры. */
 function Count({ value }: { value: string | null }) {

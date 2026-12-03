@@ -14,15 +14,21 @@ const PAGE_SIZE = 15;
 const FADE = 150;
 
 const TABS = [
-  { id: 'upcoming', label: 'Ближайшие', empty: 'Анонсы ближайших мероприятий скоро появятся.' },
-  { id: 'previous', label: 'Прошедшие', empty: 'Прошедших мероприятий пока нет.' }
+  {
+    id: 'upcoming',
+    label: 'Ближайшие',
+    empty: 'Анонсы ближайших мероприятий публикуются в Telegram-канале лицея и на этой странице.'
+  },
+  { id: 'previous', label: 'Прошедшие', empty: 'Здесь появятся мероприятия, которые уже состоялись.' }
 ] as const;
 
 type TabId = (typeof TABS)[number]['id'];
 
 export function EventTabs({ upcoming, previous }: Record<TabId, CampusEvent[]>) {
-  const [active, setActive] = useState<TabId>('upcoming');
-  const [visible, setVisible] = useState<TabId>('upcoming');
+  /* Пока анонсов нет, открываем «Прошедшие»: пустая первая вкладка выглядит как поломка. */
+  const initial: TabId = upcoming.length > 0 ? 'upcoming' : 'previous';
+  const [active, setActive] = useState<TabId>(initial);
+  const [visible, setVisible] = useState<TabId>(initial);
   const [shown, setShown] = useState(true);
   const [page, setPage] = useState(0);
   const timers = useRef<number[]>([]);

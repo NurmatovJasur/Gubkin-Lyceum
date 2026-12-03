@@ -68,7 +68,7 @@
 }
 
 .title {
-  font-size: calc(17.14286px + 2.23214vw);
+  font-size: var(--text-h2);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: normal;
@@ -305,7 +305,7 @@
   }
 
   .title {
-    font-size: calc(10.85714px + 3.79464vw);
+    font-size: var(--text-h2);
     text-align: center;
   }
 

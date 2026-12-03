@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { site } from '@/site.config';
+import { pageMetadata, snippet } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { teachers, getTeacher, rankLabel } from '@/data/teachers';
 import { resolveImage } from '@/lib/images';
 import { Container, Section } from '@/components/ui/Container';
@@ -25,21 +27,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!teacher) return {};
 
-  const description = teacher.bio
-    ? teacher.bio
-    : `${teacher.role}, ${teacher.subject}. Академический лицей имени И.М. Губкина в Ташкенте.`;
+  const lead = `${teacher.name} — ${teacher.role.toLowerCase()}, ${teacher.subject.toLowerCase()}. Академический лицей Губкина, Ташкент.`;
 
-  return {
-    title: teacher.name,
-    description,
-    alternates: { canonical: `/teachers/${teacher.slug}` },
-    openGraph: {
-      type: 'profile',
-      title: `${teacher.name} | ${site.name}`,
-      description,
-      url: `/teachers/${teacher.slug}`
-    }
-  };
+  return pageMetadata({
+    title: `${teacher.name} — преподаватель`,
+    description: snippet(teacher.bio ? `${lead} ${teacher.bio}` : lead),
+    path: `/teachers/${teacher.slug}`,
+    type: 'profile'
+  });
 }
 
 /**
@@ -67,6 +62,23 @@ export default async function TeacherPage({ params }: PageProps) {
       <PageBanner
         title={teacher.name}
         crumbs={[{ label: 'О лицее', href: '/about' }, { label: 'Преподаватели', href: '/teachers' }]}
+      />
+
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: teacher.name,
+          jobTitle: teacher.role,
+          knowsAbout: teacher.subject,
+          description: teacher.bio ?? undefined,
+          url: `${site.origin}/teachers/${teacher.slug}`,
+          worksFor: {
+            '@type': 'EducationalOrganization',
+            name: site.fullName,
+            url: site.origin
+          }
+        }}
       />
 
       <PageWithAside menu={lyceumMenu} activeHref="/teachers">

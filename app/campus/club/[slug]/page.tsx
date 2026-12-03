@@ -6,6 +6,7 @@ import { resolveImage, resolveImages } from '@/lib/images';
 import { CampusShell } from '@/components/campus/CampusShell';
 import { PhotoStory } from '@/components/campus/Gallery';
 import styles from '@/components/campus/campus.module.css';
+import { pageMetadata, snippet } from '@/lib/seo';
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -19,10 +20,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const club = getClub((await params).slug);
   if (!club) return {};
 
-  return {
+  return pageMetadata({
     title: `${club.title} — клуб учеников`,
-    alternates: { canonical: `/campus/club/${club.slug}` }
-  };
+    description: snippet(`${club.title} в академическом лицее Губкина (Ташкент). ${club.text.join(' ')}`),
+    path: `/campus/club/${club.slug}`
+  });
 }
 
 export default async function ClubDetailPage({ params }: PageProps) {

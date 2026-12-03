@@ -3,12 +3,14 @@ import { previousEvents, upcomingEvents } from '@/data/campusPages';
 import { newsMenu } from '@/data/asideMenus';
 import { CampusShell } from '@/components/campus/CampusShell';
 import { EventTabs } from '@/components/campus/EventTabs';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Мероприятия и активности',
-  description: 'Мероприятия академического лицея имени И.М. Губкина в Ташкенте.',
-  alternates: { canonical: '/campus/events' }
-};
+  description:
+    'Мероприятия академического лицея Губкина в Ташкенте: международные лагеря, экскурсии на предприятия, научные проекты и встречи с учёными.',
+  path: '/campus/events'
+});
 
 export default function EventsPage() {
   return (

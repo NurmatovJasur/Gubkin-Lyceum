@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { facilities, getFacility } from '@/data/campusPages';
 import { lifeMenu } from '@/data/asideMenus';
 import { resolveImages } from '@/lib/images';
+import { pageMetadata, snippet } from '@/lib/seo';
 import { CampusShell } from '@/components/campus/CampusShell';
 import { PhotoGrid } from '@/components/campus/Gallery';
 import styles from '@/components/campus/campus.module.css';
@@ -19,10 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const facility = getFacility((await params).slug);
   if (!facility) return {};
 
-  return {
+  return pageMetadata({
     title: `${facility.title} — инфраструктура лицея`,
-    alternates: { canonical: `/campus/facilities/${facility.slug}` }
-  };
+    description: snippet(
+      `${facility.title} в академическом лицее имени И.М. Губкина в Ташкенте. ${facility.text ?? ''}`
+    ),
+    path: `/campus/facilities/${facility.slug}`
+  });
 }
 
 export default async function FacilityPage({ params }: PageProps) {
@@ -40,10 +44,15 @@ export default async function FacilityPage({ params }: PageProps) {
     >
       <div className={styles.block}>
         <h2 className={styles.blockTitle}>{facility.title}</h2>
+        {facility.text ? (
+          <div className={`${styles.content} mb-5 max-w-[64ch]`}>
+            <p>{facility.text}</p>
+          </div>
+        ) : null}
         {photos.length > 0 ? (
           <PhotoGrid photos={photos} />
         ) : (
-          <p className={styles.note}>Фотографии появятся позже.</p>
+          <p className={styles.note}>Фотографии этого помещения готовятся к публикации.</p>
         )}
       </div>
     </CampusShell>
