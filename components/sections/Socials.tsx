@@ -1,5 +1,5 @@
-import { socialNetworks } from '@/data/socials';
-import { socialsIntro } from '@/data/content';
+import { buildSocialNetworks } from '@/data/socials';
+import { getSite, getSiteContent } from '@/lib/cms';
 import styles from './Socials.module.css';
 
 /**
@@ -28,7 +28,10 @@ const ICON_CLASS = {
   telegram: styles.iconTelegram
 } as const;
 
-export function Socials() {
+export async function Socials() {
+  const [site, { socialsIntro }] = await Promise.all([getSite(), getSiteContent()]);
+  const socialNetworks = buildSocialNetworks(site.contacts);
+
   return (
     <section id="socials" className={styles.section}>
       <div className={styles.container}>

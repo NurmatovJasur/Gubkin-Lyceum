@@ -12,14 +12,14 @@ import styles from '@/components/sections/Programs.module.css';
  * Размер задаёт родитель: на главной — ряд `.row` секции Programs, на
  * странице «Направления» — сетка с классом `.large`.
  */
-export function ProgramCard({
+export async function ProgramCard({
   direction,
   sizes = '(max-width: 767px) 100vw, 410px'
 }: {
   direction: Direction;
   sizes?: string;
 }) {
-  const image = resolveImage(direction.image);
+  const image = await resolveImage(direction.image);
 
   return (
     <Link href={`/directions/${direction.slug}`} className={styles.card}>

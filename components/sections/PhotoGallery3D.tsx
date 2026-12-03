@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { ResolvedImage } from '@/types';
-import { flightGalleryIntro } from '@/data/content';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
@@ -35,7 +34,13 @@ const InfiniteGallery = dynamic(() => import('@/components/ui/3d-gallery-photogr
 const textureSrc = (src: string) =>
   `/_next/image?url=${encodeURIComponent(src)}&w=1280&q=82`;
 
-export function PhotoGallery3D({ images }: { images: ResolvedImage[] }) {
+export function PhotoGallery3D({
+  images,
+  intro: flightGalleryIntro
+}: {
+  images: ResolvedImage[];
+  intro: { heading: string; text: string };
+}) {
   const frames = images.filter((image) => !image.isPlaceholder);
   const root = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);

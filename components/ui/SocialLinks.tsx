@@ -1,4 +1,5 @@
-import { socialLinks } from '@/data/navigation';
+import type { Contact } from '@/types';
+import { buildSocialLinks } from '@/data/navigation';
 import { SocialIcon } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';
 
@@ -20,14 +21,17 @@ const tones: Record<Tone, string> = {
  * Пустой список не рисует ничего — вёрстка не ломается.
  */
 export function SocialLinks({
+  contacts,
   tone = 'dark',
   className,
   itemClassName
 }: {
+  contacts: Contact;
   tone?: Tone;
   className?: string;
   itemClassName?: string;
 }) {
+  const socialLinks = buildSocialLinks(contacts);
   if (socialLinks.length === 0) return null;
 
   return (

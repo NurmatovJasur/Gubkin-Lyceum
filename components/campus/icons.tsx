@@ -15,7 +15,7 @@ import {
   type LucideIcon
 } from 'lucide-react';
 import type { CampusIcon } from '@/types';
-import { grounds } from '@/data/campusPages';
+import type { GroundsContent } from '@/lib/cms';
 
 export const facilityIcons: Record<CampusIcon, LucideIcon> = {
   classroom: Presentation,
@@ -29,7 +29,7 @@ export const facilityIcons: Record<CampusIcon, LucideIcon> = {
   office: BriefcaseBusiness
 };
 
-export const groundIcons: Record<(typeof grounds.stats)[number]['icon'], LucideIcon> = {
+export const groundIcons: Record<GroundsContent['stats'][number]['icon'], LucideIcon> = {
   tree: TreeDeciduous,
   flower: Flower2,
   fruit: Apple,

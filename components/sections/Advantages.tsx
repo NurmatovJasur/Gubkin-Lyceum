@@ -1,9 +1,11 @@
-import { advantages } from '@/data/content';
+import { getSiteContent } from '@/lib/cms';
 import { Container, Section } from '@/components/ui/Container';
 import { Reveal } from '@/components/animations/Reveal';
 
 /** Четыре преимущества — крупные editorial-строки без «карточек». */
-export function Advantages() {
+export async function Advantages() {
+  const { advantages } = await getSiteContent();
+
   return (
     <Section aria-label="Преимущества лицея">
       <Container>

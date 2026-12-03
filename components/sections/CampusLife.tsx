@@ -1,4 +1,4 @@
-import { campusIntro, campusWindows } from '@/data/campus';
+import { getSiteContent } from '@/lib/cms';
 import { getLogo, resolveImage } from '@/lib/images';
 import { CampusWindows } from '@/components/ui/CampusWindows';
 import styles from './CampusLife.module.css';
@@ -11,9 +11,12 @@ import styles from './CampusLife.module.css';
  * подпись и карусель «оконец» с арочными рамками. Все числа — в
  * CampusLife.module.css, там же ссылки на исходные правила оригинала.
  */
-export function CampusLife() {
-  const logo = getLogo();
-  const items = campusWindows.map((item) => ({ ...item, photo: resolveImage(item.image) }));
+export async function CampusLife() {
+  const { campusIntro, campusWindows } = await getSiteContent();
+  const logo = await getLogo();
+  const items = await Promise.all(
+    campusWindows.map(async (item) => ({ ...item, photo: await resolveImage(item.image) }))
+  );
 
   return (
     <section id="campus-life" aria-label={campusIntro.heading} className={styles.section}>

@@ -1,10 +1,12 @@
-import { why } from '@/data/content';
+import { getSiteContent } from '@/lib/cms';
 import { Container, Section } from '@/components/ui/Container';
 import { Lines } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/animations/Reveal';
 
 /** Секция «Почему Губкина?» — крупный текстовый блок на светлом фоне. */
-export function WhyGubkin() {
+export async function WhyGubkin() {
+  const { why } = await getSiteContent();
+
   return (
     <Section id="why" className="bg-cloud">
       <Container>

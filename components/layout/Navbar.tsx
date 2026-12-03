@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { MapPin, Menu, Phone, X } from 'lucide-react';
 import { mainNav } from '@/data/navigation';
-import { site, mapLink } from '@/site.config';
+import { mapLink } from '@/site.config';
+import type { Contact } from '@/types';
 import { Brand } from '@/components/layout/Brand';
 import { NavDropdown } from '@/components/layout/NavDropdown';
 import { SocialLinks } from '@/components/ui/SocialLinks';
@@ -26,7 +27,7 @@ import { cn } from '@/lib/utils';
  *
  * Client Component: нужен доступ к скроллу, текущему маршруту и клавиатуре.
  */
-export function Navbar({ logo }: { logo: string | null }) {
+export function Navbar({ logo, contacts }: { logo: string | null; contacts: Contact }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -167,18 +168,18 @@ export function Navbar({ logo }: { logo: string | null }) {
 
         {/* Справа: соцсети, телефон, язык и кнопка меню. */}
         <div className="col-start-2 row-start-1 flex items-center justify-end gap-2 xl:col-start-3 xl:gap-[clamp(10px,1.1vw,18px)]">
-          <SocialLinks tone={tone} className="max-xl:hidden" />
+          <SocialLinks contacts={contacts} tone={tone} className="max-xl:hidden" />
 
           {/*
             Адрес лицея на карте — отдельная иконка после соцсетей:
             открывает Яндекс.Карты по тому же запросу, что секция контактов.
           */}
           <a
-            href={mapLink()}
+            href={mapLink(contacts.mapQuery)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Лицей на карте: ${site.contacts.addressFull}`}
-            title={site.contacts.addressFull}
+            aria-label={`Лицей на карте: ${contacts.addressFull}`}
+            title={contacts.addressFull}
             className={cn('hidden xl:flex', iconCircle)}
           >
             <MapPin aria-hidden="true" strokeWidth={1.7} className="size-[16px]" />
@@ -190,22 +191,22 @@ export function Navbar({ logo }: { logo: string | null }) {
             оставалась в один клик на любой ширине.
           */}
           <a
-            href={site.contacts.phoneHref}
-            aria-label={`Позвонить: ${site.contacts.phone}`}
+            href={contacts.phoneHref}
+            aria-label={`Позвонить: ${contacts.phone}`}
             className={cn('hidden xl:flex 2xl:hidden', iconCircle)}
           >
             <Phone aria-hidden="true" strokeWidth={1.7} className="size-[15px]" />
           </a>
 
           <a
-            href={site.contacts.phoneHref}
+            href={contacts.phoneHref}
             className={cn(
               'hidden border-b pb-0.5 text-[14px] font-bold tracking-[-0.01em] whitespace-nowrap',
               'transition-colors duration-200 ease-brand 2xl:block',
               solid ? 'border-line-strong hover:border-navy' : 'border-white/35 hover:border-white'
             )}
           >
-            {site.contacts.phone}
+            {contacts.phone}
           </a>
 
           <LangSwitcher tone={tone} />
@@ -257,8 +258,8 @@ export function Navbar({ logo }: { logo: string | null }) {
 
         <div className="grid gap-5">
           <div className="grid gap-3.5">
-            <a href={site.contacts.phoneHref} className="text-xl font-bold tracking-[-0.01em]">
-              {site.contacts.phone}
+            <a href={contacts.phoneHref} className="text-xl font-bold tracking-[-0.01em]">
+              {contacts.phone}
             </a>
             {/* Адрес в мобильной панели ведёт на ту же карту, что иконка в шапке. */}
             <a
@@ -268,10 +269,10 @@ export function Navbar({ logo }: { logo: string | null }) {
               className="flex items-start gap-2 text-sm text-muted"
             >
               <MapPin aria-hidden="true" strokeWidth={1.7} className="mt-px size-4 shrink-0" />
-              <span>{site.contacts.addressFull}</span>
+              <span>{contacts.addressFull}</span>
             </a>
           </div>
-          <SocialLinks tone="dark" />
+          <SocialLinks contacts={contacts} tone="dark" />
         </div>
       </div>
     </header>

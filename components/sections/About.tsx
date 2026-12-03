@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { about } from '@/data/content';
+import { getSiteContent } from '@/lib/cms';
 import { aboutGallery } from '@/data/gallery';
 import { resolveImages } from '@/lib/images';
 import { AboutPhotoSlider } from '@/components/ui/AboutPhotoSlider';
@@ -21,8 +21,8 @@ import styles from './About.module.css';
  *
  * Стили — About.module.css, счётчики — AboutCounters (скрипт оригинала).
  */
-export function About() {
-  const gallery = resolveImages(aboutGallery);
+export async function About() {
+  const [gallery, content] = await Promise.all([resolveImages(aboutGallery), getSiteContent()]);
 
   return (
     <section id="about" className={styles.section}>
@@ -32,7 +32,7 @@ export function About() {
             <h2 className={styles.title}>
               О лицее <span>имени И.М. Губкина</span>
             </h2>
-            <p className={styles.text}>{about.short}</p>
+            <p className={styles.text}>{content.aboutShort}</p>
             <Link href="/about" className={styles.btn}>
               Подробнее о лицее
               <i className={styles.btnIcon} aria-hidden="true" />

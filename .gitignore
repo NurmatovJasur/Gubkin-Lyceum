@@ -11,3 +11,9 @@ next-env.d.ts
 .vercel
 .legacy
 tsconfig.tsbuildinfo
+
+# Админка: локальная база и загруженные фото
+payload.db
+payload.db-*
+/media
+/site-images

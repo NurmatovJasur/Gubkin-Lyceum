@@ -124,9 +124,9 @@ export const site = {
 } as const;
 
 /** Ссылка на карту в новой вкладке. */
-export const mapLink = () =>
-  `https://yandex.uz/maps/?text=${encodeURIComponent(site.contacts.mapQuery)}`;
+export const mapLink = (query: string = site.contacts.mapQuery) =>
+  `https://yandex.uz/maps/?text=${encodeURIComponent(query)}`;
 
 /** Встраиваемая карта — подгружается только по клику пользователя. */
-export const mapEmbed = () =>
-  `https://yandex.uz/map-widget/v1/?text=${encodeURIComponent(site.contacts.mapQuery)}&z=16`;
+export const mapEmbed = (query: string = site.contacts.mapQuery) =>
+  `https://yandex.uz/map-widget/v1/?text=${encodeURIComponent(query)}&z=16`;

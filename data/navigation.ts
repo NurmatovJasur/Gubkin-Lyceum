@@ -1,5 +1,5 @@
 import { site } from '@/site.config';
-import type { NavItem } from '@/types';
+import type { Contact, NavItem } from '@/types';
 
 /**
  * Главная навигация — реальные маршруты (next/link).
@@ -66,22 +66,20 @@ export type SocialLink = {
  * иконка выводится без ссылки — тот же приём, что в секциях
  * «Соцсети» и «Партнёры». Выдуманные адреса в разметку не уходят.
  */
-export const socialLinks: SocialLink[] = [
+export const buildSocialLinks = (contacts: Contact): SocialLink[] => [
   {
     id: 'telegram',
-    label: site.contacts.telegram
-      ? `Telegram — ${site.contacts.telegram.label}`
-      : 'Telegram',
-    href: site.contacts.telegram?.href ?? null
+    label: contacts.telegram ? `Telegram — ${contacts.telegram.label}` : 'Telegram',
+    href: contacts.telegram?.href ?? null
   },
   {
     id: 'instagram',
-    label: site.contacts.instagram
-      ? `Instagram — ${site.contacts.instagram.label}`
-      : 'Instagram',
-    href: site.contacts.instagram?.href ?? null
+    label: contacts.instagram ? `Instagram — ${contacts.instagram.label}` : 'Instagram',
+    href: contacts.instagram?.href ?? null
   }
 ];
+
+export const socialLinks: SocialLink[] = buildSocialLinks(site.contacts);
 
 /**
  * Языки интерфейса.

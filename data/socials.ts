@@ -1,3 +1,4 @@
+import type { Contact } from '@/types';
 import { site } from '@/site.config';
 
 /**
@@ -27,17 +28,19 @@ export type SocialNetwork = {
   mockup: string;
 };
 
-export const socialNetworks: SocialNetwork[] = [
+export const buildSocialNetworks = (contacts: Contact): SocialNetwork[] => [
   {
     id: 'instagram',
     label: 'Instagram',
-    href: site.contacts.instagram?.href ?? null,
+    href: contacts.instagram?.href ?? null,
     mockup: '/images/socials/mockup-instagram.png'
   },
   {
     id: 'telegram',
     label: 'Telegram',
-    href: site.contacts.telegram?.href ?? null,
+    href: contacts.telegram?.href ?? null,
     mockup: '/images/socials/mockup-telegram.png'
   }
 ];
+
+export const socialNetworks: SocialNetwork[] = buildSocialNetworks(site.contacts);

@@ -1,5 +1,5 @@
 import { parallaxGallery } from '@/data/gallery';
-import { lifeFrames } from '@/data/content';
+import { getSiteContent } from '@/lib/cms';
 import { resolveImages } from '@/lib/images';
 import { ParallaxSection } from '@/components/ui/ParallaxSection';
 
@@ -9,8 +9,8 @@ import { ParallaxSection } from '@/components/ui/ParallaxSection';
  * Фото стоят на месте, секции прокручиваются поверх — при скролле один
  * снимок «сменяет» другой. Пути к файлам разрешаются на сервере.
  */
-export function ParallaxGallery() {
-  const images = resolveImages(parallaxGallery);
+export async function ParallaxGallery() {
+  const [images, { lifeFrames }] = await Promise.all([resolveImages(parallaxGallery), getSiteContent()]);
 
   return (
     <div aria-label="Жизнь лицея в фотографиях" role="region" className="mt-[var(--spacing-section)]">

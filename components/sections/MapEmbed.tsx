@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { MapPin } from 'lucide-react';
-import { site, mapEmbed } from '@/site.config';
+import { mapEmbed } from '@/site.config';
 import { ExpandMap } from '@/components/ui/expand-map';
 import { MapPreview } from '@/components/ui/map-preview';
 
@@ -12,14 +12,14 @@ import { MapPreview } from '@/components/ui/map-preview';
  * Так страница не тянет стороннего скрипта при первой загрузке: это
  * заметно лучше и для скорости (LCP/INP), и для приватности посетителя.
  */
-export function MapEmbed() {
+export function MapEmbed({ address, mapQuery }: { address: string; mapQuery: string }) {
   const [loaded, setLoaded] = useState(false);
 
   return (
     <div className="relative aspect-3/2 overflow-hidden border border-line bg-cloud lg:aspect-4/3">
       {loaded ? (
         <ExpandMap
-          src={mapEmbed()}
+          src={mapEmbed(mapQuery)}
           title="Карта: расположение академического лицея имени И.М. Губкина"
         />
       ) : (
@@ -29,7 +29,7 @@ export function MapEmbed() {
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-[18px] p-6 text-center">
             {/* [ТРЕБУЕТСЯ УТОЧНЕНИЕ] точных координат для более точной метки */}
             <p className="max-w-[24ch] bg-white px-4 py-2.5 text-[clamp(15px,1.2vw,18px)] font-bold tracking-[-0.01em] shadow-[0_12px_32px_-12px_rgba(10,22,51,0.35)]">
-              {site.contacts.addressFull}
+              {address}
             </p>
             <button
               type="button"

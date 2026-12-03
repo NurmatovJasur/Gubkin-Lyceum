@@ -26,8 +26,8 @@ type PageBannerProps = {
  *
  * Серверный компонент: путь к фото разрешается на этапе сборки.
  */
-export function PageBanner({ title, crumbs = [] }: PageBannerProps) {
-  const photo = resolveImage(heroImage);
+export async function PageBanner({ title, crumbs = [] }: PageBannerProps) {
+  const photo = await resolveImage(heroImage);
   const bannerStyle = (
     photo.isPlaceholder
       ? undefined

@@ -1,8 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { site } from '@/site.config';
-import { directions } from '@/data/directions';
-import { admissionIntro, admissionSteps } from '@/data/admission';
+import { getDirections, getSite, getSiteContent } from '@/lib/cms';
 import { Container, Section } from '@/components/ui/Container';
 import { Lines } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/animations/Reveal';
@@ -16,13 +14,16 @@ import { Reveal } from '@/components/animations/Reveal';
  * секциях). Карточка имеет фиксированную высоту, заголовок и описание
  * обрезаются, поэтому сетка не меняется от длины текста.
  */
-export function AdmissionSteps() {
+export async function AdmissionSteps() {
+  const [site, directions, content] = await Promise.all([getSite(), getDirections(), getSiteContent()]);
+  const { admissionIntro, admissionSteps } = content;
+
   return (
     <Section id="steps" className="bg-cloud">
       <Container>
         <Reveal className="mb-[var(--spacing-heading)] grid items-end gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-[clamp(28px,5vw,110px)]">
           <h2 className="text-h2">
-            <Lines lines={[...admissionIntro.heading]} />
+            <Lines lines={admissionIntro.heading} />
           </h2>
           <p className="max-w-[48ch] text-body text-muted">{admissionIntro.text}</p>
         </Reveal>
@@ -93,6 +94,7 @@ export function AdmissionSteps() {
             >
               {site.contacts.phone}
             </a>
+            {content.phoneNote ? ` (${content.phoneNote})` : null}
             .
           </p>
         </Reveal>

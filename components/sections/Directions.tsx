@@ -1,12 +1,13 @@
-import { directions } from '@/data/directions';
-import { directionsPageIntro } from '@/data/content';
+import { getDirections, getSiteContent } from '@/lib/cms';
 import { Container, Section } from '@/components/ui/Container';
 import { ProgramCard } from '@/components/ui/ProgramCard';
 import { Reveal } from '@/components/animations/Reveal';
 import styles from './Programs.module.css';
 
 /** Крупная сетка направлений на странице «Направления». */
-export function Directions() {
+export async function Directions() {
+  const [directions, { directionsPageIntro }] = await Promise.all([getDirections(), getSiteContent()]);
+
   return (
     <Section id="directions">
       <Container>

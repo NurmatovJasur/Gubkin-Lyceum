@@ -1,4 +1,4 @@
-import { aboutCards } from '@/data/statistics';
+import { getSiteContent } from '@/lib/cms';
 import { AboutCardIcon, AboutCardBack } from '@/components/sections/AboutIcons';
 import { AboutCounters } from '@/components/sections/AboutCounters';
 import { cn } from '@/lib/utils';
@@ -14,13 +14,15 @@ import styles from './StatCards.module.css';
  * Неподтверждённая цифра (value === null) выводится как «[УТОЧНИТЬ]».
  * [ЗАМЕНИТЬ НА ФАКТИЧЕСКИЕ ДАННЫЕ] — data/statistics.ts
  */
-export function StatCards({
+export async function StatCards({
   size = 'compact',
   className
 }: {
   size?: 'compact' | 'large';
   className?: string;
 }) {
+  const { stats: aboutCards } = await getSiteContent();
+
   return (
     <AboutCounters className={className}>
       <ul className={cn(styles.cards, size === 'large' ? styles.large : styles.compact)}>

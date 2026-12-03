@@ -17,7 +17,15 @@ import { HeroIntro } from '@/components/sections/HeroIntro';
  * Server Component: разметка и LCP-изображение приходят с сервера сразу,
  * а анимацию поверх готового HTML включает клиентский HeroIntro.
  */
-export function Hero({ image, logo }: { image: ResolvedImage; logo: string | null }) {
+export function Hero({
+  image,
+  logo,
+  city
+}: {
+  image: ResolvedImage;
+  logo: string | null;
+  city: string;
+}) {
   /*
    * Высота ровно в экран: `svh` считает видимую часть без панелей браузера
    * на телефоне, а `min-` оставляет запас на редкий случай, когда содержимое
@@ -70,7 +78,7 @@ export function Hero({ image, logo }: { image: ResolvedImage; logo: string | nul
           data-hero-mark
           className="mb-[clamp(16px,2.2vh,26px)] text-eyebrow uppercase text-white/55"
         >
-          {site.contacts.city}
+          {city}
         </p>
 
         {/* Каждая строка — своя маска: текст выезжает из-под края (GSAP). */}

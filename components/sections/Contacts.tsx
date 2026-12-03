@@ -1,4 +1,5 @@
-import { site, mapLink } from '@/site.config';
+import { mapLink } from '@/site.config';
+import { getSite } from '@/lib/cms';
 import { Container, Section } from '@/components/ui/Container';
 import { Lines } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
@@ -6,7 +7,9 @@ import { Reveal } from '@/components/animations/Reveal';
 import { MapEmbed } from '@/components/sections/MapEmbed';
 
 /** Контакты + карта (подгружается по клику). */
-export function Contacts({ heading = 'Контакты' }: { heading?: string }) {
+export async function Contacts({ heading = 'Контакты' }: { heading?: string }) {
+  const site = await getSite();
+
   return (
     <Section id="contacts">
       <Container>
@@ -71,14 +74,14 @@ export function Contacts({ heading = 'Контакты' }: { heading?: string })
               <Button href={site.contacts.phoneHref} arrow={false} className="max-sm:w-full">
                 Позвонить
               </Button>
-              <Button href={mapLink()} variant="ghost" className="max-sm:w-full">
+              <Button href={mapLink(site.contacts.mapQuery)} variant="ghost" className="max-sm:w-full">
                 Открыть карту
               </Button>
             </div>
           </Reveal>
 
           <Reveal delay={120}>
-            <MapEmbed />
+            <MapEmbed address={site.contacts.addressFull} mapQuery={site.contacts.mapQuery} />
           </Reveal>
         </div>
       </Container>

@@ -1,5 +1,4 @@
-import { directions } from '@/data/directions';
-import { programsIntro } from '@/data/content';
+import { getDirections, getSiteContent } from '@/lib/cms';
 import { ProgramCard } from '@/components/ui/ProgramCard';
 import { AosReveal } from '@/components/animations/AosReveal';
 import styles from './Programs.module.css';
@@ -20,7 +19,9 @@ import styles from './Programs.module.css';
  * `data-aos-delay` с шагом 100мс, так что вторая строка подхватывает первую.
  * Воспроизведено на GSAP ScrollTrigger — components/animations/AosReveal.tsx.
  */
-export function Programs() {
+export async function Programs() {
+  const [directions, { programsIntro }] = await Promise.all([getDirections(), getSiteContent()]);
+
   return (
     <section id="directions" className={styles.section}>
       <h2 className={styles.sectionTitle}>

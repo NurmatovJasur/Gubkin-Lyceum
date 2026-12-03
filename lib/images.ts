@@ -1,25 +1,28 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { ResolvedImage, SiteImage } from '@/types';
+import { getImageOverrides } from '@/lib/cms/site-images';
 
 /**
  * Разрешение путей к фотографиям.
  *
  * СЕРВЕРНЫЙ МОДУЛЬ: использует `node:fs` и вызывается только в Server
- * Components (на этапе сборки). Клиентские компоненты получают уже
- * разрешённые объекты `ResolvedImage` через props.
+ * Components. Клиентские компоненты получают уже разрешённые объекты
+ * `ResolvedImage` через props.
  *
- * На сайте не используются стоковые и сгенерированные изображения. Пока
- * настоящего файла нет, вместо фотографии выводится нейтральная заглушка
- * с подписью, какой кадр нужен (см. components/ui/Media.tsx).
- *
- * Чтобы поставить настоящее фото — положите файл с тем же именем в
- * `public/images/`. Ничего в коде менять не нужно.
+ * Порядок выбора кадра:
+ *  1. фото, загруженное в админке прямо к записи (`image.url`);
+ *  2. фото, загруженное в админке на это «место» (раздел «Фото и фоны на
+ *     страницах») — ищется по имени файла;
+ *  3. файл из `public/images/`;
+ *  4. временная замена `fallback`;
+ *  5. заглушка с подписью, какой кадр нужен (см. components/ui/Media.tsx).
  */
 
 const imagesDir = path.join(process.cwd(), 'public', 'images');
 
 const fileExists = (file: string): boolean => {
+  if (!file) return false;
   try {
     return fs.statSync(path.join(imagesDir, file)).isFile();
   } catch {
@@ -27,15 +30,30 @@ const fileExists = (file: string): boolean => {
   }
 };
 
-export const resolveImage = (image: SiteImage): ResolvedImage => {
+export const resolveImage = async (image: SiteImage): Promise<ResolvedImage> => {
+  if (image.url) {
+    return { ...image, src: image.url, isPlaceholder: false };
+  }
+
+  const override = (await getImageOverrides()).get(image.file);
+  if (override) {
+    return {
+      ...image,
+      src: override.url,
+      alt: override.alt || image.alt,
+      isPlaceholder: false
+    };
+  }
+
   const real = fileExists(image.file);
 
   if (!real && image.fallback && fileExists(image.fallback.file)) {
+    const fallbackOverride = (await getImageOverrides()).get(image.fallback.file);
     return {
       ...image,
       file: image.fallback.file,
       alt: image.fallback.alt,
-      src: `/images/${image.fallback.file}`,
+      src: fallbackOverride?.url ?? `/images/${image.fallback.file}`,
       isPlaceholder: false
     };
   }
@@ -47,16 +65,17 @@ export const resolveImage = (image: SiteImage): ResolvedImage => {
   };
 };
 
-export const resolveImages = (images: SiteImage[]): ResolvedImage[] =>
-  images.map(resolveImage);
+export const resolveImages = (images: SiteImage[]): Promise<ResolvedImage[]> =>
+  Promise.all(images.map(resolveImage));
 
 /**
- * Официальный логотип лицея — `public/images/logo.png`.
- * Он выводится в шапке и подвале. Чтобы заменить знак, положите файл с тем
- * же именем (или `logo.svg`) — ничего в коде менять не нужно. Если файла
- * нет, вместо него показывается служебная монограмма из `Brand`.
+ * Официальный логотип лицея — `public/images/logo.png`. Заменить его можно в
+ * админке («Фото и фоны на страницах» → «Логотип»). Если файла нет, вместо
+ * него показывается служебная монограмма из `Brand`.
  */
-export const getLogo = (): string | null => {
+export const getLogo = async (): Promise<string | null> => {
+  const override = (await getImageOverrides()).get('logo.png');
+  if (override) return override.url;
   const candidate = ['logo.svg', 'logo.png'].find(fileExists);
   return candidate ? `/images/${candidate}` : null;
 };

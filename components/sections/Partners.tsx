@@ -1,5 +1,4 @@
-import { partners } from '@/data/partners';
-import { partnersIntro } from '@/data/content';
+import { getPartners, getSiteContent } from '@/lib/cms';
 import { AosReveal } from '@/components/animations/AosReveal';
 import styles from './Partners.module.css';
 
@@ -40,7 +39,9 @@ const REVEAL_STAGGER_MS = 200;
 /** `data-aos-duration` оригинала. */
 const REVEAL_DURATION_MS = 500;
 
-export function Partners() {
+export async function Partners() {
+  const [partners, { partnersIntro }] = await Promise.all([getPartners(), getSiteContent()]);
+
   return (
     <section id="partners" className={styles.section}>
       <div className={styles.container}>

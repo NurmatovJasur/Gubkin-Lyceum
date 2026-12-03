@@ -3,7 +3,6 @@
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import Image from 'next/image';
 import type { ResolvedImage } from '@/types';
-import { flightGalleryIntro } from '@/data/content';
 import { PhotoLightbox } from '@/components/ui/PhotoLightbox';
 import styles from './PhotoGallery.module.css';
 
@@ -37,7 +36,13 @@ function toPages(photos: ResolvedImage[], size: number): ResolvedImage[][] {
  * Фотографии приходят уже разрешёнными со страницы (resolveImages —
  * серверный модуль); заглушки в галерею не попадают.
  */
-export function PhotoGallery({ images }: { images: ResolvedImage[] }) {
+export function PhotoGallery({
+  images,
+  intro: flightGalleryIntro
+}: {
+  images: ResolvedImage[];
+  intro: { heading: string; text: string };
+}) {
   const photos = images.filter((image) => !image.isPlaceholder);
 
   // Подпись кнопки, как в оригинале, следит за шириной окна.

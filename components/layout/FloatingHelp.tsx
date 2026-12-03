@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { HelpCircle, X } from 'lucide-react';
-import { site } from '@/site.config';
+import type { Contact } from '@/types';
 import { cn } from '@/lib/utils';
 
 /**
  * Плавающая кнопка помощи: телефон, Telegram, переход к контактам.
  * Закрывается по Esc и по клику вне меню, фокус возвращается на кнопку.
  */
-export function FloatingHelp() {
+export function FloatingHelp({ contacts }: { contacts: Contact }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -47,23 +47,23 @@ export function FloatingHelp() {
         className="w-[min(280px,calc(100vw-32px))] border border-line bg-white shadow-[0_18px_50px_rgba(10,22,51,0.14)]"
       >
         <a
-          href={site.contacts.phoneHref}
+          href={contacts.phoneHref}
           className="grid gap-[3px] border-b border-line p-4 transition-colors duration-200 hover:bg-cloud"
         >
           <span className="text-label text-subtle uppercase">Позвонить</span>
-          <span className="text-[15px] font-bold tracking-[-0.01em]">{site.contacts.phone}</span>
+          <span className="text-[15px] font-bold tracking-[-0.01em]">{contacts.phone}</span>
         </a>
 
-        {site.contacts.telegram ? (
+        {contacts.telegram ? (
           <a
-            href={site.contacts.telegram.href}
+            href={contacts.telegram.href}
             target="_blank"
             rel="noopener noreferrer"
             className="grid gap-[3px] border-b border-line p-4 transition-colors duration-200 hover:bg-cloud"
           >
             <span className="text-label text-subtle uppercase">Telegram</span>
             <span className="text-[15px] font-bold tracking-[-0.01em]">
-              {site.contacts.telegram.label}
+              {contacts.telegram.label}
             </span>
           </a>
         ) : null}

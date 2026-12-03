@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
 import type { NewsArticle } from '@/types';
-import { news, formatDate } from '@/data/news';
+import { formatDate } from '@/data/news';
+import { getNews } from '@/lib/cms';
 import { resolveImage } from '@/lib/images';
 import { AosReveal } from '@/components/animations/AosReveal';
 import styles from './NewsFeed.module.css';
@@ -17,11 +18,6 @@ import styles from './NewsFeed.module.css';
  * Стили — NewsFeed.module.css, анимация появления — AosReveal
  * (GSAP ScrollTrigger с параметрами AOS из оригинала).
  */
-
-/** Раскладка оригинала: 1 крупная карточка + 2 средние + остальные справа. */
-const feature = news[0];
-const middle = news.slice(1, 3);
-const aside = news.slice(3);
 
 type CardVariant = 1 | 2 | 3;
 
@@ -40,8 +36,8 @@ const variantClass: Record<CardVariant, string> = {
   3: styles.card3
 };
 
-function NewsCard({ article, variant, aos, delay }: CardProps) {
-  const image = resolveImage(article.image);
+async function NewsCard({ article, variant, aos, delay }: CardProps) {
+  const image = await resolveImage(article.image);
 
   /* Дата материала. Для неподтверждённых дат выводится «[ДАТА]» — так же,
      как в остальных блоках сайта (см. data/news.ts). */
@@ -87,7 +83,15 @@ function NewsCard({ article, variant, aos, delay }: CardProps) {
   );
 }
 
-export function NewsFeed() {
+export async function NewsFeed() {
+  const news = (await getNews()).slice(0, 8);
+  if (news.length === 0) return null;
+
+  /** Раскладка оригинала: 1 крупная карточка + 2 средние + остальные справа. */
+  const feature = news[0];
+  const middle = news.slice(1, 3);
+  const aside = news.slice(3);
+
   return (
     <section id="news" className={styles.section}>
       <div className={styles.sectionHeader}>

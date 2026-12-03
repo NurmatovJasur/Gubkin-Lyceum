@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
-import { faq } from '@/data/faq';
+import type { FAQItem } from '@/types';
 import { Container, Section } from '@/components/ui/Container';
 import { Lines } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/animations/Reveal';
@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils';
  * (Enter/Space), состояние озвучивается скринридером. Ответ анимируется
  * через grid-template-rows, поэтому высота не считается скриптом.
  */
-export function FAQ() {
+export function FAQ({ faq }: { faq: FAQItem[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (

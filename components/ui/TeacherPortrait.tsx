@@ -13,6 +13,10 @@ import { cn } from '@/lib/utils';
  * Оба компонента вырезают нужный участок плаката: увеличенное изображение
  * лежит абсолютом внутри окна с `overflow-hidden`, проценты считаются от
  * размеров окна. Пропорции листа — 488×688.
+ *
+ * Фото, загруженные через админку (`photo.plain`), — обычные портреты без
+ * печатного текста: их не вырезают, а просто заполняют окно кадра с упором
+ * на верх (лицо не уходит за край).
  */
 
 type Props = {
@@ -30,6 +34,14 @@ type Props = {
  * и 1,5…50% высоты). Используется на карточках, где текст набран вёрсткой.
  */
 export function TeacherFace({ photo, sizes, className, priority, quality }: Props) {
+  if (photo.plain) {
+    return (
+      <span className={cn('relative block aspect-7/6 overflow-hidden bg-cloud', className)}>
+        <Media image={photo} sizes={sizes} priority={priority} quality={quality} imageClassName="object-top!" />
+      </span>
+    );
+  }
+
   return (
     <span className={cn('relative block aspect-7/6 overflow-hidden bg-cloud', className)}>
       <span className="absolute -top-[3%] -left-[12.5%] block w-[125%] aspect-[488/688]">
@@ -44,6 +56,14 @@ export function TeacherFace({ photo, sizes, className, priority, quality }: Prop
  * плакате. Для модалки и персональной страницы преподавателя.
  */
 export function TeacherPortrait({ photo, sizes, className, priority, quality }: Props) {
+  if (photo.plain) {
+    return (
+      <div className={cn('relative overflow-hidden bg-cloud', className)}>
+        <Media image={photo} sizes={sizes} priority={priority} quality={quality} imageClassName="object-top!" />
+      </div>
+    );
+  }
+
   return (
     <div className={cn('relative overflow-hidden bg-cloud', className)}>
       <div className="absolute -top-[4%] left-1/2 aspect-[476/692] h-[176%] -translate-x-1/2">

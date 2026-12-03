@@ -1,11 +1,21 @@
 import Link from 'next/link';
-import { site } from '@/site.config';
+import type { Contact } from '@/types';
 import { footerNav } from '@/data/navigation';
 import { Brand } from '@/components/layout/Brand';
 import { Container } from '@/components/ui/Container';
 
 /** Большой подвал сайта. */
-export function Footer({ logo }: { logo: string | null }) {
+export function Footer({
+  logo,
+  contacts,
+  copyrightYear,
+  name
+}: {
+  logo: string | null;
+  contacts: Contact;
+  copyrightYear: number;
+  name: string;
+}) {
   return (
     <footer className="relative z-[2] bg-navy pt-section pb-[clamp(28px,3vw,40px)] text-white">
       <Container>
@@ -14,7 +24,7 @@ export function Footer({ logo }: { logo: string | null }) {
             <Brand logo={logo} />
             <p className="mt-5 max-w-[34ch] text-sm leading-relaxed text-white/70">
               Академический лицей при филиале РГУ нефти и газа имени И.М. Губкина.{' '}
-              {site.contacts.city}.
+              {contacts.city}.
             </p>
           </div>
 
@@ -47,10 +57,10 @@ export function Footer({ logo }: { logo: string | null }) {
               <ul className="grid gap-2.5 text-[15px]">
                 <li>
                   <a
-                    href={site.contacts.phoneHref}
+                    href={contacts.phoneHref}
                     className="text-white/70 transition-colors duration-200 ease-brand hover:text-white"
                   >
-                    {site.contacts.phone}
+                    {contacts.phone}
                   </a>
                 </li>
                 <li>
@@ -58,13 +68,13 @@ export function Footer({ logo }: { logo: string | null }) {
                     href="/contacts"
                     className="text-white/70 transition-colors duration-200 ease-brand hover:text-white"
                   >
-                    {site.contacts.addressFull}
+                    {contacts.addressFull}
                   </Link>
                 </li>
                 <li>
-                  {site.contacts.telegram ? (
+                  {contacts.telegram ? (
                     <a
-                      href={site.contacts.telegram.href}
+                      href={contacts.telegram.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-white/70 transition-colors duration-200 ease-brand hover:text-white"
@@ -80,7 +90,7 @@ export function Footer({ logo }: { logo: string | null }) {
 
         <div className="flex flex-wrap justify-between gap-3 pt-6 pr-[clamp(0px,4vw,72px)] text-[13.5px] text-white/45">
           <p>
-            © {site.copyrightYear} {site.name}
+            © {copyrightYear} {name}
           </p>
           <Link
             href="/privacy"

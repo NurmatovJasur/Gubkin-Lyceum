@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
-import { director } from '@/data/administration';
-import { directorWord } from '@/data/content';
+import { getAdministration, getSiteContent } from '@/lib/cms';
 import { resolveImage } from '@/lib/images';
 import { Media } from '@/components/ui/Media';
 import styles from './DirectorWord.module.css';
@@ -16,9 +15,12 @@ import styles from './DirectorWord.module.css';
  * Стили и сверка чисел — DirectorWord.module.css. Анимации в оригинале
  * нет (проверено), поэтому её нет и здесь.
  */
-export function DirectorWord() {
-  const portrait = resolveImage(director.photo);
-  const background = resolveImage(directorWord.background);
+export async function DirectorWord() {
+  const [{ director }, { directorWord }] = await Promise.all([getAdministration(), getSiteContent()]);
+  const [portrait, background] = await Promise.all([
+    resolveImage(director.photo),
+    resolveImage(directorWord.background)
+  ]);
 
   return (
     <section className={styles.section} aria-labelledby="director-word-title">
