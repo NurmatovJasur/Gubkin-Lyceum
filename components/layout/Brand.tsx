@@ -1,6 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
-import { site } from '@/site.config';
+import { Link } from '@/components/i18n/Link';
 import { cn } from '@/lib/utils';
 
 /**
@@ -10,11 +9,14 @@ import { cn } from '@/lib/utils';
  */
 export function Brand({
   logo,
+  nameLines,
   className,
   labelClassName,
   compact = false
 }: {
   logo: string | null;
+  /** Название лицея в две строки — на языке страницы. */
+  nameLines: readonly [string, string] | readonly string[];
   className?: string;
   /** Классы для текстовой части — например, скрыть подпись на узких экранах. */
   labelClassName?: string;
@@ -23,7 +25,6 @@ export function Brand({
   return (
     <Link
       href="/"
-      aria-label={`${site.fullName} — на главную`}
       className={cn('inline-flex min-w-0 items-center gap-2.5 text-current sm:gap-3.5', className)}
     >
       {logo ? (
@@ -55,10 +56,10 @@ export function Brand({
       */}
       <span className={cn('grid min-w-0 gap-0.5', labelClassName)}>
         <span className="truncate text-[10.5px] leading-tight font-bold tracking-[0.05em] uppercase sm:text-[13px] sm:tracking-[0.055em]">
-          {site.nameLines[0]}
+          {nameLines[0]}
         </span>
         <span className="truncate text-[10px] leading-tight tracking-[0.03em] opacity-70 sm:text-xs sm:tracking-[0.035em]">
-          {site.nameLines[1]}
+          {nameLines[1]}
         </span>
       </span>
     </Link>

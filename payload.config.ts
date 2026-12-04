@@ -14,16 +14,22 @@ import { Directions, Faq } from './payload/collections/Learning';
 import { Staff, Teachers } from './payload/collections/People';
 import { Clubs, Facilities, Partners } from './payload/collections/Campus';
 import { globals } from './payload/globals';
+import { localizeCollection, localizeGlobal } from './payload/localize';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const isProd = process.env.NODE_ENV === 'production';
 
-const siteOrigin = (process.env.NEXT_PUBLIC_SITE_URL ?? '').replace(/\/+$/, '');
+const clean = (value?: string) => (value ?? '').trim().replace(/\/+$/, '');
+/* Домен сайта: свой (NEXT_PUBLIC_SITE_URL) или адрес проекта на Vercel — чтобы вход
+   в админку работал сразу после первого деплоя, до подключения своего домена. */
+const vercelHost = clean(process.env.VERCEL_PROJECT_PRODUCTION_URL);
+const siteOrigin = clean(process.env.NEXT_PUBLIC_SITE_URL);
+const origins = [siteOrigin, vercelHost ? `https://${vercelHost}` : ''];
 /* При разработке Next может занять не 3000-й, а соседний порт — пускаем и их. */
 const devOrigins = isProd
   ? []
   : [3000, 3001, 3002, 3003, 3100].flatMap((port) => [`http://localhost:${port}`, `http://127.0.0.1:${port}`]);
-const allowedOrigins = [siteOrigin, ...devOrigins].filter(Boolean);
+const allowedOrigins = [...origins, ...devOrigins].filter(Boolean);
 
 const secret = process.env.PAYLOAD_SECRET;
 if (isProd && !secret && process.env.NEXT_PHASE !== 'phase-production-build') {
@@ -74,6 +80,16 @@ export default buildConfig({
     fallbackLanguage: 'ru'
   },
 
+  localization: {
+    locales: [
+      { code: 'ru', label: 'Русский' },
+      { code: 'uz', label: 'Oʻzbekcha' }
+    ],
+    defaultLocale: 'ru',
+    // Нет узбекского текста — показываем русский.
+    fallback: true
+  },
+
   collections: [
     News,
     Events,
@@ -87,8 +103,8 @@ export default buildConfig({
     SiteImages,
     Media,
     Users
-  ],
-  globals,
+  ].map(localizeCollection),
+  globals: globals.map(localizeGlobal),
 
   editor: lexicalEditor(),
 
@@ -102,7 +118,11 @@ export default buildConfig({
   plugins: [
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-      collections: { media: true, 'site-images': true },
+      // Фото открываются прямо с CDN Vercel Blob, а не через наш сервер: быстрее и дешевле.
+      collections: {
+        media: { disablePayloadAccessControl: true },
+        'site-images': { disablePayloadAccessControl: true }
+      },
       token: process.env.BLOB_READ_WRITE_TOKEN ?? '',
       // Загрузка прямо из браузера: на Vercel тело запроса ограничено 4,5 МБ.
       clientUploads: true

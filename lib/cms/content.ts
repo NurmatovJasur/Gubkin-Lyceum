@@ -1,4 +1,3 @@
-import { cache } from 'react';
 import type { Advantage, CampusWindow, SiteImage } from '@/types';
 import { site } from '@/site.config';
 import {
@@ -19,7 +18,9 @@ import { campusIntro, campusWindows as staticWindows } from '@/data/campus';
 import { admissionIntro, admissionSteps, type AdmissionStep } from '@/data/admission';
 import { grounds, sportPage } from '@/data/campusPages';
 import { aboutCards, type AboutCard } from '@/data/statistics';
-import { isSeeded, readGlobal, safe } from './client';
+import { ogLocale, type Locale } from '@/lib/i18n/config';
+import { dictionaries } from '@/lib/i18n/dictionaries';
+import { isSeeded, localized, readGlobal, safe } from './client';
 import { blankImage, imageFrom } from './site-images';
 import { getDirections } from './collections';
 import { getTeachers } from './collections';
@@ -167,15 +168,15 @@ const defaults = (): SiteContent => ({
 
 /* --- Чтение из админки ------------------------------------------------------- */
 
-const merge = async (): Promise<SiteContent> => {
+const merge = async (locale: Locale): Promise<SiteContent> => {
   const base = defaults();
   const [home, aboutDoc, admission, campus, directions, teachers] = await Promise.all([
-    readGlobal<Doc>('home-page'),
-    readGlobal<Doc>('about-page'),
-    readGlobal<Doc>('admission-page'),
-    readGlobal<Doc>('campus-pages'),
-    getDirections(),
-    getTeachers()
+    readGlobal<Doc>('home-page', locale),
+    readGlobal<Doc>('about-page', locale),
+    readGlobal<Doc>('admission-page', locale),
+    readGlobal<Doc>('campus-pages', locale),
+    getDirections(locale),
+    getTeachers(locale)
   ]);
 
   const whyDoc = group(home, 'why');
@@ -362,21 +363,42 @@ const merge = async (): Promise<SiteContent> => {
   };
 };
 
-export const getSiteContent = cache(async (): Promise<SiteContent> => {
+export const getSiteContent = localized(async (locale): Promise<SiteContent> => {
   if (!(await isSeeded())) return defaults();
-  return safe('content', merge, defaults());
+  return safe('content', () => merge(locale), defaults());
 });
 
 /* --- Контакты и настройки ------------------------------------------------------ */
 
-export const getSite = cache(async (): Promise<Site> => {
-  const fallback = site as unknown as Site;
+/** Название лицея, родительский вуз и ключевые слова — на языке страницы. */
+const withLanguage = (base: Site, locale: Locale): Site => {
+  const d = dictionaries[locale].site;
+  return {
+    ...base,
+    name: d.name,
+    fullName: d.fullName,
+    nameLines: d.nameLines as unknown as Site['nameLines'],
+    shortName: d.shortName,
+    parent: { name: d.parentName, shortName: d.parentShort },
+    seo: {
+      ...base.seo,
+      title: d.seoTitle,
+      description: d.seoDescription,
+      locale: ogLocale[locale],
+      keywords: [...d.keywords] as unknown as Site['seo']['keywords'],
+      alternateNames: [...d.alternateNames] as unknown as Site['seo']['alternateNames']
+    }
+  };
+};
+
+export const getSite = localized(async (locale): Promise<Site> => {
+  const fallback = withLanguage(site as unknown as Site, locale);
   if (!(await isSeeded())) return fallback;
 
   return safe(
     'site-settings',
     async () => {
-      const doc = await readGlobal<Doc>('site-settings');
+      const doc = await readGlobal<Doc>('site-settings', locale);
       const contactsDoc = group(doc, 'contacts');
       const socialsDoc = group(doc, 'socials');
       const seoDoc = group(doc, 'seo');
@@ -406,8 +428,8 @@ export const getSite = cache(async (): Promise<Site> => {
         },
         seo: {
           ...fallback.seo,
-          title: text(seoDoc?.title, site.seo.title),
-          description: text(seoDoc?.description, site.seo.description)
+          title: text(seoDoc?.title, fallback.seo.title),
+          description: text(seoDoc?.description, fallback.seo.description)
         }
       } satisfies Site;
     },

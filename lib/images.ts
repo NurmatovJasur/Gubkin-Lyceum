@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { ResolvedImage, SiteImage } from '@/types';
 import { getImageOverrides } from '@/lib/cms/site-images';
+import { getDict } from '@/lib/i18n/server';
 
 /**
  * Разрешение путей к фотографиям.
@@ -30,7 +31,13 @@ const fileExists = (file: string): boolean => {
   }
 };
 
-export const resolveImage = async (image: SiteImage): Promise<ResolvedImage> => {
+export const resolveImage = async (source: SiteImage): Promise<ResolvedImage> => {
+  // Подписи под кадрами хранятся в коде по-русски; для узбекской версии берём перевод.
+  const captions = (await getDict()).imageCaptions;
+  const image: SiteImage = source.caption
+    ? { ...source, caption: captions[source.caption] ?? source.caption }
+    : source;
+
   if (image.url) {
     return { ...image, src: image.url, isPlaceholder: false };
   }

@@ -1,8 +1,15 @@
 import type { CollectionConfig } from 'payload';
-import { mediaAccess } from '../access';
+import { isAuthed, mediaAccess } from '../access';
+
+/**
+ * На хостинге фото лежат в Vercel Blob и открываются прямыми ссылками, поэтому
+ * список файлов через API можно закрыть от посторонних. Локально (без Blob)
+ * файлы отдаёт сам сервер и читать их должен любой.
+ */
+const readAccess = process.env.BLOB_READ_WRITE_TOKEN ? isAuthed : mediaAccess.read;
 
 const upload = {
-  mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/svg+xml'],
+  mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
   imageSizes: [{ name: 'thumbnail', width: 420 }],
   adminThumbnail: 'thumbnail'
 };
@@ -21,7 +28,7 @@ export const Media: CollectionConfig = {
     description:
       'Все загруженные фотографии. Перетащите файл в окно — он загрузится. Лучше JPG или PNG, не тяжелее 10 МБ.'
   },
-  access: mediaAccess,
+  access: { ...mediaAccess, read: readAccess },
   upload,
   fields: [
     {
@@ -53,6 +60,7 @@ export const SiteImages: CollectionConfig = {
   },
   access: {
     ...mediaAccess,
+    read: readAccess,
     // Нельзя добавлять и удалять «места» вручную: они привязаны к страницам в коде.
     create: ({ req }) => Boolean(req.user),
     delete: () => false

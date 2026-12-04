@@ -1,5 +1,6 @@
 'use client';
 
+import { useDict } from '@/components/i18n/LocaleProvider';
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import type { ResolvedImage } from '@/types';
@@ -26,6 +27,7 @@ const stop = (event: MouseEvent) => event.stopPropagation();
  * внутри окна и возврат фокуса после закрытия.
  */
 export function PhotoLightbox({ photos, startIndex, onClose }: PhotoLightboxProps) {
+  const { a11y } = useDict();
   const [index, setIndex] = useState(startIndex);
   const dialog = useRef<HTMLDivElement>(null);
   const total = photos.length;
@@ -64,7 +66,7 @@ export function PhotoLightbox({ photos, startIndex, onClose }: PhotoLightboxProp
       className={styles.slider}
       role="dialog"
       aria-modal="true"
-      aria-label="Просмотр фотографий"
+      aria-label={a11y.viewer}
       tabIndex={-1}
       onClick={onClose}
       onKeyDown={onKeyDown}
@@ -79,7 +81,7 @@ export function PhotoLightbox({ photos, startIndex, onClose }: PhotoLightboxProp
               }
               onClick={stop}
             >
-              <button type="button" className={styles.close} onClick={onClose} aria-label="Закрыть">
+              <button type="button" className={styles.close} onClick={onClose} aria-label={a11y.close}>
                 <svg viewBox="0 0 45 45" fill="none" aria-hidden="true">
                   <circle cx="22.5" cy="22.5" r="22.5" fill="#D9D9D9" />
                   <path d="M15 14L29.5 31.5" stroke="black" strokeWidth="2" strokeLinecap="round" />
@@ -110,7 +112,7 @@ export function PhotoLightbox({ photos, startIndex, onClose }: PhotoLightboxProp
                 type="button"
                 className={styles.prev}
                 onClick={showPrev}
-                aria-label="Предыдущее фото"
+                aria-label={a11y.previous}
               >
                 <svg width="12" height="19" viewBox="0 0 12 19" fill="none" aria-hidden="true">
                   <path
@@ -125,7 +127,7 @@ export function PhotoLightbox({ photos, startIndex, onClose }: PhotoLightboxProp
                 type="button"
                 className={styles.next}
                 onClick={showNext}
-                aria-label="Следующее фото"
+                aria-label={a11y.next}
               >
                 <svg width="11" height="19" viewBox="0 0 11 19" fill="none" aria-hidden="true">
                   <path

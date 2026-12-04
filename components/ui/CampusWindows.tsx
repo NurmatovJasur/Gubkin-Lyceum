@@ -1,6 +1,8 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/components/i18n/Link';
+import { useDict } from '@/components/i18n/LocaleProvider';
+import { fmt } from '@/lib/i18n/format';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import type { CampusWindow, ResolvedImage } from '@/types';
@@ -78,6 +80,7 @@ const AOS_OFFSET = 120;
 const MOBILE_OFFSET = 60;
 
 export function CampusWindows({ items }: { items: Item[] }) {
+  const { a11y } = useDict();
   const [index, setIndex] = useState(0);
   const [view, setView] = useState<{ items: number; margin: number; width: number } | null>(null);
   const [instant, setInstant] = useState(false);
@@ -266,7 +269,7 @@ export function CampusWindows({ items }: { items: Item[] }) {
         <div className={styles.navigation}>
           <button
             type="button"
-            aria-label="Предыдущие разделы"
+            aria-label={a11y.prevSections}
             className={`${styles.navButton} ${styles.prev}`}
             onClick={() => goTo(current - 1)}
           >
@@ -274,7 +277,7 @@ export function CampusWindows({ items }: { items: Item[] }) {
           </button>
           <button
             type="button"
-            aria-label="Следующие разделы"
+            aria-label={a11y.nextSections}
             className={`${styles.navButton} ${styles.next}`}
             onClick={() => goTo(current + 1)}
           >
@@ -320,7 +323,7 @@ export function CampusWindows({ items }: { items: Item[] }) {
             <button
               key={item.start}
               type="button"
-              aria-label={`Показать разделы ${item.start + 1}–${Math.min(item.end + 1, count)}`}
+              aria-label={fmt(a11y.showSections, { from: item.start + 1, to: Math.min(item.end + 1, count) })}
               aria-current={at === page || undefined}
               className={styles.dot}
               data-active={at === page}

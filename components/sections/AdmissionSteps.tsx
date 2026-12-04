@@ -1,6 +1,7 @@
-import Link from 'next/link';
+import { Link } from '@/components/i18n/Link';
 import { ArrowRight } from 'lucide-react';
 import { getDirections, getSite, getSiteContent } from '@/lib/cms';
+import { getDict } from '@/lib/i18n/server';
 import { Container, Section } from '@/components/ui/Container';
 import { Lines } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/animations/Reveal';
@@ -15,7 +16,12 @@ import { Reveal } from '@/components/animations/Reveal';
  * обрезаются, поэтому сетка не меняется от длины текста.
  */
 export async function AdmissionSteps() {
-  const [site, directions, content] = await Promise.all([getSite(), getDirections(), getSiteContent()]);
+  const [site, directions, content, dict] = await Promise.all([
+    getSite(),
+    getDirections(),
+    getSiteContent(),
+    getDict()
+  ]);
   const { admissionIntro, admissionSteps } = content;
 
   return (
@@ -86,8 +92,7 @@ export async function AdmissionSteps() {
 
         <Reveal className="mt-[var(--spacing-heading)]">
           <p className="max-w-[62ch] text-body text-muted">
-            Сроки приёма, перечень документов и формат вступительных испытаний уточняются на
-            каждый учебный год. Актуальную информацию даёт приёмная комиссия:{' '}
+            {dict.sections.admissionSteps.note}{' '}
             <a
               href={site.contacts.phoneHref}
               className="border-b border-current font-bold whitespace-nowrap text-blue"

@@ -1,5 +1,6 @@
 'use client';
 
+import { useDict } from '@/components/i18n/LocaleProvider';
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { ResolvedImage } from '@/types';
@@ -41,6 +42,7 @@ export function PhotoGallery3D({
   images: ResolvedImage[];
   intro: { heading: string; text: string };
 }) {
+  const { sections } = useDict();
   const frames = images.filter((image) => !image.isPlaceholder);
   const root = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -93,7 +95,7 @@ export function PhotoGallery3D({
 
       <Container>
         <p className="mt-[clamp(20px,2.4vw,36px)] text-center text-label text-subtle uppercase">
-          Листайте страницу — кадры летят навстречу
+          {sections.gallery.scroll}
         </p>
       </Container>
     </section>

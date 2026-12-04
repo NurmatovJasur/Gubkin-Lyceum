@@ -1,13 +1,14 @@
 import { getSiteContent } from '@/lib/cms';
+import { getDict } from '@/lib/i18n/server';
 import { Container, Section } from '@/components/ui/Container';
 import { Reveal } from '@/components/animations/Reveal';
 
 /** Четыре преимущества — крупные editorial-строки без «карточек». */
 export async function Advantages() {
-  const { advantages } = await getSiteContent();
+  const [{ advantages }, dict] = await Promise.all([getSiteContent(), getDict()]);
 
   return (
-    <Section aria-label="Преимущества лицея">
+    <Section aria-label={dict.sections.advantages}>
       <Container>
         <ol className="border-b border-line">
           {advantages.map((item) => (

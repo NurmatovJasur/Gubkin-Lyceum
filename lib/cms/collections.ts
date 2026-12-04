@@ -1,4 +1,3 @@
-import { cache } from 'react';
 import type {
   AdminLevel,
   AdminMember,
@@ -26,7 +25,9 @@ import {
   upcomingEvents as staticUpcomingEvents
 } from '@/data/campusPages';
 import { slugify } from '@/lib/slug';
-import { isSeeded, listAll, readGlobal, safe } from './client';
+import type { Locale } from '@/lib/i18n/config';
+import { dictionaries } from '@/lib/i18n/dictionaries';
+import { isSeeded, listAll, localized, readGlobal, safe } from './client';
 import { blankImage, imageFrom } from './site-images';
 import { hasRichText, lexicalToParagraphs } from './richtext';
 
@@ -72,20 +73,27 @@ const toArticle = (doc: NewsDoc, index: number): NewsArticle => ({
   image: imageFrom(doc.image, blankImage(doc.title, index === 0 ? '16/9' : '4/3'))
 });
 
-export const getNews = cache(async (): Promise<NewsArticle[]> => {
-  if (!(await isSeeded())) return staticNews;
+export const getNews = localized(async (locale): Promise<NewsArticle[]> => {
+  /* Рубрика в админке — выбор из списка с русскими названиями; подпись берём из словаря. */
+  const labels = dictionaries[locale].newsCategories;
+  const withLabels = (list: NewsArticle[]) =>
+    list.map((article) => ({ ...article, category: labels[article.category] ?? article.category }));
+
+  if (!(await isSeeded())) return withLabels(staticNews);
   return safe(
     'news',
     async () =>
-      (
-        await listAll<NewsDoc>('news', { sort: '-date', where: { published: { equals: true } } })
-      ).map(toArticle),
-    staticNews
+      withLabels(
+        (
+          await listAll<NewsDoc>('news', { sort: '-date', where: { published: { equals: true } }, locale })
+        ).map(toArticle)
+      ),
+    withLabels(staticNews)
   );
 });
 
-export const getArticle = async (slug: string) =>
-  (await getNews()).find((article) => article.slug === slug);
+export const getArticle = async (slug: string, locale?: Locale) =>
+  (await getNews(locale)).find((article) => article.slug === slug);
 
 /** Абзацы новости обычным текстом (для описания страницы и списка мероприятий). */
 export const articleParagraphs = (article: NewsArticle): string[] =>
@@ -107,12 +115,12 @@ type DirectionDoc = {
   next?: unknown;
 };
 
-export const getDirections = cache(async (): Promise<Direction[]> => {
+export const getDirections = localized(async (locale): Promise<Direction[]> => {
   if (!(await isSeeded())) return staticDirections;
   return safe(
     'directions',
     async () => {
-      const docs = await listAll<DirectionDoc>('directions', { sort: '_order' });
+      const docs = await listAll<DirectionDoc>('directions', { sort: '_order', locale });
       return docs.map((doc, index): Direction => {
         const slug = doc.slug || slugify(doc.title);
         const base = staticDirections.find((item) => item.slug === slug);
@@ -138,8 +146,8 @@ export const getDirections = cache(async (): Promise<Direction[]> => {
   );
 });
 
-export const getDirection = async (slug: string) =>
-  (await getDirections()).find((direction) => direction.slug === slug);
+export const getDirection = async (slug: string, locale?: Locale) =>
+  (await getDirections(locale)).find((direction) => direction.slug === slug);
 
 /* --- Преподаватели ---------------------------------------------------------- */
 
@@ -154,12 +162,12 @@ type TeacherDoc = {
   photoKind?: 'portrait' | 'poster' | null;
 };
 
-export const getTeachers = cache(async (): Promise<Teacher[]> => {
+export const getTeachers = localized(async (locale): Promise<Teacher[]> => {
   if (!(await isSeeded())) return staticTeachers;
   return safe(
     'teachers',
     async () => {
-      const docs = await listAll<TeacherDoc>('teachers', { sort: '_order' });
+      const docs = await listAll<TeacherDoc>('teachers', { sort: '_order', locale });
       return docs.map((doc, index): Teacher => {
         const slug = doc.slug || slugify(doc.name);
         const base = staticTeachers.find((item) => item.slug === slug)?.photo;
@@ -173,7 +181,7 @@ export const getTeachers = cache(async (): Promise<Teacher[]> => {
           bio: doc.bio || null,
           photo: imageFrom(
             doc.photo,
-            base ?? blankImage(`Портрет преподавателя: ${doc.name}`, '3/4'),
+            base ?? blankImage(`${dictionaries[locale].pages.teacher.portrait}: ${doc.name}`, '3/4'),
             doc.photoKind !== 'poster'
           )
         };
@@ -183,8 +191,8 @@ export const getTeachers = cache(async (): Promise<Teacher[]> => {
   );
 });
 
-export const getTeacher = async (slug: string) =>
-  (await getTeachers()).find((teacher) => teacher.slug === slug);
+export const getTeacher = async (slug: string, locale?: Locale) =>
+  (await getTeachers(locale)).find((teacher) => teacher.slug === slug);
 
 /* --- Администрация ---------------------------------------------------------- */
 
@@ -212,12 +220,12 @@ const staticAdministration: Administration = {
   all: [staticDirector, ...administrationLevels.flatMap((level) => level.members)]
 };
 
-export const getAdministration = cache(async (): Promise<Administration> => {
+export const getAdministration = localized(async (locale): Promise<Administration> => {
   if (!(await isSeeded())) return staticAdministration;
   return safe(
     'staff',
     async () => {
-      const docs = await listAll<StaffDoc>('staff', { sort: '_order' });
+      const docs = await listAll<StaffDoc>('staff', { sort: '_order', locale });
       const known = [staticDirector, ...administrationLevels.flatMap((level) => level.members)];
 
       const toMember = (doc: StaffDoc, index: number): AdminMember => {
@@ -257,26 +265,27 @@ export const getAdministration = cache(async (): Promise<Administration> => {
 
 /* --- Частые вопросы и партнёры --------------------------------------------- */
 
-export const getFaq = cache(async (): Promise<FAQItem[]> => {
+export const getFaq = localized(async (locale): Promise<FAQItem[]> => {
   if (!(await isSeeded())) return staticFaq;
   return safe(
     'faq',
     async () =>
-      (await listAll<{ id: number | string; question: string; answer: string }>('faq', { sort: '_order' })).map(
+      (await listAll<{ id: number | string; question: string; answer: string }>('faq', { sort: '_order', locale })).map(
         (doc) => ({ id: `faq-${doc.id}`, question: doc.question, answer: doc.answer })
       ),
     staticFaq
   );
 });
 
-export const getPartners = cache(async (): Promise<Partner[]> => {
+export const getPartners = localized(async (locale): Promise<Partner[]> => {
   if (!(await isSeeded())) return staticPartners;
   return safe(
     'partners',
     async () =>
       (
         await listAll<{ name: string; logo?: Media; onDark?: boolean | null }>('partners', {
-          sort: '_order'
+          sort: '_order',
+          locale
         })
       ).map((doc) => {
         const logo = doc.logo && typeof doc.logo === 'object' ? doc.logo.url : undefined;
@@ -300,7 +309,7 @@ const photos = (rows: unknown, alt: string): SiteImage[] =>
         .filter((image) => image.url)
     : [];
 
-export const getClubs = cache(async (): Promise<CampusClub[]> => {
+export const getClubs = localized(async (locale): Promise<CampusClub[]> => {
   if (!(await isSeeded())) return staticClubs;
   return safe(
     'clubs',
@@ -312,7 +321,7 @@ export const getClubs = cache(async (): Promise<CampusClub[]> => {
           cover?: Media;
           text?: unknown;
           photos?: unknown;
-        }>('clubs', { sort: '_order' })
+        }>('clubs', { sort: '_order', locale })
       ).map((doc) => ({
         slug: doc.slug || slugify(doc.title),
         title: doc.title,
@@ -324,8 +333,8 @@ export const getClubs = cache(async (): Promise<CampusClub[]> => {
   );
 });
 
-export const getClub = async (slug: string) =>
-  (await getClubs()).find((club) => club.slug === slug);
+export const getClub = async (slug: string, locale?: Locale) =>
+  (await getClubs(locale)).find((club) => club.slug === slug);
 
 type FacilityDoc = {
   slug?: string | null;
@@ -337,13 +346,13 @@ type FacilityDoc = {
   photos?: unknown;
 };
 
-export const getFacilityGroups = cache(async (): Promise<CampusFacilityGroup[]> => {
+export const getFacilityGroups = localized(async (locale): Promise<CampusFacilityGroup[]> => {
   if (!(await isSeeded())) return staticFacilityGroups;
   return safe(
     'facilities',
     async () => {
-      const docs = await listAll<FacilityDoc>('facilities', { sort: '_order' });
-      const settings = await readGlobal<{ facilitiesGroupTitle?: string | null }>('campus-pages');
+      const docs = await listAll<FacilityDoc>('facilities', { sort: '_order', locale });
+      const settings = await readGlobal<{ facilitiesGroupTitle?: string | null }>('campus-pages', locale);
       const groupTitle = settings.facilitiesGroupTitle;
       const toFacility = (doc: FacilityDoc): CampusFacility => ({
         slug: doc.slug || slugify(doc.title),
@@ -369,11 +378,11 @@ export const getFacilityGroups = cache(async (): Promise<CampusFacilityGroup[]> 
   );
 });
 
-export const getFacilities = async (): Promise<CampusFacility[]> =>
-  (await getFacilityGroups()).flatMap((group) => [...group.stats, ...group.items]);
+export const getFacilities = async (locale?: Locale): Promise<CampusFacility[]> =>
+  (await getFacilityGroups(locale)).flatMap((group) => [...group.stats, ...group.items]);
 
-export const getFacility = async (slug: string) =>
-  (await getFacilities()).find((facility) => facility.slug === slug);
+export const getFacility = async (slug: string, locale?: Locale) =>
+  (await getFacilities(locale)).find((facility) => facility.slug === slug);
 
 /* --- Мероприятия ------------------------------------------------------------ */
 
@@ -387,8 +396,8 @@ type EventDoc = {
   image?: Media;
 };
 
-export const getEvents = cache(
-  async (): Promise<{ previous: CampusEvent[]; upcoming: CampusEvent[] }> => {
+export const getEvents = localized(
+  async (locale): Promise<{ previous: CampusEvent[]; upcoming: CampusEvent[] }> => {
     const fallback = { previous: staticPreviousEvents, upcoming: staticUpcomingEvents };
     if (!(await isSeeded())) return fallback;
 
@@ -396,8 +405,8 @@ export const getEvents = cache(
       'events',
       async () => {
         const [articles, docs] = await Promise.all([
-          getNews(),
-          listAll<EventDoc>('events', { sort: 'date' })
+          getNews(locale),
+          listAll<EventDoc>('events', { sort: 'date', locale })
         ]);
         const today = new Date().toISOString().slice(0, 10);
 
@@ -435,7 +444,7 @@ export const getEvents = cache(
   }
 );
 
-export const getEvent = async (slug: string) => {
-  const { previous, upcoming } = await getEvents();
+export const getEvent = async (slug: string, locale?: Locale) => {
+  const { previous, upcoming } = await getEvents(locale);
   return [...upcoming, ...previous].find((event) => event.slug === slug);
 };

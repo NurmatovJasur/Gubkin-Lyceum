@@ -1,16 +1,19 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { Link } from '@/components/i18n/Link';
 import { usePathname } from 'next/navigation';
 import { MapPin, Menu, Phone, X } from 'lucide-react';
 import { mainNav } from '@/data/navigation';
 import { mapLink } from '@/site.config';
-import type { Contact } from '@/types';
+import type { Contact, NavItem } from '@/types';
 import { Brand } from '@/components/layout/Brand';
 import { NavDropdown } from '@/components/layout/NavDropdown';
 import { SocialLinks } from '@/components/ui/SocialLinks';
 import { LangSwitcher } from '@/components/ui/LangSwitcher';
+import { splitLocale } from '@/lib/i18n/config';
+import { fmt } from '@/lib/i18n/format';
+import { useDict } from '@/components/i18n/LocaleProvider';
 import { cn } from '@/lib/utils';
 
 /**
@@ -27,10 +30,20 @@ import { cn } from '@/lib/utils';
  *
  * Client Component: нужен доступ к скроллу, текущему маршруту и клавиатуре.
  */
-export function Navbar({ logo, contacts }: { logo: string | null; contacts: Contact }) {
+export function Navbar({
+  logo,
+  contacts,
+  nameLines
+}: {
+  logo: string | null;
+  contacts: Contact;
+  nameLines: readonly string[];
+}) {
+  const dict = useDict();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  // В адресе может быть приставка языка (/uz) — для проверки «текущая страница» она не нужна.
+  const { path: pathname } = splitLocale(usePathname());
 
   /** Тёмный полноэкранный hero есть только на главной — шапка над ним прозрачная. */
   const overlay = pathname === '/';
@@ -94,7 +107,19 @@ export function Navbar({ logo, contacts }: { logo: string | null; contacts: Cont
   );
 
   /** В мобильной панели выпадающий список разворачивается в обычные строки. */
-  const flatNav = mainNav.flatMap((item) => item.children ?? [item]);
+  const nav: NavItem[] = mainNav.map((item) => ({
+    ...item,
+    label: dict.nav[item.id as keyof typeof dict.nav] ?? item.label,
+    ...(item.children
+      ? {
+          children: item.children.map((child) => ({
+            ...child,
+            label: dict.nav[child.id as keyof typeof dict.nav] ?? child.label
+          }))
+        }
+      : {})
+  }));
+  const flatNav = nav.flatMap((item) => item.children ?? [item]);
 
   return (
     <header
@@ -113,10 +138,10 @@ export function Navbar({ logo, contacts }: { logo: string | null; contacts: Cont
       >
         {/* Слева от центра: разделы сайта. */}
         <nav
-          aria-label="Основная навигация"
+          aria-label={dict.a11y.mainNav}
           className="hidden items-center gap-x-[clamp(10px,1.1vw,22px)] xl:col-start-1 xl:row-start-1 xl:flex"
         >
-          {mainNav.map((item) =>
+          {nav.map((item) =>
             item.children ? (
               <NavDropdown
                 key={item.id}
@@ -159,6 +184,7 @@ export function Navbar({ logo, contacts }: { logo: string | null; contacts: Cont
         */}
         <Brand
           logo={logo}
+          nameLines={nameLines}
           compact={solid}
           className="col-start-1 row-start-1 justify-self-start xl:col-start-2 xl:justify-self-center"
           /* Уже 360px название не помещается рядом с языком и меню —
@@ -178,7 +204,7 @@ export function Navbar({ logo, contacts }: { logo: string | null; contacts: Cont
             href={mapLink(contacts.mapQuery)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Лицей на карте: ${contacts.addressFull}`}
+            aria-label={fmt(dict.a11y.onMap, { address: contacts.addressFull })}
             title={contacts.addressFull}
             className={cn('hidden xl:flex', iconCircle)}
           >
@@ -192,7 +218,7 @@ export function Navbar({ logo, contacts }: { logo: string | null; contacts: Cont
           */}
           <a
             href={contacts.phoneHref}
-            aria-label={`Позвонить: ${contacts.phone}`}
+            aria-label={fmt(dict.a11y.call, { phone: contacts.phone })}
             className={cn('hidden xl:flex 2xl:hidden', iconCircle)}
           >
             <Phone aria-hidden="true" strokeWidth={1.7} className="size-[15px]" />
@@ -216,7 +242,7 @@ export function Navbar({ logo, contacts }: { logo: string | null; contacts: Cont
             type="button"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
+            aria-label={open ? dict.a11y.closeMenu : dict.a11y.openMenu}
             onClick={() => setOpen((value) => !value)}
             className="-mr-2.5 flex size-11 shrink-0 items-center justify-center xl:hidden"
           >
@@ -236,7 +262,7 @@ export function Navbar({ logo, contacts }: { logo: string | null; contacts: Cont
         hidden={!open}
         className="fixed inset-x-0 top-[76px] bottom-0 z-110 flex flex-col justify-between gap-8 overflow-y-auto bg-white px-gutter pt-8 pb-[calc(32px+env(safe-area-inset-bottom,0px))] text-ink xl:hidden"
       >
-        <nav aria-label="Мобильная навигация" className="grid border-t border-line">
+        <nav aria-label={dict.a11y.mobileNav} className="grid border-t border-line">
           {flatNav.map((item, index) => (
             <Link
               key={item.id}

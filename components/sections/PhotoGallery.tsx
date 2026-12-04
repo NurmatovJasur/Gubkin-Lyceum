@@ -1,5 +1,7 @@
 'use client';
 
+import { useDict } from '@/components/i18n/LocaleProvider';
+import { fmt } from '@/lib/i18n/format';
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import Image from 'next/image';
 import type { ResolvedImage } from '@/types';
@@ -43,6 +45,7 @@ export function PhotoGallery({
   images: ResolvedImage[];
   intro: { heading: string; text: string };
 }) {
+  const { a11y, sections } = useDict();
   const photos = images.filter((image) => !image.isPlaceholder);
 
   // Подпись кнопки, как в оригинале, следит за шириной окна.
@@ -109,7 +112,7 @@ export function PhotoGallery({
                 className={`${styles.item} ${leaving ? styles.leave : styles.enter}`}
                 role="button"
                 tabIndex={0}
-                aria-label={`Открыть фото: ${photo.alt}`}
+                aria-label={fmt(a11y.openPhoto, { alt: photo.alt })}
                 onClick={() => open(photo)}
                 onKeyDown={(event) => onItemKeyDown(event, photo)}
               >
@@ -133,7 +136,7 @@ export function PhotoGallery({
           </div>
 
           <button type="button" className={styles.button} onClick={() => setOpened(0)}>
-            {wide ? 'Посмотреть все фотографии' : 'Посмотреть все фото'}
+            {wide ? sections.gallery.all : sections.gallery.allShort}
           </button>
         </div>
       </div>

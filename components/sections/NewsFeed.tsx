@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
-import Link from 'next/link';
+import { Link } from '@/components/i18n/Link';
 import type { NewsArticle } from '@/types';
-import { formatDate } from '@/data/news';
+import { formatDate } from '@/lib/i18n/format';
+import { getDict, getLocale } from '@/lib/i18n/server';
 import { getNews } from '@/lib/cms';
 import { resolveImage } from '@/lib/images';
 import { AosReveal } from '@/components/animations/AosReveal';
@@ -37,7 +38,7 @@ const variantClass: Record<CardVariant, string> = {
 };
 
 async function NewsCard({ article, variant, aos, delay }: CardProps) {
-  const image = await resolveImage(article.image);
+  const [image, locale] = await Promise.all([resolveImage(article.image), getLocale()]);
 
   /* Дата материала. Для неподтверждённых дат выводится «[ДАТА]» — так же,
      как в остальных блоках сайта (см. data/news.ts). */
@@ -45,7 +46,7 @@ async function NewsCard({ article, variant, aos, delay }: CardProps) {
     <div className={styles.cardNav}>
       <span className={styles.cardNavItem}>
         <i className={`${styles.icon} ${styles.iconCalendarClock}`} aria-hidden="true" />
-        {formatDate(article.date)}
+        {formatDate(article.date, locale)}
       </span>
     </div>
   );
@@ -84,7 +85,9 @@ async function NewsCard({ article, variant, aos, delay }: CardProps) {
 }
 
 export async function NewsFeed() {
-  const news = (await getNews()).slice(0, 8);
+  const [allNews, dict] = await Promise.all([getNews(), getDict()]);
+  const news = allNews.slice(0, 8);
+  const text = dict.sections.newsFeed;
   if (news.length === 0) return null;
 
   /** Раскладка оригинала: 1 крупная карточка + 2 средние + остальные справа. */
@@ -96,10 +99,10 @@ export async function NewsFeed() {
     <section id="news" className={styles.section}>
       <div className={styles.sectionHeader}>
         <h2 className={styles.sectionTitle}>
-          Новости <span>лицея</span>
+          {text.heading} <span>{text.accent}</span>
         </h2>
         <Link href="/news" className={styles.sectionLink}>
-          Все новости
+          {text.all}
           <i className={`${styles.icon} ${styles.iconAngleRight}`} aria-hidden="true" />
         </Link>
       </div>

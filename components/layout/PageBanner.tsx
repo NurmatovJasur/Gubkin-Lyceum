@@ -1,6 +1,8 @@
-import Link from 'next/link';
+import { Link } from '@/components/i18n/Link';
 import type { CSSProperties } from 'react';
-import { site } from '@/site.config';
+import { getSite } from '@/lib/cms';
+import { getDict, getLocale } from '@/lib/i18n/server';
+import { localizePath } from '@/lib/i18n/config';
 import { heroImage } from '@/data/gallery';
 import { resolveImage } from '@/lib/images';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -27,7 +29,12 @@ type PageBannerProps = {
  * Серверный компонент: путь к фото разрешается на этапе сборки.
  */
 export async function PageBanner({ title, crumbs = [] }: PageBannerProps) {
-  const photo = await resolveImage(heroImage);
+  const [photo, site, dict, locale] = await Promise.all([
+    resolveImage(heroImage),
+    getSite(),
+    getDict(),
+    getLocale()
+  ]);
   const bannerStyle = (
     photo.isPlaceholder
       ? undefined
@@ -40,12 +47,12 @@ export async function PageBanner({ title, crumbs = [] }: PageBannerProps) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Главная', item: site.origin },
+      { '@type': 'ListItem', position: 1, name: dict.a11y.home, item: `${site.origin}${localizePath('/', locale)}` },
       ...linked.map((crumb, index) => ({
         '@type': 'ListItem',
         position: index + 2,
         name: crumb.label,
-        item: `${site.origin}${crumb.href}`
+        item: `${site.origin}${localizePath(crumb.href ?? '/', locale)}`
       }))
     ]
   };
@@ -54,10 +61,10 @@ export async function PageBanner({ title, crumbs = [] }: PageBannerProps) {
     <div className={styles.banner} style={bannerStyle}>
       <JsonLd data={breadcrumbs} />
       <div className={styles.inner}>
-        <nav aria-label="Хлебные крошки">
+        <nav aria-label={dict.a11y.breadcrumbs}>
           <ul className={styles.crumbs}>
             <li className={styles.crumb}>
-              <Link href="/" className={`${styles.crumbLink} ${styles.crumbHome}`} aria-label="Главная">
+              <Link href="/" className={`${styles.crumbLink} ${styles.crumbHome}`} aria-label={dict.a11y.home}>
                 <HomeIcon />
               </Link>
             </li>

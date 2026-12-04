@@ -1,6 +1,5 @@
-import { cache } from 'react';
 import type { SiteImage } from '@/types';
-import { listAll, safe } from './client';
+import { listAll, localized, safe } from './client';
 
 /**
  * Замена фотографий «по месту».
@@ -13,8 +12,8 @@ import { listAll, safe } from './client';
 type SiteImageDoc = { key: string; url?: string | null; alt?: string | null };
 type Override = { url: string; alt?: string };
 
-export const getImageOverrides = cache(async (): Promise<Map<string, Override>> => {
-  const docs = await safe('site-images', () => listAll<SiteImageDoc>('site-images', { depth: 0 }), []);
+export const getImageOverrides = localized(async (locale): Promise<Map<string, Override>> => {
+  const docs = await safe('site-images', () => listAll<SiteImageDoc>('site-images', { depth: 0, locale }), []);
   const map = new Map<string, Override>();
   for (const doc of docs) {
     if (doc.key && doc.url) map.set(doc.key, { url: doc.url, alt: doc.alt ?? undefined });

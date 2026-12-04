@@ -485,19 +485,34 @@ a.item:focus-visible .itemTitle {
   margin-top: var(--space-20);
 }
 
+/* Кнопка 24×24 — удобная цель для пальца; сама точка рисуется в ::before. */
 .dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: '';
   width: 14px;
   height: 8px;
   background-color: var(--color-navy);
-  border: 0;
-  padding: 0;
   border-radius: 8px;
   opacity: 0.3;
-  cursor: pointer;
   transition: all 0.2s ease-in-out;
 }
 
 .dot[data-active='true'] {
+  width: 40px;
+}
+
+.dot[data-active='true']::before {
   width: 32px;
   opacity: 1;
 }

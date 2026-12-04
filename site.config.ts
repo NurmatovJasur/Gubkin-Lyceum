@@ -39,8 +39,8 @@ const contacts: Contact = {
     'Академический лицей имени И.М. Губкина, Бектемирский район, Водник 84, Ташкент'
 };
 
-/** PLACEHOLDER — заменить на подтверждённый домен лицея. */
-const FALLBACK_ORIGIN = 'https://example.uz';
+/** Боевой домен лицея. Переменная NEXT_PUBLIC_SITE_URL имеет приоритет (например, для тестового стенда). */
+const FALLBACK_ORIGIN = 'https://gubkinlife.us';
 
 /**
  * Канонический домен. Задаётся переменной окружения NEXT_PUBLIC_SITE_URL

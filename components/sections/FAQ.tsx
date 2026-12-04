@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import type { FAQItem } from '@/types';
+import { useDict } from '@/components/i18n/LocaleProvider';
 import { Container, Section } from '@/components/ui/Container';
 import { Lines } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/animations/Reveal';
@@ -16,6 +17,7 @@ import { cn } from '@/lib/utils';
  * через grid-template-rows, поэтому высота не считается скриптом.
  */
 export function FAQ({ faq }: { faq: FAQItem[] }) {
+  const text = useDict().sections.faq;
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
@@ -24,10 +26,10 @@ export function FAQ({ faq }: { faq: FAQItem[] }) {
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-[clamp(28px,5vw,100px)]">
           <Reveal className="lg:sticky lg:top-[calc(76px+clamp(24px,4vw,56px))]">
             <h2 className="mb-4 text-h2">
-              <Lines lines={['Частые', 'вопросы']} />
+              <Lines lines={text.lines} />
             </h2>
             <p className="max-w-[34ch] text-[15px] text-muted">
-              Не нашли ответ? Позвоните в лицей — приёмная комиссия ответит на вопросы.
+              {text.lead}
             </p>
           </Reveal>
 

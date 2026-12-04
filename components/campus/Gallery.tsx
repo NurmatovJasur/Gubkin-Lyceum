@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { ResolvedImage } from '@/types';
+import { useDict } from '@/components/i18n/LocaleProvider';
+import { fmt } from '@/lib/i18n/format';
 import { Media } from '@/components/ui/Media';
 import { Lightbox } from '@/components/campus/Lightbox';
 import { PhotoCarousel } from '@/components/campus/PhotoCarousel';
@@ -33,6 +35,7 @@ function useLightbox(photos: ResolvedImage[]) {
 
 /** Миниатюра `.news-image`. Заглушку открывать нечем — это не кнопка. */
 function Shot({ photo, onOpen }: { photo: ResolvedImage; onOpen: (photo: ResolvedImage) => void }) {
+  const dict = useDict();
   const media = <Media image={photo} sizes="(max-width: 768px) 50vw, 300px" />;
 
   if (photo.isPlaceholder) {
@@ -47,7 +50,7 @@ function Shot({ photo, onOpen }: { photo: ResolvedImage; onOpen: (photo: Resolve
     <button
       type="button"
       className={styles.shot}
-      aria-label={`Открыть фото: ${photo.alt}`}
+      aria-label={fmt(dict.a11y.openPhoto, { alt: photo.alt })}
       onClick={() => onOpen(photo)}
     >
       {media}
@@ -75,6 +78,7 @@ export function PhotoGrid({ photos }: { photos: ResolvedImage[] }) {
 
 /** Крупные кадры друг под другом — фотографии на странице спорта. */
 export function PhotoStack({ photos }: { photos: ResolvedImage[] }) {
+  const dict = useDict();
   const lightbox = useLightbox(photos);
 
   return (
@@ -89,7 +93,7 @@ export function PhotoStack({ photos }: { photos: ResolvedImage[] }) {
             key={photo.src}
             type="button"
             className={`${styles.shot} ${styles.figure}`}
-            aria-label={`Открыть фото: ${photo.alt}`}
+            aria-label={fmt(dict.a11y.openPhoto, { alt: photo.alt })}
             onClick={() => lightbox.open(photo)}
           >
             <Media image={photo} sizes="(max-width: 768px) 100vw, 1100px" />
@@ -114,6 +118,7 @@ export function PhotoStory({
   photos: ResolvedImage[];
   children: ReactNode;
 }) {
+  const dict = useDict();
   const lightbox = useLightbox([cover, ...photos]);
   const background = (
     cover.isPlaceholder
@@ -134,7 +139,7 @@ export function PhotoStory({
           type="button"
           className={styles.cover}
           style={background}
-          aria-label={`Открыть фото: ${cover.alt}`}
+          aria-label={fmt(dict.a11y.openPhoto, { alt: cover.alt })}
           onClick={() => lightbox.open(cover)}
         >
           {coverMedia}

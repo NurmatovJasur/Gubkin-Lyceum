@@ -123,13 +123,3 @@ export const featuredNews = news.slice(0, 3);
 
 export const getArticle = (slug: string): NewsArticle | undefined =>
   news.find((item) => item.slug === slug);
-
-/** Дата для вывода: если не подтверждена — видимый placeholder. */
-export const formatDate = (date: string | null): string => {
-  if (!date) return '[ДАТА]';
-  return new Intl.DateTimeFormat('ru-RU', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  }).format(new Date(date));
-};

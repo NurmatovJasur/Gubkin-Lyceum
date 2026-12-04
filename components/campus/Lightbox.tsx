@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, LayoutGrid, Pause, Play, X, ZoomIn } from 'lucide-react';
+import { useDict } from '@/components/i18n/LocaleProvider';
+import { fmt } from '@/lib/i18n/format';
 import type { ResolvedImage } from '@/types';
 import styles from './Lightbox.module.css';
 
@@ -22,6 +24,8 @@ type LightboxProps = {
 };
 
 export function Lightbox({ photos, startIndex, onClose }: LightboxProps) {
+  const dict = useDict();
+  const a11y = dict.a11y;
   const [index, setIndex] = useState(startIndex);
   const [zoomed, setZoomed] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -94,7 +98,7 @@ export function Lightbox({ photos, startIndex, onClose }: LightboxProps) {
       className={thumbs ? `${styles.root} ${styles.withThumbs}` : styles.root}
       role="dialog"
       aria-modal="true"
-      aria-label="Просмотр фотографий"
+      aria-label={a11y.viewer}
       tabIndex={-1}
       onKeyDown={onKeyDown}
     >
@@ -136,7 +140,7 @@ export function Lightbox({ photos, startIndex, onClose }: LightboxProps) {
               type="button"
               className={styles.thumb}
               aria-current={at === index || undefined}
-              aria-label={`Фото ${at + 1}`}
+              aria-label={fmt(a11y.photoNumber, { n: at + 1 })}
               onClick={() => show(at)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -150,7 +154,7 @@ export function Lightbox({ photos, startIndex, onClose }: LightboxProps) {
         <button
           type="button"
           className={styles.button}
-          aria-label="Увеличить"
+          aria-label={a11y.zoom}
           aria-pressed={zoomed}
           onClick={() => setZoomed((value) => !value)}
         >
@@ -161,7 +165,7 @@ export function Lightbox({ photos, startIndex, onClose }: LightboxProps) {
             <button
               type="button"
               className={styles.button}
-              aria-label={playing ? 'Остановить слайд-шоу' : 'Запустить слайд-шоу'}
+              aria-label={playing ? a11y.slideshowStop : a11y.slideshowStart}
               onClick={() => setPlaying((value) => !value)}
             >
               {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
@@ -169,7 +173,7 @@ export function Lightbox({ photos, startIndex, onClose }: LightboxProps) {
             <button
               type="button"
               className={styles.button}
-              aria-label="Миниатюры"
+              aria-label={a11y.thumbnails}
               aria-pressed={thumbs}
               onClick={() => setThumbs((value) => !value)}
             >
@@ -177,7 +181,7 @@ export function Lightbox({ photos, startIndex, onClose }: LightboxProps) {
             </button>
           </>
         ) : null}
-        <button type="button" className={styles.button} aria-label="Закрыть" onClick={onClose}>
+        <button type="button" className={styles.button} aria-label={a11y.close} onClick={onClose}>
           <X aria-hidden="true" />
         </button>
       </div>
@@ -187,7 +191,7 @@ export function Lightbox({ photos, startIndex, onClose }: LightboxProps) {
           <button
             type="button"
             className={`${styles.button} ${styles.arrow} ${styles.prev}`}
-            aria-label="Предыдущее фото"
+            aria-label={a11y.previous}
             onClick={() => show(index - 1)}
           >
             <ArrowLeft aria-hidden="true" />
@@ -195,7 +199,7 @@ export function Lightbox({ photos, startIndex, onClose }: LightboxProps) {
           <button
             type="button"
             className={`${styles.button} ${styles.arrow} ${styles.next}`}
-            aria-label="Следующее фото"
+            aria-label={a11y.next}
             onClick={() => show(index + 1)}
           >
             <ArrowRight aria-hidden="true" />

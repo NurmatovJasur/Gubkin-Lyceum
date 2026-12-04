@@ -1,6 +1,8 @@
 import { cache } from 'react';
 import { getPayload } from 'payload';
 import config from '@payload-config';
+import { defaultLocale, type Locale } from '@/lib/i18n/config';
+import { getLocale } from '@/lib/i18n/server';
 
 /**
  * Доступ к админке (Payload) с сервера сайта.
@@ -36,7 +38,7 @@ export const isSeeded = cache(async (): Promise<boolean> =>
 /** Все записи коллекции. `_order` — порядок, заданный перетаскиванием. */
 export async function listAll<T>(
   slug: string,
-  options: { sort?: string; where?: Record<string, unknown>; depth?: number } = {}
+  options: { sort?: string; where?: Record<string, unknown>; depth?: number; locale?: Locale } = {}
 ): Promise<T[]> {
   const cms = await getCms();
   const result = await cms.find({
@@ -45,12 +47,33 @@ export async function listAll<T>(
     depth: options.depth ?? 2,
     sort: options.sort,
     where: options.where as never,
+    locale: (options.locale ?? defaultLocale) as never,
+    // Нет перевода — берём русский текст.
+    fallbackLocale: defaultLocale as never,
     overrideAccess: true
   });
   return result.docs as unknown as T[];
 }
 
-export async function readGlobal<T>(slug: string): Promise<T> {
+export async function readGlobal<T>(slug: string, locale: Locale = defaultLocale): Promise<T> {
   const cms = await getCms();
-  return (await cms.findGlobal({ slug: slug as never, depth: 2, overrideAccess: true })) as unknown as T;
+  return (await cms.findGlobal({
+    slug: slug as never,
+    depth: 2,
+    locale: locale as never,
+    fallbackLocale: defaultLocale as never,
+    overrideAccess: true
+  })) as unknown as T;
+}
+
+/**
+ * Обёртка для запросов к админке: результат кэшируется на время одного
+ * запроса отдельно для каждого языка. Язык можно передать явно (sitemap,
+ * robots) или он берётся из адреса страницы.
+ */
+export function localized<T, Args extends unknown[]>(
+  run: (locale: Locale, ...args: Args) => Promise<T>
+): (locale?: Locale, ...args: Args) => Promise<T> {
+  const cached = cache(run);
+  return async (locale, ...args) => cached(locale ?? (await getLocale()), ...args);
 }

@@ -1,6 +1,7 @@
-import Link from 'next/link';
+import { Link } from '@/components/i18n/Link';
 import type { Direction } from '@/types';
 import { resolveImage } from '@/lib/images';
+import { getDict } from '@/lib/i18n/server';
 import { Media } from '@/components/ui/Media';
 import { ProgramIcon } from '@/components/ui/ProgramIcon';
 import styles from '@/components/sections/Programs.module.css';
@@ -19,7 +20,7 @@ export async function ProgramCard({
   direction: Direction;
   sizes?: string;
 }) {
-  const image = await resolveImage(direction.image);
+  const [image, dict] = await Promise.all([resolveImage(direction.image), getDict()]);
 
   return (
     <Link href={`/directions/${direction.slug}`} className={styles.card}>
@@ -37,7 +38,7 @@ export async function ProgramCard({
       <div className={styles.cardDivider} />
 
       <span className={styles.cardLink}>
-        Подробнее
+        {dict.common.details}
         <i className={`${styles.icon} ${styles.iconArrowRight}`} aria-hidden="true" />
       </span>
     </Link>

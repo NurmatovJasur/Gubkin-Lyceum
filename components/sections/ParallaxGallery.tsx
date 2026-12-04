@@ -1,6 +1,7 @@
 import { parallaxGallery } from '@/data/gallery';
 import { getSiteContent } from '@/lib/cms';
 import { resolveImages } from '@/lib/images';
+import { getDict } from '@/lib/i18n/server';
 import { ParallaxSection } from '@/components/ui/ParallaxSection';
 
 /**
@@ -10,10 +11,14 @@ import { ParallaxSection } from '@/components/ui/ParallaxSection';
  * снимок «сменяет» другой. Пути к файлам разрешаются на сервере.
  */
 export async function ParallaxGallery() {
-  const [images, { lifeFrames }] = await Promise.all([resolveImages(parallaxGallery), getSiteContent()]);
+  const [images, { lifeFrames }, dict] = await Promise.all([
+    resolveImages(parallaxGallery),
+    getSiteContent(),
+    getDict()
+  ]);
 
   return (
-    <div aria-label="Жизнь лицея в фотографиях" role="region" className="mt-[var(--spacing-section)]">
+    <div aria-label={dict.sections.parallax} role="region" className="mt-[var(--spacing-section)]">
       {images.map((image, index) => (
         <ParallaxSection
           key={image.file}

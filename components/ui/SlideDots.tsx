@@ -1,3 +1,7 @@
+'use client';
+
+import { useDict } from '@/components/i18n/LocaleProvider';
+import { fmt } from '@/lib/i18n/format';
 import { cn } from '@/lib/utils';
 
 type SlideDotsProps = {
@@ -20,17 +24,19 @@ export function SlideDots({
   count,
   active,
   onSelect,
-  item = 'Фотография',
+  item,
   variant = 'dot',
   className
 }: SlideDotsProps) {
+  const dict = useDict();
+  const noun = item ?? dict.a11y.photoItem;
   return (
     <div className={cn('flex items-center justify-center', className)}>
       {Array.from({ length: count }, (_, index) => (
         <button
           key={index}
           type="button"
-          aria-label={`${item} ${index + 1} из ${count}`}
+          aria-label={fmt(dict.a11y.itemOf, { item: noun, n: index + 1, total: count })}
           aria-current={index === active}
           onClick={() => onSelect(index)}
           className="flex h-6 min-w-6 items-center justify-center px-[3px]"

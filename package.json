@@ -16,7 +16,8 @@
     "payload:types": "payload generate:types",
     "migrate": "payload migrate",
     "migrate:create": "payload migrate:create",
-    "seed": "payload run scripts/seed.ts"
+    "seed": "payload run scripts/seed.ts",
+    "seed:uz": "payload run scripts/seed-uz.ts"
   },
   "dependencies": {
     "@payloadcms/db-sqlite": "^3.94.2",

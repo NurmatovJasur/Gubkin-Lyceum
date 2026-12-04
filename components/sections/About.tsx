@@ -1,7 +1,8 @@
-import Link from 'next/link';
+import { Link } from '@/components/i18n/Link';
 import { getSiteContent } from '@/lib/cms';
 import { aboutGallery } from '@/data/gallery';
 import { resolveImages } from '@/lib/images';
+import { getDict } from '@/lib/i18n/server';
 import { AboutPhotoSlider } from '@/components/ui/AboutPhotoSlider';
 import { StatCards } from '@/components/ui/StatCards';
 import styles from './About.module.css';
@@ -22,7 +23,12 @@ import styles from './About.module.css';
  * Стили — About.module.css, счётчики — AboutCounters (скрипт оригинала).
  */
 export async function About() {
-  const [gallery, content] = await Promise.all([resolveImages(aboutGallery), getSiteContent()]);
+  const [gallery, content, dict] = await Promise.all([
+    resolveImages(aboutGallery),
+    getSiteContent(),
+    getDict()
+  ]);
+  const text = dict.sections.about;
 
   return (
     <section id="about" className={styles.section}>
@@ -30,11 +36,11 @@ export async function About() {
         <div className={styles.colInfo}>
           <div className={styles.info}>
             <h2 className={styles.title}>
-              О лицее <span>имени И.М. Губкина</span>
+              {text.heading} <span>{text.accent}</span>
             </h2>
             <p className={styles.text}>{content.aboutShort}</p>
             <Link href="/about" className={styles.btn}>
-              Подробнее о лицее
+              {text.more}
               <i className={styles.btnIcon} aria-hidden="true" />
             </Link>
           </div>
@@ -42,7 +48,7 @@ export async function About() {
 
         <div className={styles.colImage}>
           <div className={styles.image}>
-            <AboutPhotoSlider images={gallery} label="Фотографии лицея" />
+            <AboutPhotoSlider images={gallery} label={text.photos} />
           </div>
         </div>
 

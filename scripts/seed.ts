@@ -10,7 +10,9 @@
  * с нуля: `SEED_FORCE=1 npm run seed` — только на пустой базе!
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import sharp from 'sharp';
 import { getPayload, type Payload } from 'payload';
 import config from '../payload.config';
 
@@ -49,6 +51,7 @@ import {
 } from '../data/gallery';
 import type { SiteImage } from '../types';
 import { paragraphsToLexical } from '../lib/cms/richtext';
+import { seedUzbek } from './uz/seed';
 
 const root = process.cwd();
 const imagesDir = path.join(root, 'public', 'images');
@@ -103,10 +106,19 @@ async function main() {
     if (!exists(absolute)) return undefined;
     const cached = mediaCache.get(absolute);
     if (cached) return cached;
+
+    /* SVG в библиотеку не принимается (в нём может быть скрипт), поэтому логотип-вектор
+       переводим в PNG: для знака на странице партнёров этого достаточно. */
+    let file = absolute;
+    if (absolute.toLowerCase().endsWith('.svg')) {
+      file = path.join(os.tmpdir(), `${path.basename(absolute, '.svg')}.png`);
+      await sharp(absolute, { density: 300 }).resize({ width: 720 }).png().toFile(file);
+    }
+
     const doc = await payload.create({
       collection: 'media',
       data: { alt },
-      filePath: absolute,
+      filePath: file,
       overrideAccess: true
     });
     mediaCache.set(absolute, doc.id);
@@ -366,6 +378,8 @@ async function main() {
     seo: { title: site.seo.title, description: site.seo.description },
     seeded: true
   });
+
+  await seedUzbek(payload);
 
   console.log('\nГотово. Откройте админку и войдите под созданным администратором.');
   process.exit(0);

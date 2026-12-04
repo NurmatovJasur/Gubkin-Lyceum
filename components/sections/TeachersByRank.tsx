@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/components/i18n/Link';
 import type { ResolvedImage, Teacher, TeacherRank } from '@/types';
 import { TeacherCard } from '@/components/ui/TeacherCard';
 

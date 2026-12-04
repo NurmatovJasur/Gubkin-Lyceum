@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { site } from '@/site.config';
+import { localizePath, locales, ogLocale, type Locale } from '@/lib/i18n/config';
+import { dictionaries } from '@/lib/i18n/dictionaries';
 
 /**
  * Единая сборка метаданных страницы.
@@ -10,9 +11,11 @@ import { site } from '@/site.config';
  * это подставляется каждый раз, а страница задаёт только то, что у неё своё.
  */
 
-/** Картинка для превью ссылки: главное фото лицея. */
+/** Картинка для превью ссылки (1200×630): главное фото лицея. */
 export const ogImage = {
-  url: '/images/hero.jpg',
+  url: '/images/og.jpg',
+  width: 1200,
+  height: 630,
   alt: 'Академический лицей при филиале РГУ нефти и газа имени И.М. Губкина в Ташкенте'
 };
 
@@ -22,6 +25,8 @@ type PageMeta = {
   description: string;
   /** Путь страницы: `/about`. Из него строятся canonical и og:url. */
   path: string;
+  /** Язык страницы. */
+  locale: Locale;
   /** Тип в Open Graph. */
   type?: 'website' | 'article' | 'profile';
   /** Другая каноническая страница (например, у дублей материалов). */
@@ -36,10 +41,27 @@ type PageMeta = {
   publishedTime?: string;
 };
 
+/**
+ * Канонический адрес страницы и ссылки на её языковые версии (hreflang):
+ * поисковики показывают узбекам узбекскую версию, русскоязычным — русскую.
+ */
+export function alternatesFor(path: string, locale: Locale, canonical?: string): Metadata['alternates'] {
+  const base = canonical ?? path;
+  return {
+    canonical: localizePath(base, locale),
+    languages: {
+      ru: localizePath(base, 'ru'),
+      uz: localizePath(base, 'uz'),
+      'x-default': localizePath(base, 'ru')
+    }
+  };
+}
+
 export function pageMetadata({
   title,
   description,
   path,
+  locale,
   type = 'website',
   canonical,
   absoluteTitle,
@@ -47,22 +69,24 @@ export function pageMetadata({
   keywords,
   publishedTime
 }: PageMeta): Metadata {
-  const url = canonical ?? path;
-  const shareTitle = absoluteTitle ? title : `${title} | ${site.name}`;
+  const d = dictionaries[locale].site;
+  const url = localizePath(canonical ?? path, locale);
+  const shareTitle = absoluteTitle ? title : `${title} | ${d.name}`;
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    keywords: keywords ? [...keywords, ...site.seo.keywords] : undefined,
-    alternates: { canonical: url },
+    keywords: keywords ? [...keywords, ...d.keywords] : undefined,
+    alternates: alternatesFor(path, locale, canonical),
     openGraph: {
       type,
-      siteName: site.name,
-      locale: site.seo.locale,
+      siteName: d.name,
+      locale: ogLocale[locale],
+      alternateLocale: locales.filter((item) => item !== locale).map((item) => ogLocale[item]),
       title: shareTitle,
       description,
       url,
-      images: [ogImage],
+      images: [{ ...ogImage, alt: d.ogAlt }],
       ...(publishedTime ? { publishedTime } : {})
     },
     twitter: {

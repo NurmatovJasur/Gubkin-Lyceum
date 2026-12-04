@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { manifesto } from '@/data/content';
+import { useDict } from '@/components/i18n/LocaleProvider';
 import { Container } from '@/components/ui/Container';
 import { gsap, prefersReducedMotion, useIsomorphicLayoutEffect } from '@/lib/gsap';
 
@@ -13,6 +14,7 @@ import { gsap, prefersReducedMotion, useIsomorphicLayoutEffect } from '@/lib/gsa
  * Клиентский блок из-за анимации: линейка прочерчивается, слова поднимаются.
  */
 export function Manifesto() {
+  const dict = useDict();
   const root = useRef<HTMLElement>(null);
   const { caption } = manifesto;
 
@@ -39,7 +41,7 @@ export function Manifesto() {
   }, []);
 
   return (
-    <section ref={root} aria-label="Манифест лицея">
+    <section ref={root} aria-label={dict.sections.manifesto}>
       <Container>
         <figure>
           <div data-manifesto-rule aria-hidden="true" className="h-px origin-left bg-navy" />

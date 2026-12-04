@@ -1,6 +1,7 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/components/i18n/Link';
+import { useDict, useLocale } from '@/components/i18n/LocaleProvider';
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { ChevronRight, MapPin } from 'lucide-react';
@@ -13,18 +14,16 @@ const PAGE_SIZE = 15;
 /** `.fade` у Bootstrap: 150ms на скрытие и столько же на появление. */
 const FADE = 150;
 
-const TABS = [
-  {
-    id: 'upcoming',
-    label: 'Ближайшие',
-    empty: 'Анонсы ближайших мероприятий публикуются в Telegram-канале лицея и на этой странице.'
-  },
-  { id: 'previous', label: 'Прошедшие', empty: 'Здесь появятся мероприятия, которые уже состоялись.' }
-] as const;
-
-type TabId = (typeof TABS)[number]['id'];
+type TabId = 'upcoming' | 'previous';
 
 export function EventTabs({ upcoming, previous }: Record<TabId, CampusEvent[]>) {
+  const dict = useDict();
+  const text = dict.sections.events;
+  const tabs = [
+    { id: 'upcoming', label: text.upcoming, empty: text.upcomingEmpty },
+    { id: 'previous', label: text.previous, empty: text.previousEmpty }
+  ] as const;
+
   /* Пока анонсов нет, открываем «Прошедшие»: пустая первая вкладка выглядит как поломка. */
   const initial: TabId = upcoming.length > 0 ? 'upcoming' : 'previous';
   const [active, setActive] = useState<TabId>(initial);
@@ -67,8 +66,8 @@ export function EventTabs({ upcoming, previous }: Record<TabId, CampusEvent[]>) 
 
   return (
     <>
-      <div className={styles.tabs} role="tablist" aria-label="Мероприятия" onKeyDown={onKeyDown}>
-        {TABS.map((tab) => (
+      <div className={styles.tabs} role="tablist" aria-label={dict.a11y.events} onKeyDown={onKeyDown}>
+        {tabs.map((tab) => (
           <button
             key={tab.id}
             id={`events-tab-${tab.id}`}
@@ -94,7 +93,7 @@ export function EventTabs({ upcoming, previous }: Record<TabId, CampusEvent[]>) 
       >
         {current.length === 0 ? (
           <p className={`${styles.note} ${styles.empty}`}>
-            {TABS.find((tab) => tab.id === visible)?.empty}
+            {tabs.find((tab) => tab.id === visible)?.empty}
           </p>
         ) : (
           <div className={styles.eventGrid}>
@@ -105,7 +104,7 @@ export function EventTabs({ upcoming, previous }: Record<TabId, CampusEvent[]>) 
         )}
 
         {pages > 1 ? (
-          <nav className={styles.pagination} aria-label="Страницы списка">
+          <nav className={styles.pagination} aria-label={dict.a11y.pages}>
             {Array.from({ length: pages }, (_, at) => (
               <button
                 key={at}
@@ -121,7 +120,7 @@ export function EventTabs({ upcoming, previous }: Record<TabId, CampusEvent[]>) 
               <button
                 type="button"
                 className={styles.pageButton}
-                aria-label="Следующая страница"
+                aria-label={dict.a11y.nextPage}
                 onClick={() => setPage(page + 1)}
               >
                 <ChevronRight aria-hidden="true" size={18} />
@@ -135,7 +134,8 @@ export function EventTabs({ upcoming, previous }: Record<TabId, CampusEvent[]>) 
 }
 
 function EventCard({ event }: { event: CampusEvent }) {
-  const date = formatEventDate(event.date);
+  const locale = useLocale();
+  const date = formatEventDate(event.date, locale);
 
   return (
     <Link href={`/campus/events/${event.slug}`} className={styles.eventCard}>

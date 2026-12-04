@@ -27,27 +27,6 @@ export const mainNav: NavItem[] = [
   { id: 'contacts', label: 'Контакты', href: '/contacts' }
 ];
 
-/** Колонки подвала. */
-export const footerNav = [
-  {
-    title: 'Лицей',
-    links: [
-      { label: 'О лицее', href: '/about' },
-      { label: 'Администрация', href: '/administration' },
-      { label: 'Направления', href: '/directions' },
-      { label: 'Преподаватели', href: '/teachers' },
-      { label: 'Новости', href: '/news' }
-    ]
-  },
-  {
-    title: 'Поступление',
-    links: [
-      { label: 'Как поступить', href: '/admission' },
-      { label: 'Документы', href: '/admission#faq' },
-      { label: 'Частые вопросы', href: '/admission#faq' }
-    ]
-  }
-];
 
 /** Иконки соцсетей в шапке: только подтверждённые ссылки из site.config. */
 export type SocialId = 'telegram' | 'instagram';
@@ -80,24 +59,3 @@ export const buildSocialLinks = (contacts: Contact): SocialLink[] => [
 ];
 
 export const socialLinks: SocialLink[] = buildSocialLinks(site.contacts);
-
-/**
- * Языки интерфейса.
- *
- * ВАЖНО: пока это только переключатель в шапке — переводов на сайте нет,
- * выбор запоминается на время сессии и ничего не меняет. Когда появятся
- * локали (next-intl / app-роуты `/[locale]`), сюда добавятся href'ы, а
- * `LangSwitcher` начнёт переключать маршрут.
- */
-export type Language = {
-  code: 'ru' | 'uz' | 'en';
-  /** Короткий код в кнопке: RU, UZ, ENG. */
-  short: string;
-  label: string;
-};
-
-export const languages: Language[] = [
-  { code: 'ru', short: 'RU', label: 'Русский' },
-  { code: 'uz', short: 'UZ', label: 'Oʻzbekcha' },
-  { code: 'en', short: 'ENG', label: 'English' }
-];

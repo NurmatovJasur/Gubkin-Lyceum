@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { CampusMenu } from '@/types';
+import { getMenu, type MenuName } from '@/lib/menus';
 import { PageBanner, type Crumb } from '@/components/layout/PageBanner';
 import { SideAside } from '@/components/layout/SideAside';
 import styles from './campus.module.css';
@@ -7,7 +7,7 @@ import styles from './campus.module.css';
 type CampusShellProps = {
   title: string;
   crumbs?: Crumb[];
-  menu: CampusMenu;
+  menu: MenuName;
   activeHref?: string;
   children: ReactNode;
 };
@@ -16,7 +16,8 @@ type CampusShellProps = {
  * Каркас внутренней страницы newuu.uz: баннер с крошками по центру,
  * слева контент, справа липкая колонка с меню и плашкой обращения.
  */
-export function CampusShell({ title, crumbs = [], menu, activeHref, children }: CampusShellProps) {
+export async function CampusShell({ title, crumbs = [], menu, activeHref, children }: CampusShellProps) {
+  const menuData = await getMenu(menu);
   return (
     <div className={styles.page}>
       <PageBanner title={title} crumbs={crumbs} />
@@ -26,7 +27,7 @@ export function CampusShell({ title, crumbs = [], menu, activeHref, children }: 
           <div className={styles.mainCol}>{children}</div>
 
           <div className={styles.asideCol}>
-            <SideAside menu={menu} activeHref={activeHref} />
+            <SideAside menu={menuData} activeHref={activeHref} />
           </div>
         </div>
       </div>

@@ -48,14 +48,14 @@ export async function DirectorWord() {
           className={styles.banner}
           style={{ '--local-image': `url('${background.src}')` } as CSSProperties}
         >
-          <h3 id="director-word-title" className={styles.title}>
+          <h2 id="director-word-title" className={styles.title}>
             {directorWord.title}
-          </h3>
+          </h2>
           <p className={styles.text}>&laquo;{directorWord.quote}&raquo;</p>
-          <h4 className={styles.name}>
+          <h3 className={styles.name}>
             {director.surname} {director.givenNames}
-          </h4>
-          <h5 className={styles.position}>{director.position}</h5>
+          </h3>
+          <p className={styles.position}>{director.position}</p>
         </div>
       </div>
     </section>

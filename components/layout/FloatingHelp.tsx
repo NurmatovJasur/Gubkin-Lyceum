@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { Link } from '@/components/i18n/Link';
 import { HelpCircle, X } from 'lucide-react';
 import type { Contact } from '@/types';
+import { useDict } from '@/components/i18n/LocaleProvider';
 import { cn } from '@/lib/utils';
 
 /**
@@ -11,6 +12,7 @@ import { cn } from '@/lib/utils';
  * Закрывается по Esc и по клику вне меню, фокус возвращается на кнопку.
  */
 export function FloatingHelp({ contacts }: { contacts: Contact }) {
+  const dict = useDict().sections.help;
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -50,7 +52,7 @@ export function FloatingHelp({ contacts }: { contacts: Contact }) {
           href={contacts.phoneHref}
           className="grid gap-[3px] border-b border-line p-4 transition-colors duration-200 hover:bg-cloud"
         >
-          <span className="text-label text-subtle uppercase">Позвонить</span>
+          <span className="text-label text-subtle uppercase">{dict.call}</span>
           <span className="text-[15px] font-bold tracking-[-0.01em]">{contacts.phone}</span>
         </a>
 
@@ -72,8 +74,8 @@ export function FloatingHelp({ contacts }: { contacts: Contact }) {
           href="/contacts"
           className="grid gap-[3px] p-4 transition-colors duration-200 hover:bg-cloud"
         >
-          <span className="text-label text-subtle uppercase">Задать вопрос</span>
-          <span className="text-[15px] font-bold tracking-[-0.01em]">Контакты лицея</span>
+          <span className="text-label text-subtle uppercase">{dict.ask}</span>
+          <span className="text-[15px] font-bold tracking-[-0.01em]">{dict.contacts}</span>
         </Link>
       </div>
 
@@ -82,7 +84,7 @@ export function FloatingHelp({ contacts }: { contacts: Contact }) {
         type="button"
         aria-expanded={open}
         aria-controls="help-menu"
-        aria-label={open ? 'Закрыть меню помощи' : 'Помощь и контакты'}
+        aria-label={open ? dict.close : dict.open}
         onClick={() => setOpen((value) => !value)}
         className={cn(
           'flex size-[50px] items-center justify-center rounded-edge text-white shadow-[0_10px_30px_rgba(10,22,51,0.18)] transition-colors duration-200 ease-brand sm:size-14',

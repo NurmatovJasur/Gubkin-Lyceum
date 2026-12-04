@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import { Link } from '@/components/i18n/Link';
 import type { ResolvedImage, Teacher } from '@/types';
 import { gsap, useIsomorphicLayoutEffect, prefersReducedMotion } from '@/lib/gsap';
 import { TeacherCard } from '@/components/ui/TeacherCard';
@@ -79,7 +79,6 @@ export function TeachersMarquee({ cards }: { cards: Card[] }) {
               href={`/teachers/${card.teacher.slug}`}
               tabIndex={duplicate ? -1 : 0}
               aria-hidden={duplicate}
-              aria-label={card.teacher.name}
               onFocus={pause}
               onBlur={resume}
               className="group w-[204px] shrink-0 outline-offset-4 sm:w-[248px]"

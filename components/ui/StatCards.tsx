@@ -1,3 +1,4 @@
+import { getDict } from '@/lib/i18n/server';
 import { getSiteContent } from '@/lib/cms';
 import { AboutCardIcon, AboutCardBack } from '@/components/sections/AboutIcons';
 import { AboutCounters } from '@/components/sections/AboutCounters';
@@ -21,7 +22,7 @@ export async function StatCards({
   size?: 'compact' | 'large';
   className?: string;
 }) {
-  const { stats: aboutCards } = await getSiteContent();
+  const [{ stats: aboutCards }, dict] = await Promise.all([getSiteContent(), getDict()]);
 
   return (
     <AboutCounters className={className}>
@@ -40,7 +41,7 @@ export async function StatCards({
                 </span>
               ) : (
                 <span className={styles.count} data-pending="true">
-                  [УТОЧНИТЬ]
+                  {dict.common.pending}
                 </span>
               )}
               <h3 className={styles.label}>{card.label}</h3>

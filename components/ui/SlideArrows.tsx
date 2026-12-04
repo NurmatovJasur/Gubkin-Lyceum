@@ -1,4 +1,7 @@
+'use client';
+
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useDict } from '@/components/i18n/LocaleProvider';
 import { cn } from '@/lib/utils';
 
 type SlideArrowsProps = {
@@ -14,6 +17,7 @@ type SlideArrowsProps = {
  * При наведении кнопка заливается синим, а стрелка сдвигается в сторону листания.
  */
 export function SlideArrows({ prevClass, nextClass, className }: SlideArrowsProps) {
+  const { a11y } = useDict();
   return (
     <div
       className={cn(
@@ -21,14 +25,14 @@ export function SlideArrows({ prevClass, nextClass, className }: SlideArrowsProp
         className
       )}
     >
-      <ArrowButton className={prevClass} label="Предыдущая фотография">
+      <ArrowButton className={prevClass} label={a11y.previousSlide}>
         <ArrowLeft
           aria-hidden="true"
           strokeWidth={1.75}
           className="size-[18px] transition-transform duration-300 ease-brand group-hover:-translate-x-0.5"
         />
       </ArrowButton>
-      <ArrowButton className={nextClass} label="Следующая фотография">
+      <ArrowButton className={nextClass} label={a11y.nextSlide}>
         <ArrowRight
           aria-hidden="true"
           strokeWidth={1.75}

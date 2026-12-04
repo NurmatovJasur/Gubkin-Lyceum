@@ -2,6 +2,8 @@
 
 import { cloneElement, useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactElement } from 'react';
+import { useDict } from '@/components/i18n/LocaleProvider';
+import { fmt } from '@/lib/i18n/format';
 import styles from './campus.module.css';
 
 /**
@@ -18,6 +20,7 @@ const SPEED = 800;
 const perViewFor = (width: number) => (width >= 1200 ? 4 : width >= 768 ? 3 : 2);
 
 export function PhotoCarousel({ slides }: { slides: ReactElement[] }) {
+  const dict = useDict();
   const [perView, setPerView] = useState(4);
   /* Может на мгновение выйти за [0, count): после перехода возвращается. */
   const [index, setIndex] = useState(0);
@@ -161,7 +164,7 @@ export function PhotoCarousel({ slides }: { slides: ReactElement[] }) {
               key={page}
               type="button"
               className={styles.dot}
-              aria-label={`Фото, страница ${page + 1}`}
+              aria-label={fmt(dict.a11y.photoPage, { n: page + 1 })}
               aria-current={page === activePage || undefined}
               onClick={() => setIndex(page * perView)}
             />

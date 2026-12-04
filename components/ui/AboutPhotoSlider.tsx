@@ -1,5 +1,7 @@
 'use client';
 
+import { useDict } from '@/components/i18n/LocaleProvider';
+import { fmt } from '@/lib/i18n/format';
 import { useEffect, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y, Autoplay, Keyboard } from 'swiper/modules';
@@ -32,6 +34,7 @@ const AUTOPLAY_MS = 5000;
  * не запускается вовсе.
  */
 export function AboutPhotoSlider({ images, label }: { images: ResolvedImage[]; label: string }) {
+  const { a11y } = useDict();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [autoplay, setAutoplay] = useState(false);
@@ -93,7 +96,7 @@ export function AboutPhotoSlider({ images, label }: { images: ResolvedImage[]; l
       </div>
 
       <p aria-live="polite" className="sr-only">
-        Фотография {active + 1} из {images.length}
+        {fmt(a11y.photoOf, { n: active + 1, total: images.length })}
       </p>
     </div>
   );

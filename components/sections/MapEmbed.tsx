@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { MapPin } from 'lucide-react';
 import { mapEmbed } from '@/site.config';
+import { useDict } from '@/components/i18n/LocaleProvider';
 import { ExpandMap } from '@/components/ui/expand-map';
 import { MapPreview } from '@/components/ui/map-preview';
 
@@ -13,6 +14,7 @@ import { MapPreview } from '@/components/ui/map-preview';
  * заметно лучше и для скорости (LCP/INP), и для приватности посетителя.
  */
 export function MapEmbed({ address, mapQuery }: { address: string; mapQuery: string }) {
+  const text = useDict().sections.map;
   const [loaded, setLoaded] = useState(false);
 
   return (
@@ -20,7 +22,7 @@ export function MapEmbed({ address, mapQuery }: { address: string; mapQuery: str
       {loaded ? (
         <ExpandMap
           src={mapEmbed(mapQuery)}
-          title="Карта: расположение академического лицея имени И.М. Губкина"
+          title={text.title}
         />
       ) : (
         <>
@@ -37,7 +39,7 @@ export function MapEmbed({ address, mapQuery }: { address: string; mapQuery: str
               className="inline-flex h-[52px] cursor-pointer items-center gap-[10px] rounded-edge bg-navy px-6 text-[15px] font-bold text-white shadow-[0_12px_32px_-12px_rgba(10,22,51,0.55)] transition-colors duration-200 ease-brand hover:bg-blue"
             >
               <MapPin aria-hidden="true" strokeWidth={1.5} className="size-[18px]" />
-              <span>Показать карту</span>
+              <span>{text.show}</span>
             </button>
           </div>
         </>

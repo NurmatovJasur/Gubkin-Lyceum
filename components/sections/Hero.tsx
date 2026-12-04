@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { ResolvedImage } from '@/types';
-import { site } from '@/site.config';
+import { getSite } from '@/lib/cms';
+import { getDict } from '@/lib/i18n/server';
 import { Media } from '@/components/ui/Media';
 import { Button } from '@/components/ui/Button';
 import { MagneticButton } from '@/components/animations/MagneticButton';
@@ -17,7 +18,7 @@ import { HeroIntro } from '@/components/sections/HeroIntro';
  * Server Component: разметка и LCP-изображение приходят с сервера сразу,
  * а анимацию поверх готового HTML включает клиентский HeroIntro.
  */
-export function Hero({
+export async function Hero({
   image,
   logo,
   city
@@ -26,6 +27,8 @@ export function Hero({
   logo: string | null;
   city: string;
 }) {
+  const [site, dict] = await Promise.all([getSite(), getDict()]);
+  const text = dict.sections.hero;
   /*
    * Высота ровно в экран: `svh` считает видимую часть без панелей браузера
    * на телефоне, а `min-` оставляет запас на редкий случай, когда содержимое
@@ -98,8 +101,8 @@ export function Hero({
           </span>
           <span className="block overflow-hidden pb-[0.06em]">
             <span data-hero-line className="block">
-              имени И.М.&nbsp;<em className="not-italic text-blue-light">Губкина</em>
-              <span className="sr-only"> в Ташкенте</span>
+              {text.line1}&nbsp;<em className="not-italic text-blue-light">{text.accent}</em>
+              <span className="sr-only">{text.srPlace}</span>
             </span>
           </span>
         </h1>
@@ -110,15 +113,14 @@ export function Hero({
         >
           <span aria-hidden="true" className="block h-px w-14 bg-white/30" />
           <p className="max-w-[52ch] text-[clamp(14px,1.15vw,18px)] leading-[1.5] tracking-[-0.012em] text-white/75">
-            при филиале Российского государственного университета нефти и газа
-            (НИУ) имени И.М. Губкина в Ташкенте
+            {text.lead}
           </p>
         </div>
 
         <div data-hero-actions className="mt-[clamp(30px,4vh,48px)] w-full max-sm:px-2 sm:w-auto">
           <MagneticButton className="max-sm:w-full">
             <Button href="/admission" size="lg" className="max-sm:w-full">
-              Поступить в лицей
+              {text.apply}
             </Button>
           </MagneticButton>
         </div>

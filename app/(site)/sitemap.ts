@@ -7,10 +7,15 @@ import {
   getSite,
   getTeachers
 } from '@/lib/cms';
+import { localizePath, locales } from '@/lib/i18n/config';
 
 /**
  * Карта сайта: статические маршруты, направления, преподаватели, новости,
- * клубы и помещения.
+ * клубы и помещения — каждая страница в двух языках (русский и узбекский)
+ * со ссылками друг на друга (hreflang).
+ *
+ * Адреса материалов одинаковы на обоих языках, поэтому берём их из русских
+ * данных, а на узбекский язык добавляем тот же адрес с приставкой `/uz`.
  *
  * `lastModified` — не «сейчас» при каждой сборке (это сбивает поисковик:
  * он видит «обновлено» у страниц, которые не менялись), а конкретная дата.
@@ -22,67 +27,88 @@ import {
  */
 const SITE_UPDATED = new Date('2026-12-03');
 
+type Entry = {
+  path: string;
+  lastModified: Date;
+  changeFrequency: NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
+  priority: number;
+};
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [site, directions, news, teachers, clubs, facilities] = await Promise.all([
-    getSite(),
-    getDirections(),
-    getNews(),
-    getTeachers(),
-    getClubs(),
-    getFacilities()
+    getSite('ru'),
+    getDirections('ru'),
+    getNews('ru'),
+    getTeachers('ru'),
+    getClubs('ru'),
+    getFacilities('ru')
   ]);
 
-  const routes = [
-    { path: '/', priority: 1, changeFrequency: 'weekly' as const },
-    { path: '/admission', priority: 0.95, changeFrequency: 'monthly' as const },
-    { path: '/directions', priority: 0.9, changeFrequency: 'monthly' as const },
-    { path: '/about', priority: 0.8, changeFrequency: 'monthly' as const },
-    { path: '/contacts', priority: 0.8, changeFrequency: 'yearly' as const },
-    { path: '/teachers', priority: 0.7, changeFrequency: 'monthly' as const },
-    { path: '/news', priority: 0.7, changeFrequency: 'weekly' as const },
-    { path: '/administration', priority: 0.6, changeFrequency: 'yearly' as const },
-    { path: '/campus/club', priority: 0.5, changeFrequency: 'monthly' as const },
-    { path: '/campus/sport', priority: 0.5, changeFrequency: 'monthly' as const },
-    { path: '/campus/facilities', priority: 0.5, changeFrequency: 'monthly' as const },
-    { path: '/campus/events', priority: 0.5, changeFrequency: 'weekly' as const }
-  ];
+  const entries: Entry[] = [
+    { path: '/', priority: 1, changeFrequency: 'weekly' },
+    { path: '/admission', priority: 0.95, changeFrequency: 'monthly' },
+    { path: '/directions', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/about', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/contacts', priority: 0.8, changeFrequency: 'yearly' },
+    { path: '/teachers', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/news', priority: 0.7, changeFrequency: 'weekly' },
+    { path: '/administration', priority: 0.6, changeFrequency: 'yearly' },
+    { path: '/campus/club', priority: 0.5, changeFrequency: 'monthly' },
+    { path: '/campus/sport', priority: 0.5, changeFrequency: 'monthly' },
+    { path: '/campus/facilities', priority: 0.5, changeFrequency: 'monthly' },
+    { path: '/campus/events', priority: 0.5, changeFrequency: 'weekly' }
+  ].map((route) => ({ ...route, lastModified: SITE_UPDATED }) as Entry);
 
-  return [
-    ...routes.map((route) => ({
-      url: `${site.origin}${route.path}`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: route.changeFrequency,
-      priority: route.priority
-    })),
-    ...directions.map((direction) => ({
-      url: `${site.origin}/directions/${direction.slug}`,
+  entries.push(
+    ...directions.map((item) => ({
+      path: `/directions/${item.slug}`,
       lastModified: SITE_UPDATED,
       changeFrequency: 'monthly' as const,
       priority: 0.85
     })),
-    ...news.map((article) => ({
-      url: `${site.origin}/news/${article.slug}`,
-      lastModified: article.date ? new Date(article.date) : SITE_UPDATED,
+    ...news.map((item) => ({
+      path: `/news/${item.slug}`,
+      lastModified: item.date ? new Date(item.date) : SITE_UPDATED,
       changeFrequency: 'yearly' as const,
       priority: 0.6
     })),
-    ...teachers.map((teacher) => ({
-      url: `${site.origin}/teachers/${teacher.slug}`,
+    ...teachers.map((item) => ({
+      path: `/teachers/${item.slug}`,
       lastModified: SITE_UPDATED,
       changeFrequency: 'yearly' as const,
       priority: 0.5
     })),
-    ...clubs.map((club) => ({
-      url: `${site.origin}/campus/club/${club.slug}`,
+    ...clubs.map((item) => ({
+      path: `/campus/club/${item.slug}`,
       lastModified: SITE_UPDATED,
       changeFrequency: 'monthly' as const,
       priority: 0.4
     })),
     ...facilities.map((item) => ({
-      url: `${site.origin}/campus/facilities/${item.slug}`,
+      path: `/campus/facilities/${item.slug}`,
       lastModified: SITE_UPDATED,
       changeFrequency: 'monthly' as const,
       priority: 0.4
     }))
-  ];
+  );
+
+  const url = (path: string, locale: (typeof locales)[number]) => {
+    const localized = localizePath(path, locale);
+    return localized === '/' ? site.origin : `${site.origin}${localized}`;
+  };
+
+  return entries.flatMap((entry) =>
+    locales.map((locale) => ({
+      url: url(entry.path, locale),
+      lastModified: entry.lastModified,
+      changeFrequency: entry.changeFrequency,
+      priority: entry.priority,
+      alternates: {
+        languages: {
+          ru: url(entry.path, 'ru'),
+          uz: url(entry.path, 'uz')
+        }
+      }
+    }))
+  );
 }

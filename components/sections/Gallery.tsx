@@ -1,5 +1,7 @@
 'use client';
 
+import { useDict } from '@/components/i18n/LocaleProvider';
+import { fmt } from '@/lib/i18n/format';
 import { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y, Keyboard, Navigation } from 'swiper/modules';
@@ -38,6 +40,7 @@ export function Gallery({
   sizes = '(max-width: 900px) 100vw, 58vw',
   aspect = 'aspect-16/10'
 }: GalleryProps) {
+  const { a11y } = useDict();
   const [active, setActive] = useState(0);
   const swiperRef = useRef<SwiperClass | null>(null);
 
@@ -50,8 +53,8 @@ export function Gallery({
           keyboard={{ enabled: true }}
           a11y={{
             containerMessage: label,
-            prevSlideMessage: 'Предыдущая фотография',
-            nextSlideMessage: 'Следующая фотография'
+            prevSlideMessage: a11y.previousSlide,
+            nextSlideMessage: a11y.nextSlide
           }}
           loop
           speed={700}
@@ -76,7 +79,7 @@ export function Gallery({
       </div>
 
       <p aria-live="polite" className="sr-only">
-        Фотография {active + 1} из {images.length}
+        {fmt(a11y.photoOf, { n: active + 1, total: images.length })}
       </p>
       <SlideDots
         count={images.length}
